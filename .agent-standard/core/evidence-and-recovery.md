@@ -66,6 +66,6 @@ At the source proof ceiling, decide: **CONTINUE** only for an unmet material in-
 
 
 ## Context and recovery checkpoint
-Keep the smallest recoverable packet: `Goal | Repo | selected branch | observed SHA | user-authorized effects | active holds | primary owner | accepted decisions | completed | remaining | proof tier | next safe action`. On recovery, re-pin HEAD and compare current source; do not replay a prior unconfirmed write.
+Use the compact active-work record and durable recovery requirements in `context-and-session-continuity.md`; do not maintain a separate checkpoint format here. On recovery, re-pin HEAD and compare current source; do not replay a prior unconfirmed write.
 
 Stop when the success condition is met; a required approval/permission is missing; a hold applies; the evidence ceiling prevents a claim; or retries do not reduce uncertainty. Make the blocker concrete, not a generic handoff request.

@@ -66,6 +66,6 @@ Use the cheapest grounded query, schema check, hash, diff, parser or exact-state
 
 ## Failure classes and retry ceilings
 
-Classify `SOURCE_DEFECT`, `CONTRACT_MISMATCH`, `STALE_EVIDENCE`, `TOOL_UNAVAILABLE`, `PERMISSION_DENIED`, `CONCURRENT_UPDATE`, `UNKNOWN_OUTCOME` or `NATIVE_NOT_VERIFIED`. Only retry after obtaining evidence that distinguishes the suspected cause. A denied operation is not a transient error to route around.
+Classify `SOURCE_DEFECT`, `CONTRACT_MISMATCH`, `STALE_EVIDENCE`, `TOOL_UNAVAILABLE`, `PERMISSION_DENIED`, `CONCURRENT_UPDATE`, `UNKNOWN_OUTCOME` or `NATIVE_NOT_VERIFIED`. Only retry after obtaining evidence that distinguishes the suspected cause. A denied operation is not a transient error to route around. When a tool fails, choose an already authorized alternative only if it preserves target, scope, restrictions and proof requirements. Load recovery guidance only for the observed failure. After recovery, verify the interrupted acceptance unit and return to the user goal; successful transport alone is not recovered task acceptance.
 
 For non-idempotent actions with missing acknowledgement, **inspect persisted state before retrying**. If the receiving tool cannot expose it, keep status uncertain. Stop after repeated retries without new evidence, avoid hidden automatic side effects and report a concrete blocker.
