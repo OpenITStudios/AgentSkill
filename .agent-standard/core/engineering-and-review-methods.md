@@ -1,6 +1,6 @@
 # Engineering and Review — One Routine Pass, Conditional Methods
 
-**Canonical procedure owner.** Exact eight method definitions, positive/negative triggers, source commit pins, procedures and evaluation case IDs live in **`.agent-standard/methods.json`**. There is **one method registry**; do not duplicate its content in root rules, Skill metadata or more agent runners.
+**Canonical procedure owner.** Exact eight method definitions, positive/negative triggers, source commit pins, procedures and evaluation case IDs live in **`.agent-standard/methods.json`**. In the canonical AgentSkill repository, read `registry/methods.json`; `.agent-standard/methods.json` is its adopted destination. There is **one method registry**; do not duplicate its content in root rules, Skill metadata or more agent runners.
 
 ## Upstream provenance, freshness, and existing Skill preservation
 

@@ -53,7 +53,7 @@ A checkpoint is an **advisory pointer** to canonical evidence, not a source of n
 
 **For a lost acknowledgment or concurrent update, reread the actual remote state before any retry; do not force-push or blindly overwrite.** A committed checkpoint may record a previously observed branch SHA: its own commit advances HEAD, and the read-back/commit receipt identifies the persisted state without another bookkeeping commit. Copyable handoffs and chat messages alone are **UNSAVED**, not durable proof.
 
-Keep the packet minimal: `TOPIC | WORK_ID | GOAL+ACCEPTANCE | SOURCE_REF+LAST_OBSERVED_HEAD | CURRENT_DECISIONS+ORIGIN | SUPERSEDED/CONFLICTS | HOLDS+PERMISSION | COMPLETED_PROOF | UNKNOWN_OUTCOMES | NEXT_SAFE_STEP | SAVE_STATE`. Do not duplicate sensitive project content in a public standard. This is a *description of what to capture*, not a requirement to create a new owner or to write without permission.
+Use the active-work record and durable recovery requirements in `context-and-session-continuity.md`, including decision origin and SAVE_STATE. Do not duplicate sensitive project content in a public standard. This is a *description of what to capture*, not a requirement to create a new owner or to write without permission.
 
 ## Interrupted or ambiguous side effects
 

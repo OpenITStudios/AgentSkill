@@ -21,6 +21,8 @@ Categories are a **navigation map**, not new agent instances, Skill files or com
 
 **Preservation rule:** Existing project Skills and agents—including any installed Karpathy/Ponytail Skills—remain owned by their original project. A portable `method` reference is not a replacement for an installed Skill. Inventory and preserve actual assets before any authorized change to a target repository.
 
+**Registry location:** `registry/methods.json` in canonical AgentSkill maps to `.agent-standard/methods.json` in adopted repositories; use the applicable source, not a duplicate registry.
+
 **Upstream rule:** The method registry records **reviewed, pinned source**. When a selected method requires current guidance, inspect that method's publisher and relevant file on the live upstream ref if accessible, compare with the pinned revision, and review changes before any adaptation. Do not fetch all eight sources for every task or claim stale references are current.
 
 ## Authority
