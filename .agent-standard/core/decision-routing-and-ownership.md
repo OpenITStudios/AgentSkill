@@ -4,11 +4,7 @@
 
 ## Decision before action
 
-For a bounded task, infer only the smallest safe contract needed. For complex work, record:
-
-`GOAL | RESULT | AUTHORIZED_EFFECTS | SCOPE/NON-GOALS | SELECTED_REPO/REF/HEAD | CURRENT_HOLDS | PRIMARY_OWNER | MATERIAL_UNKNOWN | NEXT_SAFE_ACTION | REQUIRED_PROOF | STOP`
-
-Do not turn this into a user-facing questionnaire or a mandatory planning document. The agent should work directly when requirements and authority are already clear.
+Use the goal and acceptance contract in `execution-sop.md`; retain decision-critical facts in the existing active-work record when needed. Work directly when requirements and authority are clear; no separate planning document or questionnaire is required.
 
 Distinguish the requested outcome, proposed diagnosis or solution, mandatory constraints and unresolved design choices. For a material change, check the current target's intended use and whether it already satisfies acceptance; if so, report the verified no-op without a cosmetic commit. Do not substitute a different solution for an explicitly required design without resolving the material difference. Resolve conflicting acceptance requirements before the affected write; preserve explicit non-goals and applicable safety invariants.
 

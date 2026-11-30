@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Replace category-based policy navigation with direct question-to-owner lookup and reuse the existing goal contract.
 - Simplify progressive context loading and reuse the canonical active-work record for historical recovery without changing recovery depth or proof requirements.
 - Align GitHub operational checks with the four-stage workflow and delegate detailed tool selection to its existing owner.
 - Consolidate overlapping decomposition and progress instructions while retaining dependency, permission, evidence and recovery gates.
