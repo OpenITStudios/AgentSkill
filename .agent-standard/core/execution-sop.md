@@ -83,6 +83,12 @@ Before any **newly discovered subtask** or another round of changes, classify it
 
 If local/native checks are held in `CHATGPT_GITHUB`, do not keep coding or request localtest merely to obtain runtime PASS; state `SOURCE_COMMITTED / LOCAL_TEST_DEFERRED` where accurate and stop at the source boundary. Conversely, do **not** stop early while an essential source defect or affected consumer still blocks the authorized specification. If the user explicitly gives a **new goal**, begin a fresh scoped decision instead of silently extending the completed one.
 
+## Progress after readiness
+
+Once goal, acceptance, authorization and prerequisites are established, perform the next permitted action in the same turn when tools allow. Do not reopen settled decisions without new material evidence or changed intent. A continuation must advance an acceptance unit, obtain decision-changing evidence, or identify a concrete blocker; repeating a plan or declaring readiness is not progress.
+
+When work exceeds reliable context or tool capacity, divide it into the smallest dependency-ordered acceptance units. Finish and verify the first unfinished unit before advancing. Commit independently coherent units when authorized; keep coupled changes together and never publish a broken intermediate state. If interrupted, preserve completed evidence and the exact next unfinished action in the existing checkpoint. Do not require another approval for already authorized work.
+
 ## ChatGPT-GitHub source efficiency
 
 Use the read/write/receipt selection in `tool-contracts-and-reliability.md` and source-reuse rules in `context-and-session-continuity.md`. If exact source remains present and its blob is confirmed unchanged, reuse it; do not repeatedly fetch identical files, all Skills or long history. When HEAD changes, inspect affected paths and refresh only stale owners. A hash or summary without source content is not sufficient.

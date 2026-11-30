@@ -67,4 +67,6 @@ During context recovery retain `GOAL | ACCEPTANCE | NON_GOALS | REPO/REF/HEAD | 
 
 ## Anti-loop
 
+On continuation, reconcile current HEAD, permissions and evidence, then resume the first unfinished authorized acceptance unit. Reuse settled decisions and verified completed units unless a material change invalidates them. Do not restart planning merely because the remaining work is large; narrow the next unit instead. See `execution-sop.md` for the progress contract.
+
 If two retries yield no new discriminating evidence, stop that retry strategy and reclassify the failure. Continue only independent safe work; identify the missing proof, actor or permission. A task is complete when accepted criteria are met—not when a context or token budget is exhausted.
