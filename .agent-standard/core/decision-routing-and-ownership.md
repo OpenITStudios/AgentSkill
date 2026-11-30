@@ -10,6 +10,8 @@ For a bounded task, infer only the smallest safe contract needed. For complex wo
 
 Do not turn this into a user-facing questionnaire or a mandatory planning document. The agent should work directly when requirements and authority are already clear.
 
+Distinguish the requested outcome, proposed diagnosis or solution, mandatory constraints and unresolved design choices. For a material change, check the current target's intended use and whether it already satisfies acceptance; if so, report the verified no-op without a cosmetic commit. Do not substitute a different solution for an explicitly required design without resolving the material difference. Resolve conflicting acceptance requirements before the affected write; preserve explicit non-goals and applicable safety invariants.
+
 Determine permitted actions directly from intent and permissions. Review, audit and research are read-only; validation does not authorize repair; production does not authorize system development. Use a fuller brief only when ownership, acceptance, architecture or cross-component implications are genuinely ambiguous.
 
 ## Intent and research readiness — mandatory decision, conditional depth

@@ -34,7 +34,7 @@ Inspection, audit, research and design are read-only unless separately authorize
 Resolve first wrong semantic owner. Read root/profile, relevant canonical documentation and one primary `SKILL.md`. Use helper skills only for independently needed capability; avoid preloading every skill and avoid duplicate router roles. Verify every skill's positive/negative trigger and host capability.
 
 ### Define acceptance
-`Goal → observable acceptance → forbidden shortcuts → selected owner → inputs/evidence → allowed actions → verification → STOP`. Record assumptions that affect implementation; do not manufacture requirements. For complex work add non-goals, architecture boundaries, affected consumers and rollback conditions.
+`Goal → observable acceptance → forbidden shortcuts → selected owner → inputs/evidence → allowed actions → verification → STOP`. Record assumptions that affect implementation; do not manufacture requirements. For material work, derive acceptance from the intended use and authoritative contract, including relevant failure behavior and preservation constraints. Apply goal lock throughout the workflow, not only at Close. For complex work add non-goals, architecture boundaries, affected consumers and rollback conditions.
 
 ### Clarification and broad research — before material implementation
 
