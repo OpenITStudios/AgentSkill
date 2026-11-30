@@ -15,10 +15,10 @@ Use for an authorized complex change that cannot safely proceed from a known bou
 
 Use the existing intent/readiness decision in `decision-routing-and-ownership.md` before producing a complex implementation brief. Recover the user's goal and accepted decisions from the conversation and current source, not guessed requirements. On an explicit broad research request, compare relevant original publishers, meaningful alternative approaches and counterevidence using `execution-sop.md` and `evidence-and-recovery.md`; do not settle an important architecture choice from one attractive repository.
 
-If a product-changing decision remains material, stay in `PLAN`, summarize goal/scope/acceptance, compare approaches and ask one specific question. Record the selected design, rejected material alternatives, affected owners, non-goals, evidence and remaining uncertainty within the existing project owner if persistent documentation is needed. **Do not implement a material unresolved design solely because the brief was written.** Research/design agreement and source-write authorization are separate. Do not invoke this Skill for clear bounded fixes.
+If a product-changing decision remains material, remain read-only, summarize goal/scope/acceptance, compare approaches and ask one specific question. Record the selected design, rejected material alternatives, affected owners, non-goals, evidence and remaining uncertainty within the existing project owner if persistent documentation is needed. **Do not implement a material unresolved design solely because the brief was written.** Research/design agreement and source-write authorization are separate. Do not invoke this Skill for clear bounded fixes.
 
 ## Procedure
-1. Recover current authority from `AGENTS.md`, `GITHUB_RULES.md` and the local profile. Confirm work is `DEVELOP`/`MAINTAIN`, not `INSPECT`/`PLAN`.
+1. Recover current authority from `AGENTS.md`, `GITHUB_RULES.md` and the local profile. Confirm the requested source change is authorized; inspection and design alone do not permit writes.
 2. Read minimal source, failing behavior and dependent contracts. Distinguish unverified hypothesis from observed root cause.
 3. Specify non-goals and architecture boundary, preserving the existing canonical owner. Use a spec/change record only when complexity warrants one.
 4. Break work into **coherent integration units**, not speculative micro-tasks. Choose the cheapest valid proof for each affected invariant.

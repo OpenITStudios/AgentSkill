@@ -14,7 +14,7 @@
 
 ## Mandatory execution-surface identification
 
-**Exactly two approved work methods:** `CHATGPT_GITHUB` and `LOCAL_PC_AGENT`. Identify the real current interface, tool execution origin and host **before** selecting task mode; see `.agent-standard/core/work-surfaces-and-phase-gates.md` and `host-identification.md`.
+**Exactly two approved work methods:** `CHATGPT_GITHUB` and `LOCAL_PC_AGENT`. Identify the real current interface, tool execution origin and host **before** acting; see `.agent-standard/core/work-surfaces-and-phase-gates.md` and `host-identification.md`.
 
 - When operating **in ChatGPT with connected GitHub and no authenticated user-PC tool access**, the current surface is `CHATGPT_GITHUB`. Complete the main architecture, coherent integrated source, written test fixtures, documentation and GitHub source review with authorized GitHub tools. **Do not ask for localtest**, do not require incremental user-PC tests, and **never use GitHub Actions/cloud CI/cloud agents/sandboxes as a substitute**. Localtest is `DEFERRED` until source work is complete and the user independently chooses the local-PC phase.
 - `LOCAL_PC_AGENT` applies only when actual **Claude Code, Codex CLI/IDE or OpenCode** is verified to execute against the user's PC workspace and the user has selected the local workflow. Identify **agent application** separately from underlying model/provider. A branch called `Local`, uploaded transcript, cloud container or desktop browser is **not** proof.
@@ -22,9 +22,9 @@
 - `SOURCE_READY_FOR_LOCAL` means completed source architecture and a precise later handoff, **not** a demand to test now or a claim of build/runtime PASS. Source corrections from later local feedback can be made on GitHub without restarting repeated test requests.
 
 ## Startup — bounded context
-1. Identify the target repository, selected branch, requested result and work mode. Pin actual HEAD before any material write; do not silently fall back to default `main`.
+1. Identify the target repository, selected branch, requested result and authorized effects. Pin actual HEAD before any material write; do not silently fall back to default `main`.
 2. Read this file, `GITHUB_RULES.md`, `.agent-standard/profile.json`, and **read the actual `.agent-standard/project-policy.md` when present or required by the profile** before routing a Skill or taking action. A profile note, link, path or lock is not proof that the local policy content was loaded. If a required local policy cannot be read, block the affected action; archived prior roots are history, not current instructions. Then load only relevant clauses from `.agent-standard/core/`. Missing or contradictory authority is a blocker for the affected action, not permission to guess.
-3. Choose `INSPECT`, `PLAN`, `DEVELOP`, `MAINTAIN`, `VALIDATE`, `PRODUCE` or `RELEASE` from intent and permission. `INSPECT` and `PLAN` are read-only by default.
+3. Determine authorized effects directly from user intent and permissions. Inspection, research and design are read-only by default; validation does not authorize repair. Release requires separate approval.
 4. Find the first semantic owner and smallest evidence needed. Use the positive/negative activation table in `.agent-standard/core/decision-routing-and-ownership.md` when routing is non-trivial. Load **one primary** relevant Skill only if actually discoverable on the current host; otherwise follow the source-owned procedure without claiming Skill activation. Abstain when no Skill adds value. A Skill is never an independent permission grant.
 
 ## Work discipline

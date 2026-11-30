@@ -6,13 +6,11 @@
 
 For a bounded task, infer only the smallest safe contract needed. For complex work, record:
 
-`GOAL | RESULT | MODE | SCOPE/NON-GOALS | SELECTED_REPO/REF/HEAD | CURRENT_HOLDS | PRIMARY_OWNER | MATERIAL_UNKNOWN | NEXT_SAFE_ACTION | REQUIRED_PROOF | STOP`
+`GOAL | RESULT | AUTHORIZED_EFFECTS | SCOPE/NON-GOALS | SELECTED_REPO/REF/HEAD | CURRENT_HOLDS | PRIMARY_OWNER | MATERIAL_UNKNOWN | NEXT_SAFE_ACTION | REQUIRED_PROOF | STOP`
 
 Do not turn this into a user-facing questionnaire or a mandatory planning document. The agent should work directly when requirements and authority are already clear.
 
-**Two independent axes:**
-- **Mode** = `INSPECT`, `PLAN`, `DEVELOP`, `MAINTAIN`, `VALIDATE`, `PRODUCE`, `RELEASE`. A request to review/audit/research is read-only, regardless of how many improvements are discovered. Validation is not permission for repair; production is not permission for system development.
-- **Complexity** = bounded / standard / complex. Use a fuller development brief only when ownership, acceptance, architecture or cross-component implications are genuinely ambiguous.
+Determine permitted actions directly from intent and permissions. Review, audit and research are read-only; validation does not authorize repair; production does not authorize system development. Use a fuller brief only when ownership, acceptance, architecture or cross-component implications are genuinely ambiguous.
 
 ## Intent and research readiness — mandatory decision, conditional depth
 
@@ -53,7 +51,7 @@ After identifying the **one primary semantic owner**, a material source change g
 
 ## Conditional skill selection
 
-1. Resolve mode and final output.
+1. Resolve authorized effects and final output.
 2. Determine the first wrong or necessary owner. A direct source/owner path may require **no** Skill for a bounded correction.
 3. Check positive and **negative** triggers. Select one primary Skill only where it contributes a real procedure or judgment.
 4. Read only its required source and direct references; supporting skills answer narrowly defined questions, not create parallel control planes.
@@ -61,7 +59,7 @@ After identifying the **one primary semantic owner**, a material source change g
 
 ## Activation decision table
 
-This is the **single canonical routing decision map**, not a new agent, Skill registry, or model-generated checklist. Apply it when the task's owner/Skill is non-obvious. Mode and permissions still come from root/profile. Evaluate positive and negative triggers; do not preload every Skill or method.
+This is the **single canonical routing decision map**, not a new agent, Skill registry, or model-generated checklist. Apply it when the task's owner/Skill is non-obvious. Permissions still come from current intent and root/profile. Evaluate positive and negative triggers; do not preload every Skill or method.
 
 | Route ID | Positive trigger | Primary selection | Negative trigger / abstain |
 | --- | --- | --- | --- |

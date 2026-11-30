@@ -20,7 +20,7 @@ Never invent an execution receipt, approval, performance number or claim of obse
 - A source-only ChatGPT/GitHub run cannot claim local/native PASS even if a code sandbox, CI tool or uploaded transcript exists.
 
 ## Minimum evidence receipt
-`taskId; repository; branch/ref; headSHA; actor/host; mode; changedOwners; action; testCommandOrObservation; outcome; evidencePointer; limitations; unresolved; timestamp(if actually observed)`.
+`taskId; repository; branch/ref; headSHA; actor/host; changedOwners; action; testCommandOrObservation; outcome; evidencePointer; limitations; unresolved; timestamp(if actually observed)`.
 The receipt is a reporting schema, not a command to create a separate status database for every task.
 
 ## Quality gates
@@ -64,6 +64,6 @@ At the source proof ceiling, decide: **CONTINUE** only for an unmet material in-
 
 
 ## Context and recovery checkpoint
-Keep the smallest recoverable packet: `Goal | Task mode | Repo | selected branch | observed SHA | user-authorized effects | active holds | primary owner | accepted decisions | completed | remaining | proof tier | next safe action`. On recovery, re-pin HEAD and compare current source; do not replay a prior unconfirmed write.
+Keep the smallest recoverable packet: `Goal | Repo | selected branch | observed SHA | user-authorized effects | active holds | primary owner | accepted decisions | completed | remaining | proof tier | next safe action`. On recovery, re-pin HEAD and compare current source; do not replay a prior unconfirmed write.
 
 Stop when the success condition is met; a required approval/permission is missing; a hold applies; the evidence ceiling prevents a claim; or retries do not reduce uncertainty. Make the blocker concrete, not a generic handoff request.

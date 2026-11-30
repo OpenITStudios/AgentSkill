@@ -6,7 +6,7 @@
 
 `ROUTE → REQUIRED → CONDITIONAL → REUSE → STOP LOADING`
 
-- **ROUTE:** identify goal, mode, primary owner, branch and actual host context.
+- **ROUTE:** identify goal, authorized effects, primary owner, branch and actual host context.
 - **REQUIRED:** current loaded root rules, selected profile (including holds), relevant owner and decisive source/evidence; one selected procedure if needed. Never trim mandatory safety or acceptance to fit a byte budget.
 - **CONDITIONAL:** one source/module/skill reference whose answer could alter the next decision. Open only that section before expanding.
 - **EXCLUDED by default:** all Skills, historical reports, vendor dumps, unrelated workstreams, private data without authorization and unavailable native-tool assumptions.
@@ -37,7 +37,7 @@ Full procedure: `commit-continuity-and-recovery.md`. Avoid preloading large next
 
 Preserve exactly the decision-critical packet:
 
-`USER_TOPIC | WORK_ID (OBSERVED/INFERRED) | GOAL | RESULT | MODE | REPO | SELECTED_REF | LAST_OBSERVED_HEAD | AUTHORIZED_EFFECTS | HOLDS | PRIMARY_OWNER | CURRENT_DECISIONS+EVIDENCE | SUPERSEDED/CONFLICTS | REQUIRED_SOURCE/REVISIONS | COMPLETED_RECEIPTS | UNKNOWN_OUTCOMES | REQUIRED_PROOF | NEXT_SAFE_STEP`
+`USER_TOPIC | WORK_ID (OBSERVED/INFERRED) | GOAL | RESULT | REPO | SELECTED_REF | LAST_OBSERVED_HEAD | AUTHORIZED_EFFECTS | HOLDS | PRIMARY_OWNER | CURRENT_DECISIONS+EVIDENCE | SUPERSEDED/CONFLICTS | REQUIRED_SOURCE/REVISIONS | COMPLETED_RECEIPTS | UNKNOWN_OUTCOMES | REQUIRED_PROOF | NEXT_SAFE_STEP`
 
 Checkpoint is a recovery aid, not an alternate truth store. After restarting, re-pin selected ref and verify current source. Reload any mandatory material genuinely lost during compaction; do not pretend a summary contains an unread reference. Never replay a non-idempotent write simply because it appeared as a pending step.
 
