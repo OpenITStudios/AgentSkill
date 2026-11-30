@@ -10,7 +10,7 @@ In `LOCAL_PC_AGENT`, local tests require verified actual user-PC tool execution 
 
 Always respect selected branch and project holds. A repo branch named `Local` never means local PC execution. See `.agent-standard/core/work-surfaces-and-phase-gates.md` and `host-identification.md`.
 
-## PIN → READ MINIMUM → DIAGNOSE → PERMISSION → WRITE → VERIFY → STOP
+## GitHub checks within Understand → Solve → Verify → Close
 1. **PIN:** Establish explicit repo, intended branch/ref, exact current HEAD, requested scope, current target blob/tree, user authorization and tool capability. Never silently redirect a request to the repository's default branch.
 2. **READ MINIMUM:** Read current primary owner and relevant consumers, contracts, tests and repository profile. Search/history are discovery, not current source authority; partial or truncated responses are not proof of absence.
 3. **DIAGNOSE:** Fix the first incorrect semantic owner. A stale test, invalid contract, broken workflow and actual source defect have different owners; do not edit the easiest file to hide a failure.

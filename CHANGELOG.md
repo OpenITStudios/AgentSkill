@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Reduce duplicated root communication and recovery prose; expose the execution trigger and align GitHub workflow navigation with the four-stage SOP.
 - Align remaining evaluation context with concrete task facts instead of complexity labels; document the single workflow and anti-loop cases.
 - Remove task-mode and complexity classification from active workflow and checkpoints; specify Instant-only ChatGPT templates while preserving action permissions and host boundaries.
 - Replace mandatory effort lanes with one adaptive workflow; preserve risk-based commit formats, safety checks and aligned normative/static regression source.

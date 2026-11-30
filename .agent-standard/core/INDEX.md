@@ -25,7 +25,7 @@ Categories are a **navigation map**, not new agent instances, Skill files or com
 
 ## Authority
 
-- Root: actual execution surface, task classification, basic safety and user scope.
+- Root: actual execution surface, authorized effects, basic safety and user scope.
 - Local profile: currently permitted branch, CI/test holds and protected data; not copied with core.
 - This index: **where** to find the answer.
 - One owner module: **what** contract governs that question.
