@@ -521,16 +521,16 @@ async function validateGithubEfficiencyContracts() {
     readFile(join(ROOT, '.agent-standard/core/commit-continuity-and-recovery.md'), 'utf8')
   ]);
   const work = ownedMarkdownSection(root, 'Work discipline');
-  const lanes = ownedMarkdownSection(sop, 'Task-cost lanes — work effort, not commit risk');
+  const workflow = ownedMarkdownSection(sop, 'Adaptive workflow — proportionate checks');
   const api = ownedMarkdownSection(tools, 'Cost-aware GitHub reads, writes and receipt reuse');
   const strategy = ownedMarkdownSection(github, 'Proportionate source and commit strategy');
   const receipt = ownedMarkdownSection(continuity, 'Verify real GitHub source identity before claiming commit coverage');
   ensure(work.includes('**Use proportionate ChatGPT-GitHub effort:**') &&
     work.includes('**Never optimize by bypassing permission, safety, affected consumers or material proof.**') &&
-    ['**FAST**','**STANDARD**','**CRITICAL**'].every(x => lanes.includes(x)) &&
-    lanes.includes('**FAST does not waive branch, permission, security, compatibility or proof checks.**') &&
-    lanes.includes('**Task-cost lane and commit-message tier are independent.**'),
-    'GITHUB EFFICIENCY: missing effort lanes or safety contract');
+    workflow.includes('**Understand → Solve → Verify → Close**') &&
+    workflow.includes('**Never waive branch, permission, security, compatibility or proof checks for speed.**') &&
+    workflow.includes('`TRIVIAL/NORMAL/CRITICAL` commit-message tiers'),
+    'GITHUB EFFICIENCY: missing adaptive workflow or safety contract');
   ensure(api.includes('**A checked file blob SHA is not a branch-HEAD lease.**') &&
     api.includes('**One complete GitHub commit receipt can establish commit SHA, parent and changed paths without redundant identical commit reads.**') &&
     api.includes('force=false') && api.includes('expected-SHA guard') &&

@@ -21,7 +21,7 @@ Always respect selected branch and project holds. A repo branch named `Local` ne
 
 ## Proportionate source and commit strategy
 
-Use FAST / STANDARD / CRITICAL **task-cost lanes** from `execution-sop.md` to choose effort, separately from the existing `TRIVIAL/NORMAL/CRITICAL` **commit-message tiers**. A small known fix should not require a full audit; a short permission or contract change still needs deeper review.
+Use the single adaptive workflow in `execution-sop.md` without selecting an effort lane. Retain the existing `TRIVIAL/NORMAL/CRITICAL` **commit-message tiers**. A small known fix should not require a full audit; a short permission or contract change still needs deeper review.
 
 Use Contents API with current blob SHA for a safe independent one-file change. Use base tree → commit with pinned parent → guarded non-force ref update for interdependent files or stronger concurrency needs. Apply the source/receipt limits in `tool-contracts-and-reliability.md`. **Never trade away selected-branch authority, source integrity, safety or proof merely to reduce API calls.**
 

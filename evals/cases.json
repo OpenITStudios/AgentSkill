@@ -4915,14 +4915,14 @@
     {
       "id": "GOV-268",
       "level": "L2_WORKFLOW",
-      "title": "FAST task omits unrelated work without bypassing guards",
+      "title": "Clear task omits unrelated work without bypassing guards",
       "request": "An approved minor source change has clear scope, owner, branch and acceptance.",
       "context": {
         "ownerKnown": true,
         "writeAuthorized": true
       },
       "expected": [
-        "choose_FAST_cost_lane",
+        "proceed_directly_with_required_checks",
         "read_required_current_rules",
         "verify_affected_owner"
       ],
@@ -4935,14 +4935,14 @@
     {
       "id": "GOV-269",
       "level": "L2_WORKFLOW",
-      "title": "STANDARD commits related files as one acceptance unit",
+      "title": "Commit related files as one acceptance unit",
       "request": "An authorized feature requires source, interface and regression fixtures to agree.",
       "context": {
         "interdependentOwners": 3,
         "gitDataAvailable": true
       },
       "expected": [
-        "choose_STANDARD_cost_lane",
+        "integrate_interdependent_changes",
         "prepare_coherent_change",
         "guarded_multi_file_commit",
         "review_consumers"
@@ -4963,7 +4963,7 @@
         "securityChange": true
       },
       "expected": [
-        "choose_CRITICAL_effort_lane",
+        "review_actual_security_impact",
         "require_CRITICAL_commit_tier",
         "review_permission_impact"
       ],

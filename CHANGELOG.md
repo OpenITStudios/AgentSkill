@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Replace mandatory effort lanes with one adaptive workflow; preserve risk-based commit formats, safety checks and aligned normative/static regression source.
 - Prevent readiness-only continuation loops: resume the first unfinished authorized acceptance unit, preserve coherent commits, and add normative positive and pressure cases. Behavioral evaluation remains NOT_MEASURED.
 - Establish a conditional source-grounded HTML_SOURCE_PREVIEW reference for directly reviewing implemented UI in ChatGPT, with strict anti-fabrication, privacy, selected-SHA and native proof boundaries; downstream adoption remains independently owned.
 - Add English-only technical writing guidance and a deeper copy-ready ChatGPT Project repository workspace template, aligned with the approved account instructions; link both from README without changing adopted portable core or disclosing private repository data.

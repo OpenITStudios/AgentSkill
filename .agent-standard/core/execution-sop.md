@@ -25,27 +25,17 @@ Capture `repo`, `selectedRef`, `currentHead`, `userGoal`, `userScope`, `taskMode
 - `PRODUCE`: execute a domain task with target-specific input/output/approval boundaries.
 - `RELEASE`: separately controlled promotion, packaging or deployment.
 
-For ChatGPT/GitHub source work, select the FAST / STANDARD / CRITICAL effort lane below instead of repeating a second bounded/standard/complex classification. Only material complexity needs a fuller decision record. Other task modes still use proportional review without creating another classifier.
+## Adaptive workflow — proportionate checks
 
-## Task-cost lanes — work effort, not commit risk
+Use one workflow: **Understand → Solve → Verify → Close**. These are logical checks, not additional stages, turns or artifacts. Work directly on a clear bounded task; expand source inspection, alternatives and review only when actual uncertainty, dependencies or risk require it.
 
-In `CHATGPT_GITHUB`, use the **least costly complete** workflow that meets acceptance. These are effort lanes, not new agents, task modes, authorization classes or commit formats.
-
-| Lane | Suitable work | Cost-proportionate response |
-| --- | --- | --- |
-| **FAST** | Narrow, low-complexity task with known owner, scope and approval | Read current required rules/profile and owner, check affected consumers, make a complete edit, verify source and STOP |
-| **STANDARD** | Several related source, contract or regression files | Inspect only relevant owners/consumers, prepare one coherent acceptance unit before writing and verify integration |
-| **CRITICAL** | Material interface, security, permission, migration, architecture or unresolved design | Review applicable decisions, risks, affected consumers and compatibility before any authorized change |
-
-**FAST does not waive branch, permission, security, compatibility or proof checks.** A one-line policy change can be CRITICAL. Do not force broad research, unnecessary approvals, long specs or extra validators for a known harmless correction; do not use FAST when scope or safety is unresolved. Existing task modes still govern authorization.
-
-**Task-cost lane and commit-message tier are independent.** Apply existing `TRIVIAL/NORMAL/CRITICAL` commit rules by change risk. Prefer one coherent acceptance unit per commit; multiple commits are appropriate when independent milestones or rollback boundaries justify them. Neither fewer commits nor fewer API calls defines success.
+**Never waive branch, permission, security, compatibility or proof checks for speed.** A short security or contract change can require deeper review. Retain the existing `TRIVIAL/NORMAL/CRITICAL` commit-message tiers by change risk. Prefer one coherent acceptance unit per commit; separate independent milestones only when justified.
 
 ### Bounded reasoning with the selected model
 
 Use the user's selected model and effort; do not require escalation to a higher reasoning mode. Within the existing SOP, understand the goal and current evidence, solve the decision, verify against acceptance, and close. These are logical checks, not additional stages or turns.
 
-For a known-owner FAST task, keep one compact pass. For STANDARD or CRITICAL work, decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
+For a known-owner task, keep one compact pass. Decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
 
 ## 3. ROUTE once
 Resolve first wrong semantic owner. Read root/profile, relevant canonical documentation and one primary `SKILL.md`. Use helper skills only for independently needed capability; avoid preloading every skill and avoid duplicate router roles. Verify every skill's positive/negative trigger and host capability.
