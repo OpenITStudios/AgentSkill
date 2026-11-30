@@ -7,7 +7,7 @@ Evaluate three different questions before every effect:
 2. **Allowed:** does the current user request and project profile permit **this specific action** on this target/ref/data class?
 3. **Proven:** what observation/receipt would demonstrate the action actually succeeded?
 
-A text prompt, SKILL.md or advertised plugin name does not create a tool connection, scope or permission. A successful API transport acknowledgment is not necessarily a persisted state transition or an accepted product result.
+A text prompt, SKILL.md or advertised plugin name does not create a tool connection, scope or permission. A successful API transport acknowledgment is not necessarily a persisted state transition or an accepted product result. For material batch operations, reconcile requested item identities with confirmed completed, failed, skipped and unknown items; verify relevant postconditions rather than relying on aggregate success. Retry only eligible unfinished items after reconciliation, preserving confirmed results.
 
 ## Tool design contract (for project-owned engines)
 

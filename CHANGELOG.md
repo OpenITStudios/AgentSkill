@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Bind actual tool arguments and foreseeable indirect effects to current authority; handle cancellation, scoped rollback and partial batch outcomes.
 - Clarify intent, proposed diagnosis, target purpose, conflicting acceptance and verified no-op outcomes before implementation.
 - Reconcile remaining method freshness and agent-quality Skill wording with conditional upstream checks, read-only audit authority and Instant evaluation.
 - Tighten existing profile and method safety validation for known fields and uniqueness; author negative regression checks and define a ChatGPT Instant comparison using existing cases.
