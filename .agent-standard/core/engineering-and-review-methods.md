@@ -51,6 +51,12 @@ An official installer may transform generated host paths or templates. In that c
 
 Skip the coding pass entirely for simple factual discussion, ordinary non-code writing or read-only status that does not need engineering design.
 
+### Targeted challenge within the same engineering pass
+
+For material decisions, distinguish observed source facts, assumptions and unknowns. Challenge the selected solution with the most consequential plausible counterexample or competing explanation, using current source, contracts, affected consumers or permitted observations. Check the required positive behavior and relevant failure/preservation cases against acceptance. A second opinion from the same model without new evidence is not independent verification.
+
+If a check exposes a material mismatch, correct its first owner and recheck only the affected decision and consumers; otherwise close the pass. Do not require extra alternatives, repeated reviews, separate agents or a written reasoning artifact for a straightforward task. Unavailable evidence remains explicitly unverified; no model effort substitutes for it.
+
 ## First-pass code fit — contracts before edit
 
 **Verify the owning contract and affected consumers before writing code.** For material coding work, make one bounded source map using the actual selected revision: the first responsible function/module; its input/output types, schemas or tool contracts; the relevant callers and downstream consumers; existing reusable helpers; and the required positive and negative behavior. Start from the entrypoint, symbol, or observed failure and follow only decision-relevant references. A repository-wide file dump, new index, long design brief or separate review agent is not required for a known-owner fix.

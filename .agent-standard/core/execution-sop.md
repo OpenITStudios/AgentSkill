@@ -41,6 +41,12 @@ In `CHATGPT_GITHUB`, use the **least costly complete** workflow that meets accep
 
 **Task-cost lane and commit-message tier are independent.** Apply existing `TRIVIAL/NORMAL/CRITICAL` commit rules by change risk. Prefer one coherent acceptance unit per commit; multiple commits are appropriate when independent milestones or rollback boundaries justify them. Neither fewer commits nor fewer API calls defines success.
 
+### Bounded reasoning with the selected model
+
+Use the user's selected model and effort; do not require escalation to a higher reasoning mode. Within the existing SOP, understand the goal and current evidence, solve the decision, verify against acceptance, and close. These are logical checks, not additional stages or turns.
+
+For a known-owner FAST task, keep one compact pass. For STANDARD or CRITICAL work, decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
+
 ## 3. ROUTE once
 Resolve first wrong semantic owner. Read root/profile, relevant canonical documentation and one primary `SKILL.md`. Use helper skills only for independently needed capability; avoid preloading every skill and avoid duplicate router roles. Verify every skill's positive/negative trigger and host capability.
 
