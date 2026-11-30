@@ -231,10 +231,11 @@ async function validateSkillActivationPilot(evals) {
 
 function ownedMarkdownSection(markdown, title) {
   const lines = markdown.split(/\r?\n/);
-  const heading = '## ' + title;
-  const first = lines.indexOf(heading);
-  if (first < 0 || lines.indexOf(heading, first + 1) >= 0) return '';
-  let end = lines.findIndex((line, i) => i > first && /^## /.test(line));
+  const matches = lines.map((line, i) => ({ line, i })).filter(({ line }) => line === '## ' + title || line === '### ' + title);
+  if (matches.length !== 1) return '';
+  const first = matches[0].i;
+  const depth = lines[first].startsWith('### ') ? 3 : 2;
+  let end = lines.findIndex((line, i) => i > first && /^#{1,3} /.test(line) && line.indexOf(' ') <= depth);
   if (end < 0) end = lines.length;
   return lines.slice(first + 1, end).join('\n');
 }

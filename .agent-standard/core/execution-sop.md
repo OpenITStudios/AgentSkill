@@ -2,7 +2,16 @@
 
 **Owner:** AgentSkill. **Status:** normative v0.1.0-draft. A task need not execute every stage; stages are logical checks, not demands for extra artifacts.
 
-## 0. Identify the actual work surface
+## Adaptive workflow — proportionate checks
+
+Use one workflow: **Understand → Solve → Verify → Close**. These are logical checks, not additional stages, turns or artifacts. Work directly on a clear bounded task; expand source inspection, alternatives and review only when actual uncertainty, dependencies or risk require it.
+
+**Never waive branch, permission, security, compatibility or proof checks for speed.** A short security or contract change can require deeper review. Retain the existing `TRIVIAL/NORMAL/CRITICAL` commit-message tiers by change risk. Prefer one coherent acceptance unit per commit; separate independent milestones only when justified.
+
+
+## Understand
+
+### Identify the actual work surface
 
 - `CHATGPT_GITHUB`: ChatGPT conversation using GitHub for complete source architecture/integration. **No localtest request, no GitHub Actions/cloud CI workaround.** Never stop early to demand localtest while available source work remains.
 - `LOCAL_PC_AGENT`: actual user-PC workspace controlled by a verified Claude Code, Codex CLI/IDE or OpenCode session, with separately chosen `LOCAL_VALIDATION` phase. Only this surface can provide actual user-PC execution proof.
@@ -10,36 +19,24 @@
 
 See `work-surfaces-and-phase-gates.md` and `host-identification.md`. A model name, repo URL or branch `Local` does not define the work surface.
 
-## Continuity boot for returning GitHub tasks
+### Continuity boot for returning GitHub tasks
 
 When the user says "lanjutkan" or starts a new conversation, use `commit-continuity-and-recovery.md`: derive the **same topic** from the user, pin the selected ref/HEAD and read current source/holds first. Read historical commit continuity fields only when current source, status or accepted decisions leave a material gap. Resume the smallest permitted work; the newest Git commit may belong to a different topic and is never a task instruction.
 
-## 1. BOOT and current authority
+### Current authority
 Capture `repo`, `selectedRef`, `currentHead`, `userGoal`, `userScope`, `authorizedEffects`, `profileVersion`, available tools and active holds. A read-only request needs no mutation pipeline. Resolve the present owner from actual source, not recency of commits.
 
-## 2. Determine authorized effects
+### Determine authorized effects
 
 Inspection, audit, research and design are read-only unless separately authorized. Validation does not authorize repair. Source changes and domain production require current intent and applicable permissions. Promotion, packaging, deployment and release remain separately controlled. No task-mode or complexity classification is required.
 
-## Adaptive workflow — proportionate checks
-
-Use one workflow: **Understand → Solve → Verify → Close**. These are logical checks, not additional stages, turns or artifacts. Work directly on a clear bounded task; expand source inspection, alternatives and review only when actual uncertainty, dependencies or risk require it.
-
-**Never waive branch, permission, security, compatibility or proof checks for speed.** A short security or contract change can require deeper review. Retain the existing `TRIVIAL/NORMAL/CRITICAL` commit-message tiers by change risk. Prefer one coherent acceptance unit per commit; separate independent milestones only when justified.
-
-### Bounded reasoning with the selected model
-
-Use the user's selected model and effort; do not require escalation to a higher reasoning mode.
-
-For a known-owner task, keep one compact pass. Decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
-
-## 3. ROUTE once
+### Route once
 Resolve first wrong semantic owner. Read root/profile, relevant canonical documentation and one primary `SKILL.md`. Use helper skills only for independently needed capability; avoid preloading every skill and avoid duplicate router roles. Verify every skill's positive/negative trigger and host capability.
 
-## 4. DEFINE a decision-complete contract
+### Define acceptance
 `Goal → observable acceptance → forbidden shortcuts → selected owner → inputs/evidence → allowed actions → verification → STOP`. Record assumptions that affect implementation; do not manufacture requirements. For complex work add non-goals, architecture boundaries, affected consumers and rollback conditions.
 
-## Clarification and broad research — before material implementation
+### Clarification and broad research — before material implementation
 
 Use the `decision-routing-and-ownership.md` readiness decision after examining **already available** user context and current source; do not start with a generic questionnaire.
 
@@ -52,7 +49,47 @@ Use the `decision-routing-and-ownership.md` readiness decision after examining *
 
 **Do not implement a materially ambiguous design merely because sources were found.** A mature research summary is not an implementation authorization. Conversely, do not delay an already clear small fix with broad research, unnecessary interviews or new plan files. Preserve ChatGPT/GitHub source-only and test-on-hold restrictions.
 
-## Goal lock, scope guard and terminal STOP
+
+## Solve
+
+### Bounded reasoning with the selected model
+
+Use the user's selected model and effort; do not require escalation to a higher reasoning mode.
+
+For a known-owner task, keep one compact pass. Decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
+
+### Progress after readiness
+
+Once goal, acceptance, authorization and prerequisites are established, perform the next permitted action in the same turn when tools allow. Do not reopen settled decisions without new material evidence or changed intent. A continuation must advance an acceptance unit, obtain decision-changing evidence, or identify a concrete blocker; repeating a plan or declaring readiness is not progress.
+
+When work exceeds reliable context or tool capacity, divide it into the smallest dependency-ordered acceptance units. Finish and verify the first unfinished unit before advancing. Commit independently coherent units when authorized; keep coupled changes together and never publish a broken intermediate state. If interrupted, preserve completed evidence and the exact next unfinished action in the existing checkpoint. Do not require another approval for already authorized work.
+
+### ChatGPT-GitHub source efficiency
+
+Use the read/write/receipt selection in `tool-contracts-and-reliability.md` and source-reuse rules in `context-and-session-continuity.md`. If exact source remains present and its blob is confirmed unchanged, reuse it; do not repeatedly fetch identical files, all Skills or long history. When HEAD changes, inspect affected paths and refresh only stale owners. A hash or summary without source content is not sufficient.
+
+Prepare related changes and necessary regression source together. Do not create extra reports, validators or cleanup rounds without material acceptance value. Refresh HEAD and permissions before mutation; inspect the actual branch, parent, changed files and relevant source after writing. **Reducing tool calls never justifies unsafe writes, missing dependencies, skipped permissions or false proof.**
+
+### Execute only authorized effects
+Before each mutation perform the action-level preflight in `permission-and-security.md`. Check selected ref, current HEAD, file owner and hold. Prefer one coherent change, no duplicate state or framework stacking. Changes with irreversible effects need the actual platform's approval capability and user authorization.
+
+### Failure and recovery
+Observe the exact failure → classify source/test/tool/runtime/permission/context → identify falsifiable cause → apply bounded correction if allowed → revalidate at matching proof ceiling. If interrupted, checkpoint `goal/ref/head/owner/permissions/holds/completed/pending/evidence`. Re-read current source; never replay stale writes blindly.
+
+
+## Verify
+
+### Proof ceiling
+Use `evidence-and-recovery.md`. Source-level inspection can prove source properties only; an authored test cannot prove executable behavior. If tests are held, do not run them. Verify negative cases, preservation of critical invariants and affected consumers at the available level; never dilute a gate.
+
+### Commit/object evidence reconciliation
+
+When reporting a material GitHub commit, confirm the selected branch and exact commit identity through the **current GitHub source connection**. Check real parent/changed paths, partial file pages, and the user-approved scope. A commit-body syntax check or offline snapshot assessor is **not** an authenticated GitHub read, source-semantic acceptance or localtest. See `commit-continuity-and-recovery.md`.
+
+
+## Close
+
+### Goal lock, scope guard and terminal STOP
 
 **Canonical owner of goal completion.** At task start, retain a small internal decision contract: `USER_GOAL | REQUIRED_RESULT | ACCEPTANCE | SCOPE/NON-GOALS | AUTHORIZED_ACTIONS | PROOF_CEILING | STOP`. Derive it from actual user intent and current project source; do not make every small task a new spec, checklist, issue or user questionnaire. In long conversations, preserve this contract through compaction rather than replacing the original goal with the newest interesting detail.
 
@@ -69,39 +106,14 @@ Before any **newly discovered subtask** or another round of changes, classify it
 
 If local/native checks are held in `CHATGPT_GITHUB`, do not keep coding or request localtest merely to obtain runtime PASS; state `SOURCE_COMMITTED / LOCAL_TEST_DEFERRED` where accurate and stop at the source boundary. Conversely, do **not** stop early while an essential source defect or affected consumer still blocks the authorized specification. If the user explicitly gives a **new goal**, begin a fresh scoped decision instead of silently extending the completed one.
 
-## Progress after readiness
-
-Once goal, acceptance, authorization and prerequisites are established, perform the next permitted action in the same turn when tools allow. Do not reopen settled decisions without new material evidence or changed intent. A continuation must advance an acceptance unit, obtain decision-changing evidence, or identify a concrete blocker; repeating a plan or declaring readiness is not progress.
-
-When work exceeds reliable context or tool capacity, divide it into the smallest dependency-ordered acceptance units. Finish and verify the first unfinished unit before advancing. Commit independently coherent units when authorized; keep coupled changes together and never publish a broken intermediate state. If interrupted, preserve completed evidence and the exact next unfinished action in the existing checkpoint. Do not require another approval for already authorized work.
-
-## ChatGPT-GitHub source efficiency
-
-Use the read/write/receipt selection in `tool-contracts-and-reliability.md` and source-reuse rules in `context-and-session-continuity.md`. If exact source remains present and its blob is confirmed unchanged, reuse it; do not repeatedly fetch identical files, all Skills or long history. When HEAD changes, inspect affected paths and refresh only stale owners. A hash or summary without source content is not sufficient.
-
-Prepare related changes and necessary regression source together. Do not create extra reports, validators or cleanup rounds without material acceptance value. Refresh HEAD and permissions before mutation; inspect the actual branch, parent, changed files and relevant source after writing. **Reducing tool calls never justifies unsafe writes, missing dependencies, skipped permissions or false proof.**
-
-## 5. EXECUTE only authorized effects
-Before each mutation perform the action-level preflight in `permission-and-security.md`. Check selected ref, current HEAD, file owner and hold. Prefer one coherent change, no duplicate state or framework stacking. Changes with irreversible effects need the actual platform's approval capability and user authorization.
-
-## Source-to-local phase transition (not automatic)
-
-Do not impose a localtest step between source features. In ChatGPT/GitHub, finish agreed architecture and integration, document source-only evidence, author relevant tests, and produce one source-ready handoff when genuinely complete. Do not demand immediate user action. Local validation starts only when the user explicitly chooses an actual local PC agent and the prepared source revision is reconciled.
-
-## 6. VERIFY using a proof ceiling
-Use `evidence-and-recovery.md`. Source-level inspection can prove source properties only; an authored test cannot prove executable behavior. If tests are held, do not run them. Verify negative cases, preservation of critical invariants and affected consumers at the available level; never dilute a gate.
-
-## Material Git commit and future ChatGPT recovery
+### Material Git commit and future ChatGPT recovery
 
 For material changes, select **NORMAL** (five continuity fields) or **CRITICAL** (seven fields) according to real scope; reserve **TRIVIAL** for proven one-word non-policy documentation edits. Apply `commit-continuity-and-recovery.md` and the existing proof ceiling. A commit history note is not localtest, deployment authorization, or a new user instruction. Recovery is branch- and work-topic-scoped, with current status/source winning over old Next.
 
-## Commit/object evidence reconciliation
+### Source-to-local phase transition (not automatic)
 
-When reporting a material GitHub commit, confirm the selected branch and exact commit identity through the **current GitHub source connection**. Check real parent/changed paths, partial file pages, and the user-approved scope. A commit-body syntax check or offline snapshot assessor is **not** an authenticated GitHub read, source-semantic acceptance or localtest. See `commit-continuity-and-recovery.md`.
+Do not impose a localtest step between source features. In ChatGPT/GitHub, finish agreed architecture and integration, document source-only evidence, author relevant tests, and produce one source-ready handoff when genuinely complete. Do not demand immediate user action. Local validation starts only when the user explicitly chooses an actual local PC agent and the prepared source revision is reconciled.
 
-## 7. REPORT and STOP
+### Report and STOP
 **User-facing presentation must follow `user-facing-communication.md`:** answer first; write for the reader, not for the tool log; use a compact start-to-end diagram for complex flows when it is clearer; make technical details optional and never obscure uncertainty or source-only proof.
 Return concise: goal/result, repository/ref+SHA, changed owner/files, checks actually run and outcomes, pending proof, known risk, next authorized dependency. STOP when the goal is met, action denied, approval genuinely required, a blocker cannot be resolved safely, or retries no longer add evidence.
-
-## Failure and recovery
-Observe the exact failure → classify source/test/tool/runtime/permission/context → identify falsifiable cause → apply bounded correction if allowed → revalidate at matching proof ceiling. If interrupted, checkpoint `goal/ref/head/owner/permissions/holds/completed/pending/evidence`. Re-read current source; never replay stale writes blindly.

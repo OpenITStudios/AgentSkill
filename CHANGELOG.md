@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Organize the SOP under Understand, Solve, Verify and Close; retain owned policy sections and adapt the existing section reader to nested headings.
 - Reduce duplicated root communication and recovery prose; expose the execution trigger and align GitHub workflow navigation with the four-stage SOP.
 - Align remaining evaluation context with concrete task facts instead of complexity labels; document the single workflow and anti-loop cases.
 - Remove task-mode and complexity classification from active workflow and checkpoints; specify Instant-only ChatGPT templates while preserving action permissions and host boundaries.
