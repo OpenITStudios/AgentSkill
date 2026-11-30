@@ -8,7 +8,7 @@ Categories are a **navigation map**, not new agent instances, Skill files or com
 
 | Category | Canonical owner(s) | When relevant |
 | --- | --- | --- |
-| **01 Code Engineering** | `engineering-and-review-methods.md` + `.agent-standard/methods.json` | Material code development or review; one Karpathy + Ponytail pass |
+| **01 Code Engineering** | `engineering-and-review-methods.md` + `.agent-standard/methods.json` | Material code development or review; Minimal Complete Change (Karpathy + Ponytail, one pass) |
 | **02 Task Planning & Skill Routing** | `execution-sop.md`, `decision-routing-and-ownership.md`, `skill-authoring.md` | Work scope, primary owner, Skill activation or authoring |
 | **03 Tools & Execution Surface** | `work-surfaces-and-phase-gates.md`, `host-identification.md`, `tool-contracts-and-reliability.md` | GitHub/PC context, external tools, reliability or host transition |
 | **04 Security & Permissions** | `permission-and-security.md` | Every material side effect and authority conflict |

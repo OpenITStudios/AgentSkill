@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Name engineering procedures by practical function and reuse reviewed local guidance by default; retain method identities, provenance and conditional upstream checks.
 - Simplify active-work continuity to goal, unit, completed evidence, remaining work and next action; preserve recovery authority and invoke deeper history only on material gaps.
 - Make agent-quality audits explicitly read-only unless implementation is authorized; recover truncated tool batches from the first unread required item and preserve confirmed progress.
 - Organize the SOP under Understand, Solve, Verify and Close; retain owned policy sections and adapt the existing section reader to nested headings.
