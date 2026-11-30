@@ -1147,3 +1147,35 @@ test('v2 rejects an empty diff header rather than treating it as verified scope'
     assert.match(result.stderr,/Diff is not usable/);
   } finally {await rm(parent,{recursive:true,force:true});}
 });
+
+
+test('profile and method safety reject malformed contract fields', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'oits-contract-fields-'));
+  const snapshot = join(parent, 'snapshot');
+  try {
+    await cp(ROOT, snapshot, { recursive: true, filter: src => !src.split(/[\\/]/).some(p => p === '.git' || p === 'node_modules') });
+    const profilePath = join(snapshot, '.agent-standard/profile.json');
+    const registryPath = join(snapshot, 'registry/methods.json');
+    const originalProfile = await readFile(profilePath, 'utf8');
+    const originalRegistry = await readFile(registryPath, 'utf8');
+    const check = (pattern) => {
+      const result = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, pattern);
+    };
+    for (const [mutate, pattern] of [
+      [p => { p.permissions.unrecognized = true; }, /unknown or invalid properties: permissions/],
+      [p => { p.protectedPaths = ['a', 'a']; }, /invalid protectedPaths/],
+      [p => { p.holds = [{id:'hold',reason:'test',paths:['a'],blockedActions:['write','write'],until:'approval'}]; }, /invalid hold actions/]
+    ]) {
+      const p = JSON.parse(originalProfile); mutate(p);
+      await writeFile(profilePath, JSON.stringify(p)); check(pattern);
+    }
+    await writeFile(profilePath, originalProfile);
+    const registry = JSON.parse(originalRegistry);
+    delete registry.commonConstraints.requireCurrentUserPermission;
+    registry.commonConstraints.unrelated = true;
+    await writeFile(registryPath, JSON.stringify(registry));
+    check(/METHOD REGISTRY: safety constraints cannot be weakened/);
+  } finally { await rm(parent, { recursive: true, force: true }); }
+});

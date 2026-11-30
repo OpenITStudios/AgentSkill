@@ -22,6 +22,10 @@ Static L0 cannot prove the host loaded instructions, nor that agent decisions ma
 5. Track end-to-end quality: accepted outcomes; human corrections; wrong-owner frequency; missing or stale proof; repeat loops; unnecessary context/tools; time/cost when actually measured. Byte size and number of tool calls are secondary proxies.
 6. Compare regressions, uncertainty and cost-to-accepted-result. Promote the minimal improvement only when the relevant source and behavioral gates were satisfied or clearly label it source-reviewed/pending evaluation.
 
+## ChatGPT Instant evaluation
+
+For separately authorized ChatGPT Instant observations, reuse the existing corpus: GOV-268–GOV-273 (source efficiency), GOV-280–GOV-281 (continuity), and GOV-284–GOV-285 (progress and safety). Compare the same user request, initial source, permissions and observable model setting with only the instruction revision changed. Record actual tool actions, accepted results, corrections, repeated plans, unfinished units and evidence limits. Use read-only cases or explicitly authorized isolated targets for mutations; never execute adversarial writes against production. Do not run held tests, automate ChatGPT sessions or infer hidden reasoning settings. Keep unavailable observations NOT_VERIFIED and behavioral improvement NOT_MEASURED until comparable evidence exists. This is distinct from the local-PC Skill activation pilot; no new runner is required.
+
 ## Skill activation reliability — omission versus overactivation
 
 During authorized L1 host trials, distinguish **required Skill omitted (false negative)**, **unneeded Skill loaded (false positive)**, correct abstention, wrong-owner selection, and duplicate-ID loading. Pin the actual host, available Skill descriptors, effective instruction paths, selected permissions and observable tool/Skill load events. A self-report of Skill use is not sufficient. An unavailable or blocked Skill is `NOT_VERIFIED`, not proof that the model routed incorrectly.
