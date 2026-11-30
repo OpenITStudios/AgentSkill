@@ -32,7 +32,7 @@ Each transfer should carry:
 
 Every stage must name its input identity, accepted output, required proof and outstanding unknowns. Product-specific stage naming remains local. A quality or readiness label is valid only for the stage and revision actually observed; a geometry stage may pass without texturing/animation being ready.
 
-**Mutation invalidation:** if a source/target revision changes, invalidate affected downstream evidence. Do not retain an earlier visual/native ACCEPTED label for a materially changed artifact. Prefer targeted revalidation over repeating every historical check.
+**Mutation invalidation:** if a source/target revision changes, invalidate affected downstream evidence. Do not retain an earlier visual/native ACCEPTED label for a materially changed artifact. Prefer targeted revalidation over repeating every historical check. When a shared contract changes, reconcile all affected unit assumptions and dependent receipts before final integration; individually accepted stages do not establish end-to-end acceptance.
 
 **Correction convergence:** `Observed mismatch → owning stage → bounded correction → necessary dependent checks → updated receipt`. Count only verified changes toward progress; tool calls or reported completion alone do not prove convergence.
 

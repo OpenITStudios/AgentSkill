@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Preserve shared contracts across decomposition, group cyclic dependencies, and check relevant persistent-data compatibility and integration evidence.
 - Bind actual tool arguments and foreseeable indirect effects to current authority; handle cancellation, scoped rollback and partial batch outcomes.
 - Clarify intent, proposed diagnosis, target purpose, conflicting acceptance and verified no-op outcomes before implementation.
 - Reconcile remaining method freshness and agent-quality Skill wording with conditional upstream checks, read-only audit authority and Instant evaluation.

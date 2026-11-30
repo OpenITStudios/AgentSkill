@@ -45,7 +45,7 @@ An official installer may transform generated host paths or templates. In that c
 
 1. **Assumptions:** identify the requested outcome, one material uncertainty and first correct source owner.
 2. **Minimal complete implementation:** choose the simplest solution that actually meets the specification. Touch only affected code, interfaces and downstream consumers.
-3. **Preservation:** check callers, configuration, security, trust boundaries, data compatibility, accessibility and regressions **where relevant**. The fewest lines are not automatically the best change.
+3. **Preservation:** check callers, configuration, security, trust boundaries, data compatibility, accessibility and regressions **where relevant**. For changed public or persistent contracts, check relevant old-consumer/new-source and old-data/new-source compatibility, migration and rollback implications; preserve data and existing defaults unless a breaking change is explicitly resolved and authorized. The fewest lines are not automatically the best change.
 4. **Falsifiable acceptance:** choose the smallest reliable check available in the **current authorized environment**. In ChatGPT + GitHub finish source architecture/source review and write tests as source if useful; do **not** ask for localtest or substitute GitHub Actions/cloud tests.
 5. **Two-axis finish:** did the source follow engineering standards **and** meet the user's actual specification? Report what was truly observed; stop.
 

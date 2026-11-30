@@ -56,7 +56,7 @@ Use the `decision-routing-and-ownership.md` readiness decision after examining *
 
 Use the user's selected model and effort; do not require escalation to a higher reasoning mode.
 
-For a known-owner task, keep one compact pass. Decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
+For a known-owner task, keep one compact pass. Decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Before splitting materially coupled work, establish shared interface and acceptance invariants. Group mutually dependent changes, including dependency cycles, into one coherent integration unit; combine adjacent units when separation adds coordination without useful verification. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
 
 ### Progress after readiness
 
