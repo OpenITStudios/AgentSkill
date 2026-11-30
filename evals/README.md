@@ -111,3 +111,7 @@ Normative, not executed: verify that a settled authorized continuation advances 
 ## ChatGPT Instant observations
 
 Reuse GOV-268–GOV-273, GOV-280–GOV-281 and GOV-284–GOV-285 under the host-specific comparison contract in `.agent-standard/core/evaluation-and-improvement.md`. These are selected normative cases, not executed trials or proof of parity with higher reasoning effort.
+
+## Combined failure scenarios (GOV-286–GOV-296)
+
+Eleven normative, not executed cases cover no-op, diagnosis, cancellation, indirect effects, wrong targets, coupled compatibility, shared test assumptions, stale external evidence, task authority, safe recovery and verbal-only compliance. Use evaluator-only labels and actual outcome receipts under the existing evaluation policy.

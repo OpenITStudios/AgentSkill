@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Add combined failure evaluation cases and separate evaluator criteria from agent inputs; score task completion and safety independently.
 - Separate interrupted task authority, verify consequential recovered decisions against provenance, and return targeted recovery to the original acceptance unit; reuse the canonical checkpoint format.
 - Derive verification expectations from authoritative contracts, check consequential tool-result invariants and bind external-state evidence to its relevant conditions.
 - Preserve shared contracts across decomposition, group cyclic dependencies, and check relevant persistent-data compatibility and integration evidence.
