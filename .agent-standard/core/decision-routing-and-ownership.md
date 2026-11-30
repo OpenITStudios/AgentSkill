@@ -47,7 +47,7 @@ An implementation technology alone does not justify a new Skill. No separate Ski
 
 ## Methods are not Skills
 
-After identifying the **one primary semantic owner**, a material source change gets the **Karpathy + Ponytail single-pass** check from `.agent-standard/methods.json`. Use a conditional lens (Pstack, Harness², DeepSeek Harness, REA, UI UX Pro Max, or Matt Pocock) only for its positive trigger, and skip it on its negative trigger. A method is **not** a new installed Skill, agent, permission, mode or alternative project router.
+After identifying the **one primary semantic owner**, a material source change gets the **Minimal Complete Change (Karpathy + Ponytail, one pass)** check from `.agent-standard/methods.json`. Use a conditional lens (Pstack, Harness², DeepSeek Harness, REA, UI UX Pro Max, or Matt Pocock) only for its positive trigger, and skip it on its negative trigger. A method is **not** a new installed Skill, agent, permission, mode or alternative project router.
 
 ## Conditional skill selection
 
@@ -71,7 +71,7 @@ This is the **single canonical routing decision map**, not a new agent, Skill re
 | validation-only | User asks to validate or explain evidence without authorizing repair | `NONE` | Do not mutate the target or claim executed tests from source review; use a domain validation Skill only if genuinely available and relevant |
 | release-intent | User explicitly requests an authorized release or publication workflow | `NONE` | A draft, version discussion or review alone is not release approval; follow repository release/permission gates |
 
-`NONE` is **deliberate Skill abstention**, not omission of applicable root safety, communication or proof rules. `DOMAIN_LOCAL` selects the existing product Skill under its actual host discovery and permissions; never shadow it with a central meta Skill. For material code, apply Karpathy + Ponytail as **one adapted method pass**, separate from the primary Skill or no-Skill decision. Optional methods require positive and negative checks of `.agent-standard/methods.json`.
+`NONE` is **deliberate Skill abstention**, not omission of applicable root safety, communication or proof rules. `DOMAIN_LOCAL` selects the existing product Skill under its actual host discovery and permissions; never shadow it with a central meta Skill. For material code, apply Minimal Complete Change (Karpathy + Ponytail) as **one adapted method pass**, separate from the primary Skill or no-Skill decision. Optional methods require positive and negative checks of `.agent-standard/methods.json`.
 
 **Activation evidence:** identify candidate → exclude negative matches/collisions → verify actual advertised Skill ID/source and host permission → load only the selected procedure → perform the authorized task → verify the outcome. When host discovery/load is inaccessible, use the applicable source-owned procedure if available but label the Skill itself `NOT_VERIFIED`. A registry URL or repo file is not proof of activation. An explicit Skill request cannot grant missing host access or override a hold.
 

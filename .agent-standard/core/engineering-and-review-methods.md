@@ -6,7 +6,7 @@
 
 The eight registry methods are **reference-guided engineering approaches**. They are not automatically installed upstream Skills, substitute agent identities, or permission grants. **Never delete, rename, disable or shadow project-owned Karpathy/Ponytail or other existing Skills/agents** merely to consolidate generic policy. When a project already has one of these Skills, read its actual local instructions when activated; reuse the method registry only as an adapted baseline, and preserve project-specific behavior.
 
-**Before relying on an external method for material engineering work, when relevant source access is available:**
+**When a live upstream check is material to freshness, provenance, adaptation or the task decision, use the following procedure:**
 
 1. Use the reviewed local procedure by default. Select **only the active method(s)**: Minimal Complete Change (Karpathy + Ponytail) for material code work and at most one optional method warranted by the task. Check live upstream only when freshness, provenance, adaptation or a material decision requires it; do not refresh all eight for every task.
 2. Identify the **original publisher/maintainer's repository** from `.agent-standard/methods.json` provenance, distinguish a community adaptation from the attributed person's own publication, and check that the source repository and exact `reviewedPath` still exist. The Karpathy Guidelines entry is a **community adaptation**, not proof of official endorsement by Andrej Karpathy.
