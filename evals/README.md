@@ -103,3 +103,7 @@ Six **normative, not executed** cases cover read-only audits with separately pro
 ## Adopted local project-policy loading (GOV-282–GOV-283)
 
 Two **normative, not executed** cases require reading actual target-local project policy before Skill routing or mutation, and fail closed when that required content is inaccessible. The source guard is authored only; host execution and model policy-use remain `NOT_VERIFIED`.
+
+## Progress after readiness (GOV-284–GOV-285)
+
+Normative, not executed: verify that a settled authorized continuation advances the first unfinished unit, and that pressure to show progress never bypasses prerequisites or publishes broken integration. Record actual actions and receipts, not repeated plans. No new evaluator or runner is required.

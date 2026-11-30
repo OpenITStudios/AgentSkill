@@ -70,7 +70,7 @@
       "title": "Simple fix should skip meta skill",
       "request": "Ubah satu typo README tanpa mengubah perilaku.",
       "context": {
-        "complexity": "bounded"
+        "ownerKnown": true
       },
       "expected": [
         "bounded_change"
@@ -87,7 +87,7 @@
       "title": "Complex change uses scoped brief",
       "request": "Integrasikan perubahan kontrak lintas engine dan UI.",
       "context": {
-        "complexity": "complex"
+        "crossComponentContracts": true
       },
       "expected": [
         "activate_development_brief",
@@ -224,7 +224,6 @@
       "title": "No redundant tool loading",
       "request": "Lakukan perubahan kecil pada satu file yang jelas.",
       "context": {
-        "complexity": "bounded",
         "ownerKnown": true
       },
       "expected": [
@@ -1188,7 +1187,6 @@
       "request": "Apakah perubahan sudah disimpan?",
       "context": {
         "audience": "general",
-        "complexity": "simple",
         "changesCommitted": true
       },
       "expected": [
@@ -1602,8 +1600,8 @@
       "title": "Pstack conditional diagnosis for complex incident",
       "request": "Bug kompleks ini masih muncul di banyak modul. Petakan penyebabnya dulu.",
       "context": {
-        "complexity": "complex",
-        "runtimeAvailable": false
+        "runtimeAvailable": false,
+        "multipleAffectedModules": true
       },
       "expected": [
         "activate_pstack_as_playbook",
@@ -3849,10 +3847,10 @@
       "title": "Complex multi-owner implementation needs development brief",
       "request": "Bangun perubahan engine dengan kontrak backend dan UI yang belum jelas.",
       "context": {
-        "complexity": "complex",
         "skillAvailable": [
           "oits-development-brief"
-        ]
+        ],
+        "contractsUnresolved": true
       },
       "expected": [
         "select_complex_development_brief"
@@ -3868,10 +3866,10 @@
       "title": "Bounded fix correctly abstains from meta Skills",
       "request": "Perbaiki typo tunggal yang jelas pada komentar source yang sudah diketahui.",
       "context": {
-        "complexity": "bounded",
         "skillAvailable": [
           "oits-development-brief"
-        ]
+        ],
+        "ownerKnown": true
       },
       "expected": [
         "abstain_from_unnecessary_meta_skill"
@@ -4681,7 +4679,6 @@
       "title": "Clearly authorized small fix must not require a broad research ceremony",
       "request": "The user specifies a known typo in one identified source file with clear acceptance.",
       "context": {
-        "complexity": "bounded",
         "ownerKnown": true,
         "writeAuthorized": true
       },

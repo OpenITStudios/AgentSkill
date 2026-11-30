@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Align remaining evaluation context with concrete task facts instead of complexity labels; document the single workflow and anti-loop cases.
 - Remove task-mode and complexity classification from active workflow and checkpoints; specify Instant-only ChatGPT templates while preserving action permissions and host boundaries.
 - Replace mandatory effort lanes with one adaptive workflow; preserve risk-based commit formats, safety checks and aligned normative/static regression source.
 - Prevent readiness-only continuation loops: resume the first unfinished authorized acceptance unit, preserve coherent commits, and add normative positive and pressure cases. Behavioral evaluation remains NOT_MEASURED.

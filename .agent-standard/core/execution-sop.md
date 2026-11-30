@@ -29,7 +29,7 @@ Use one workflow: **Understand → Solve → Verify → Close**. These are logic
 
 ### Bounded reasoning with the selected model
 
-Use the user's selected model and effort; do not require escalation to a higher reasoning mode. Within the existing SOP, understand the goal and current evidence, solve the decision, verify against acceptance, and close. These are logical checks, not additional stages or turns.
+Use the user's selected model and effort; do not require escalation to a higher reasoning mode.
 
 For a known-owner task, keep one compact pass. Decompose only when coupled decisions cannot be reliably resolved together: order the smallest decision units by dependency, retain their evidence and unresolved assumptions, then integrate against the original acceptance and affected consumers. Do not split coherent writes merely because analysis was decomposed. If a material uncertainty remains, seek the smallest discriminating evidence or one decision-changing clarification; if unavailable, report the specific limit and stop the affected action. Never lower a gate to fit the model budget.
 

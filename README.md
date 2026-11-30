@@ -19,7 +19,7 @@ Choose the path for your task. Reading these files does not authorize changes to
 | Configure the ChatGPT repository workspace | [English Project Instructions](docs/templates/chatgpt-project-workspace-instructions.md) |
 | Browse OpenITStudios projects | [Public repository inventory](docs/repository-inventory.md) (three categories; private identities excluded) |
 
-For source work, identify the selected repository, branch, exact HEAD, and requested outcome. Read the applicable rules and only the relevant owner documents. A GitHub URL or Skill source file does not prove that an agent host loaded those instructions.
+Use one adaptive workflow: **Understand → Solve → Verify → Close**. No task or effort classifier is required. For source work, identify the selected repository, branch, exact HEAD, and requested outcome. Read the applicable rules and only the relevant owner documents. A GitHub URL or Skill source file does not prove that an agent host loaded those instructions.
 
 ## Example: review AgentSkill source in ChatGPT
 
