@@ -62,7 +62,7 @@ These are **choices among existing connected tools**, not a new gateway or rigid
 
 ## Deterministic first, generative only where useful
 
-Use the cheapest grounded query, schema check, hash, diff, parser or exact-state assertion before invoking broad agent reasoning if those checks fully settle the task. Conversely, do not replace qualitative judgment or visual acceptance with a purely numeric proxy. A deterministic gate is not a reason to ignore missing meaningful evidence.
+Use the cheapest grounded query, schema check, hash, diff, parser or exact-state assertion before invoking broad agent reasoning if those checks fully settle the task. Conversely, do not replace qualitative judgment or visual acceptance with a purely numeric proxy. A deterministic gate is not a reason to ignore missing meaningful evidence. For consequential tool results, check decision-relevant invariants such as target identity, requested coverage, revision, value bounds or consistency with authoritative state. A well-formed success response may still contain incorrect data; obtain a discriminating observation when a mismatch or material uncertainty exists, rather than rereading every result by default.
 
 ## Failure classes and retry ceilings
 

@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Derive verification expectations from authoritative contracts, check consequential tool-result invariants and bind external-state evidence to its relevant conditions.
 - Preserve shared contracts across decomposition, group cyclic dependencies, and check relevant persistent-data compatibility and integration evidence.
 - Bind actual tool arguments and foreseeable indirect effects to current authority; handle cancellation, scoped rollback and partial batch outcomes.
 - Clarify intent, proposed diagnosis, target purpose, conflicting acceptance and verified no-op outcomes before implementation.
