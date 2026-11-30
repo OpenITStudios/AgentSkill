@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Make agent-quality audits explicitly read-only unless implementation is authorized; recover truncated tool batches from the first unread required item and preserve confirmed progress.
 - Organize the SOP under Understand, Solve, Verify and Close; retain owned policy sections and adapt the existing section reader to nested headings.
 - Reduce duplicated root communication and recovery prose; expose the execution trigger and align GitHub workflow navigation with the four-stage SOP.
 - Align remaining evaluation context with concrete task facts instead of complexity labels; document the single workflow and anti-loop cases.

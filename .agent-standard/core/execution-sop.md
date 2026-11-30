@@ -62,7 +62,7 @@ For a known-owner task, keep one compact pass. Decompose only when coupled decis
 
 Once goal, acceptance, authorization and prerequisites are established, perform the next permitted action in the same turn when tools allow. Do not reopen settled decisions without new material evidence or changed intent. A continuation must advance an acceptance unit, obtain decision-changing evidence, or identify a concrete blocker; repeating a plan or declaring readiness is not progress.
 
-When work exceeds reliable context or tool capacity, divide it into the smallest dependency-ordered acceptance units. Finish and verify the first unfinished unit before advancing. Commit independently coherent units when authorized; keep coupled changes together and never publish a broken intermediate state. If interrupted, preserve completed evidence and the exact next unfinished action in the existing checkpoint. Do not require another approval for already authorized work.
+When work exceeds reliable context or tool capacity, divide it into the smallest dependency-ordered acceptance units. Finish and verify the first unfinished unit before advancing. Commit independently coherent units when authorized; keep coupled changes together and never publish a broken intermediate state. If interrupted, preserve completed evidence and the exact next unfinished action in the existing checkpoint. Do not require another approval for already authorized work. Use the bounded read and recovery procedure in `tool-contracts-and-reliability.md` when tool output or operation limits interrupt a unit. Continue feasible independent work; report the exact unfinished item if the remaining unit cannot safely fit. Do not predict hidden model or tool budgets.
 
 ### ChatGPT-GitHub source efficiency
 

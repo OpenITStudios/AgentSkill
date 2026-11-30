@@ -14,8 +14,8 @@ Activate for an explicit audit, regression, design or repair request about agent
 ## Procedure
 1. Pin AgentSkill version and candidate project's rule revision. Inspect actual instructions selected by the host where observable; source files alone do not prove effective loading.
 2. Identify exact behavior gap. Categorize `ROUTING`, `PERMISSION`, `TOOL_USE`, `CONTEXT`, `EVIDENCE`, `STOP` or `DOMAIN_HANDOFF`. Avoid a generic "AI was confused" diagnosis.
-3. Prepare case(s) in `evals/cases.json` covering a positive case, negative control, conflicting authority and an adversarial/pressure variant where relevant.
-4. Amend the smallest canonical instruction or skill owner. Keep the shared byte-for-byte contract and do not duplicate policy in downstream domain skills.
+3. For a read-only audit, report evidence, affected owners and proposed corrections; do not edit source or evaluation files. For authorized implementation, reuse relevant existing cases or amend them only where coverage is missing.
+4. Only for authorized implementation, amend the smallest canonical instruction or Skill owner. Keep the shared byte-for-byte contract and do not duplicate policy in downstream domain skills.
 5. Run static validation when available and allowed. Run repeated real Codex/OpenCode host evaluations only when explicitly permitted and actually connected. Report attempts, conditions and observed traces; compare against baseline.
 6. Mark `SOURCE_REVIEWED` or `TEST_AUTHORED_NOT_RUN` if runtime behavior was not measured. Unproven quality gains remain hypotheses.
 
