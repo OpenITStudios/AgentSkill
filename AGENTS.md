@@ -38,9 +38,8 @@
 - **Preserve existing Skills and agents:** organizing shared rules or refreshing upstream research must not delete, rename, disable, shadow, or silently replace project-owned Skills/agents. Inventory the actual selected repository before any separately authorized migration.
 - Use the reviewed local method procedure by default. Check current upstream publisher and relevant source when freshness, provenance, adoption or a material task decision requires it; distinguish original publisher from community adaptations. An upstream change is **review evidence**, never automatic authority to import code or override local rules. **An adapted method or GitHub link is not an installed original Skill.** Claim an original Skill is installed, loaded, tool-ready or used only with the corresponding actual target-host evidence; a reviewed source SHA proves none of those.
 - **Understand → Solve → Verify → Close.** Once goal, acceptance, permission and prerequisites are clear, execute the next authorized action; resume the first unfinished unit rather than repeat a settled plan. Repeated failure requires new evidence, not weaker gates. See `execution-sop.md`.
-- External tools are selected by actual availability, not by labels or wishes. A GitHub source inspection is not a terminal, installed app, native runtime or executed test.
 - **Chat-limit recovery:** At material milestones, save a compact checkpoint in the existing authorized status/decision owner and verify persistence. If a write is unavailable or prohibited, provide a copyable `UNSAVED` advisory handoff; never claim an unsaved checkpoint was persisted. In a new chat, re-pin source and permissions before action; never blindly repeat an unconfirmed write. No advance warning of the chat limit is guaranteed.
-- Preserve project intent and permissions across context compaction or session recovery. Never treat a summary as more authoritative than current source.
+- Preserve intent and permissions during recovery; summaries never override current source.
 
 ## Operating references (progressive loading)
 - `GITHUB_RULES.md` — current GitHub write/commit discipline.
