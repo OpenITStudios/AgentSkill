@@ -114,4 +114,4 @@ Do not impose a localtest step between source features. In ChatGPT/GitHub, finis
 
 ### Report and STOP
 **User-facing presentation must follow `user-facing-communication.md`:** answer first; write for the reader, not for the tool log; use a compact start-to-end diagram for complex flows when it is clearer; make technical details optional and never obscure uncertainty or source-only proof.
-Return concise: goal/result, repository/ref+SHA, changed owner/files, checks actually run and outcomes, pending proof, known risk, next authorized dependency. STOP when the goal is met, action denied, approval genuinely required, a blocker cannot be resolved safely, or retries no longer add evidence.
+Return concise: goal/result, repository/ref+SHA, changed owner/files, checks actually run and outcomes, pending proof, known risk, next authorized dependency. Use the reporting decision above: STOP for completed scope; BLOCKED for an unresolved required prerequisite; CONTINUE for feasible authorized work; PROPOSED for separate future work. Stop the affected action when denied or retries add no evidence.

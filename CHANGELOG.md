@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Reconcile the final SOP reporting instruction with the existing STOP, BLOCKED, CONTINUE and PROPOSED definitions after instruction consolidation.
 - Replace category-based policy navigation with direct question-to-owner lookup and reuse the existing goal contract.
 - Simplify progressive context loading and reuse the canonical active-work record for historical recovery without changing recovery depth or proof requirements.
 - Align GitHub operational checks with the four-stage workflow and delegate detailed tool selection to its existing owner.
