@@ -4,14 +4,7 @@
 
 ## Load progressively
 
-`ROUTE → REQUIRED → CONDITIONAL → REUSE → STOP LOADING`
-
-- **ROUTE:** identify goal, authorized effects, primary owner, branch and actual host context.
-- **REQUIRED:** current loaded root rules, selected profile (including holds), relevant owner and decisive source/evidence; one selected procedure if needed. Never trim mandatory safety or acceptance to fit a byte budget.
-- **CONDITIONAL:** one source/module/skill reference whose answer could alter the next decision. Open only that section before expanding.
-- **EXCLUDED by default:** all Skills, historical reports, vendor dumps, unrelated workstreams, private data without authorization and unavailable native-tool assumptions.
-- **REUSE:** reuse a still-current source actually present in the agent's effective context. A URL, filename, hash or `context_ready` bit alone does **not** prove that its contents survived compaction.
-- **STOP LOADING:** sufficient evidence reached, or the remaining action requires authorization/another host. Do not continually browse to avoid a decision.
+Load the current mandatory rules/profile, goal, authority, responsible source and decisive evidence. Open additional policy or Skill sections only when they can change the next decision. Reuse current source actually present in context; a URL, hash or summary alone is not loaded content. Exclude unrelated Skills, history, vendor dumps, unauthorized private data and unsupported runtime assumptions. Stop loading when evidence is sufficient or the next action is blocked. Never trim safety or acceptance to meet a size target.
 
 ## Stable instruction prefix / volatile task tail
 
@@ -29,7 +22,7 @@ Every material mutation can invalidate observations of affected artifacts. Reuse
 
 ## Branch-scoped GitHub history and live status
 
-Keep **current active status** short in the *existing* canonical operations/CONTEXT owner. Recover user topic and current branch/HEAD, source, permissions and holds first. If the current status/source and accepted decisions already resolve the requested continuation, skip history loading. Otherwise inspect 30 branch-wide commit metadata, expand cumulative 50/100 only on evidence gaps and trace older Work/path/decision history without a cutoff when necessary. Reconcile current/superseded decisions, checkpoint ancestry and changed source; neither latest commit nor historical Next is authority.
+Keep **current active status** short in the *existing* canonical operations/CONTEXT owner. Recover user topic and current branch/HEAD, source, permissions and holds first. If the current status/source and accepted decisions already resolve the requested continuation, skip history loading. Otherwise use the branch-scoped adaptive history procedure in `commit-continuity-and-recovery.md` (30/50/100 and targeted older evidence without cutoff). Reconcile current/superseded decisions, checkpoint ancestry and changed source; neither latest commit nor historical Next is authority.
 
 Full procedure: `commit-continuity-and-recovery.md`. Avoid preloading large next-action histories, creating new progress databases, or assuming a link/hash means the necessary content was actually loaded.
 

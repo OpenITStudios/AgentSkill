@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Simplify progressive context loading and reuse the canonical active-work record for historical recovery without changing recovery depth or proof requirements.
 - Align GitHub operational checks with the four-stage workflow and delegate detailed tool selection to its existing owner.
 - Consolidate overlapping decomposition and progress instructions while retaining dependency, permission, evidence and recovery gates.
 - Reconcile checkpoint references and distinguish canonical method registry source from its adopted destination during blindspot integration review.
