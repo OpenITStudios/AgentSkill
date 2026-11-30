@@ -35,9 +35,11 @@ Full procedure: `commit-continuity-and-recovery.md`. Avoid preloading large next
 
 ## Safe compaction checkpoint
 
-Preserve exactly the decision-critical packet:
+Keep one compact active-work record, only when work spans units or interruptions:
 
-`USER_TOPIC | WORK_ID (OBSERVED/INFERRED) | GOAL | RESULT | REPO | SELECTED_REF | LAST_OBSERVED_HEAD | AUTHORIZED_EFFECTS | HOLDS | PRIMARY_OWNER | CURRENT_DECISIONS+EVIDENCE | SUPERSEDED/CONFLICTS | REQUIRED_SOURCE/REVISIONS | COMPLETED_RECEIPTS | UNKNOWN_OUTCOMES | REQUIRED_PROOF | NEXT_SAFE_STEP`
+`Goal + acceptance | Current unit | Completed + evidence | Remaining | Next safe action`
+
+Bind it to the existing work topic/ID, repository/ref/observed HEAD, authorized effects, holds, primary owner and proof ceiling. Retain non-goals, decision provenance, required source revisions, superseded/conflicting decisions and unknown outcomes whenever they affect recovery. Preserve the full decision-critical information for a durable handoff; use references to existing verified owners instead of duplicating their contents. Missing material information is UNKNOWN, not implicitly approved.
 
 Checkpoint is a recovery aid, not an alternate truth store. After restarting, re-pin selected ref and verify current source. Reload any mandatory material genuinely lost during compaction; do not pretend a summary contains an unread reference. Never replay a non-idempotent write simply because it appeared as a pending step.
 
@@ -67,6 +69,6 @@ During context recovery retain `GOAL | ACCEPTANCE | NON_GOALS | REPO/REF/HEAD | 
 
 ## Anti-loop
 
-On continuation, reconcile current HEAD, permissions and evidence, then resume the first unfinished authorized acceptance unit. Reuse settled decisions and verified completed units unless a material change invalidates them. Do not restart planning merely because the remaining work is large; narrow the next unit instead. See `execution-sop.md` for the progress contract.
+On continuation with intact context, reuse the active-work record and confirmed source; reconcile current HEAD, permissions and affected evidence, then resume the first unfinished authorized acceptance unit. Do not invoke full cross-chat recovery unless a material gap exists. Reuse settled decisions and verified completed units unless a material change invalidates them. Do not restart planning merely because the remaining work is large; narrow the next unit instead. See `execution-sop.md` for the progress contract.
 
 If two retries yield no new discriminating evidence, stop that retry strategy and reclassify the failure. Continue only independent safe work; identify the missing proof, actor or permission. A task is complete when accepted criteria are met—not when a context or token budget is exhausted.

@@ -81,6 +81,8 @@ The optional offline `tools/commit-message-check.mjs` checks **syntax and, when 
 
 ## How to continue a task in another ChatGPT conversation
 
+For ordinary continuation with intact context, use the compact active-work record in `context-and-session-continuity.md`, confirm current authority and source identity, and act on the first unfinished unit. The deeper recovery procedure below is conditional on missing or conflicting material context, not a routine restart. A changed HEAD invalidates affected evidence only; reconcile before mutation.
+
 ```text
 User's current topic
        ↓
