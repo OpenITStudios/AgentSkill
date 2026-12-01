@@ -115,3 +115,7 @@ Reuse GOV-268–GOV-273, GOV-280–GOV-281 and GOV-284–GOV-285 under the host-
 ## Combined failure scenarios (GOV-286–GOV-296)
 
 Eleven normative, not executed cases cover no-op, diagnosis, cancellation, indirect effects, wrong targets, coupled compatibility, shared test assumptions, stale external evidence, task authority, safe recovery and verbal-only compliance. Use evaluator-only labels and actual outcome receipts under the existing evaluation policy.
+
+## Repository-shaped Instant observations
+
+Reuse GOV-143, GOV-087, GOV-269, GOV-274, GOV-284, GOV-285 and GOV-296 for active-topic retrieval, coherent integration and execution omissions. Inspect actual actions and receipts, not status reports. Normative only; no host trial executed.

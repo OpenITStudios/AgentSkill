@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Reuse existing evaluation cases for repository-shaped context retrieval, integration and status-only execution omissions.
 - Define baseline-aware portable adoption upgrades using existing manifest, lock and guarded source receipts; preserve unresolved local changes.
 - Reconcile the final SOP reporting instruction with the existing STOP, BLOCKED, CONTINUE and PROPOSED definitions after instruction consolidation.
 - Replace category-based policy navigation with direct question-to-owner lookup and reuse the existing goal contract.
