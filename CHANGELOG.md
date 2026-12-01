@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Consolidate diagnosis and checkpoint references, clarify recovered decision evidence, and prioritize simplifying existing owners before adding components.
 - Strengthen Minimal Complete Change with explicit complexity justification, cohesive ownership and domain naming; add focused structural regression cases.
 - Align CONTINUE with actual interruption or user-requested pause; remove conflicting terminal SOP wording.
 - Make the existing progress contract action-before-final-response and align ChatGPT instruction templates; distinguish actual interruption from omitted execution.

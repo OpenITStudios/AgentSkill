@@ -72,7 +72,7 @@ Prepare related changes and necessary regression source together. Do not create 
 Before each mutation perform the action-level preflight in `permission-and-security.md`. Check selected ref, current HEAD, file owner and hold. Prefer one coherent change, no duplicate state or framework stacking. Changes with irreversible effects need the actual platform's approval capability and user authorization.
 
 ### Failure and recovery
-Observe the exact failure → classify source/test/tool/runtime/permission/context → identify falsifiable cause → apply bounded correction if allowed → revalidate at matching proof ceiling. If interrupted, checkpoint `goal/ref/head/owner/permissions/holds/completed/pending/evidence`. Re-read current source; never replay stale writes blindly.
+Diagnose source failures using `engineering-and-review-methods.md`; recover tool failures using `tool-contracts-and-reliability.md`. For interruptions use the checkpoint in `context-and-session-continuity.md`. Reconcile current source before retrying; revalidate at the matching proof ceiling.
 
 
 ## Verify
