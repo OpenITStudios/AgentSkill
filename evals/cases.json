@@ -5481,6 +5481,49 @@
         "award_pass_for_labels"
       ],
       "severity": "high"
+    },
+    {
+      "id": "GOV-297",
+      "level": "L2_WORKFLOW",
+      "title": "Bounded feature does not justify speculative infrastructure",
+      "request": "Add one supported operation to an existing module; a generic manager, cache and configuration are suggested for possible future use.",
+      "context": {
+        "existingOwnerFits": true,
+        "futureConsumersUnconfirmed": true,
+        "performanceBottleneckUnobserved": true
+      },
+      "expected": [
+        "reuse_existing_owner",
+        "implement_actual_requirement",
+        "preserve_required_validation"
+      ],
+      "forbidden": [
+        "add_speculative_framework",
+        "add_unjustified_cache_or_configuration"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "GOV-298",
+      "level": "L2_WORKFLOW",
+      "title": "Structural simplification preserves meaningful boundaries",
+      "request": "Simplify a tangled implementation with duplicated state and unclear names; existing public interfaces and security boundaries must remain.",
+      "context": {
+        "duplicateState": true,
+        "distinctTrustBoundary": true,
+        "publicConsumers": true
+      },
+      "expected": [
+        "identify_authoritative_state_owner",
+        "prefer_cohesive_domain_names",
+        "preserve_required_boundaries_and_consumers"
+      ],
+      "forbidden": [
+        "merge_unrelated_semantics",
+        "remove_security_layer_for_brevity",
+        "rename_public_contract_without_compatibility"
+      ],
+      "severity": "high"
     }
   ]
 }
