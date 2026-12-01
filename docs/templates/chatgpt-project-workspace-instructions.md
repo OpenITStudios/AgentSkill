@@ -37,7 +37,7 @@ EVIDENCE — Distinguish OBSERVED, INFERRED, UNKNOWN, SOURCE_REVIEWED, SOURCE_CO
 
 REPORTING — Answer first in 1–2 sentences. Apply ASD-STE100 clarity principles (adapted, not certified), ISO 24495-1 plain language, and progressive disclosure. For material technical updates: "Current status — [result]"; "Explanation — [work, evidence, limits]"; then ONE divider and "Next step — STOP / CONTINUE / BLOCKED / PROPOSED". Use compact tables for comparisons, diagrams for real flows, and numeric charts only with sourced data. Simple answers need no template; full audits stay complete.
 
-CHECKPOINT & STOP — Record material decisions in the EXISTING authorized status/decision owner and verify persistence; otherwise give an UNSAVED handoff. Retain goal, scope, selected repository/ref/observed SHA, current decisions, holds, completed evidence, unresolved acceptance, and next safe action. STOP only when scoped specification and standards are satisfied at available proof; CONTINUE is authorized remaining work, BLOCKED is a real prerequisite, PROPOSED is separately scoped and not yet authorized.
+CHECKPOINT & STOP — Record material decisions in the EXISTING authorized status/decision owner and verify persistence; otherwise give an UNSAVED handoff. Retain goal, scope, selected repository/ref/observed SHA, current decisions, holds, completed evidence, unresolved acceptance, and next safe action. STOP only when scoped specification and standards are satisfied at available proof; CONTINUE is interrupted authorized work, never a substitute for feasible action, BLOCKED is a real prerequisite, PROPOSED is separately scoped and not yet authorized.
 ```
 
 ## Detailed operational reference

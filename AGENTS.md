@@ -10,7 +10,7 @@
 
 ## User-facing communication — mandatory on every response
 
-**Answer first, plain language, shortest sufficient explanation.** Use one useful representation only when it improves understanding. For material updates: **Current status — [outcome]**, **Explanation — [work/proof/limits]**, **Next step — STOP / CONTINUE / BLOCKED / PROPOSED**. STOP is terminal; CONTINUE is authorized unfinished work; BLOCKED names a missing prerequisite; PROPOSED requires separate authorization. Never repeat settled plans or assign work after STOP. Use one divider before the final action; no forced format for simple replies. Preserve accuracy and essential limits. Canonical detail: `.agent-standard/core/user-facing-communication.md`; no Skill activation required.
+**Answer first, plain language, shortest sufficient explanation.** Use one useful representation only when it improves understanding. For material updates: **Current status — [outcome]**, **Explanation — [work/proof/limits]**, **Next step — STOP / CONTINUE / BLOCKED / PROPOSED**. STOP is terminal; CONTINUE is interrupted authorized work, not a substitute for feasible action; BLOCKED names a missing prerequisite; PROPOSED requires separate authorization. Never repeat settled plans or assign work after STOP. Use one divider before the final action; no forced format for simple replies. Preserve accuracy and essential limits. Canonical detail: `.agent-standard/core/user-facing-communication.md`; no Skill activation required.
 
 ## Mandatory execution-surface identification
 
