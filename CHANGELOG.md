@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Make the existing progress contract action-before-final-response and align ChatGPT instruction templates; distinguish actual interruption from omitted execution.
 - Reuse existing evaluation cases for repository-shaped context retrieval, integration and status-only execution omissions.
 - Define baseline-aware portable adoption upgrades using existing manifest, lock and guarded source receipts; preserve unresolved local changes.
 - Reconcile the final SOP reporting instruction with the existing STOP, BLOCKED, CONTINUE and PROPOSED definitions after instruction consolidation.
