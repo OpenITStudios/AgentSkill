@@ -48,6 +48,21 @@ For every source repository pin the **user-selected working branch and HEAD**; r
 
 Write a **read-only migration assessment** mapping directive → destination owner → preservation check → conflict. Never delete old restrictions as a side effect of parity.
 
+## Upgrade an existing adoption
+
+For an explicitly requested adoption review, pin canonical source and target branch HEAD. Compare manifest source/target Git blobs using complete tree metadata; read content only for differences, missing entries, or unresolved preservation decisions. A truncated inventory cannot establish absence or parity.
+
+Use the existing target lock and its pinned canonical revision as the prior baseline, verifying its provenance against actual source. For each portable path:
+
+- Current target equals new canonical: leave unchanged.
+- Target equals verified prior canonical but differs from new canonical: eligible for an authorized upgrade.
+- Target differs from both, or prior baseline is unavailable: inspect the difference and preserve local restrictions; resolve ownership before replacement. Do not assume local edits are obsolete.
+- Missing target: distinguish a newly introduced portable file from an intentional local removal or incomplete adoption before restoring it.
+
+Read actual local policy, profile, nested instructions and affected domain Skills; reconcile references and stricter restrictions without duplicating shared rules. Keep project-owned paths outside the portable update. Report the delta and any unresolved conflicts; a read-only comparison grants no write authority.
+
+For an authorized upgrade, prepare one coherent portable change with the existing lock updated to the exact canonical revision and digests. Guard target HEAD, verify actual changed paths and final manifest parity, and confirm protected local files remain unchanged. If a conflict prevents coherent adoption, block the affected upgrade rather than publish a mixed standard. No automatic rollout, new installer, or test activation.
+
 ## Staging, never blind copying
 1. Pin approved AgentSkill standard commit SHA and candidate target branch HEAD.
 2. Prepare immutable staging package via `node tools/standard.mjs package /path/to/new-bundle`; confirm file digests and unique core skill names.
