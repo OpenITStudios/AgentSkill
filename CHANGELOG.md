@@ -5,6 +5,7 @@ A release version records a **meaningful approved milestone**, not every feature
 ## [Unreleased]
 
 ### Changed
+- Align complete commit receipt reuse, avoid redundant checkpoint writes and direct routine commit reads to existing policy sections.
 - Consolidate diagnosis and checkpoint references, clarify recovered decision evidence, and prioritize simplifying existing owners before adding components.
 - Strengthen Minimal Complete Change with explicit complexity justification, cohesive ownership and domain naming; add focused structural regression cases.
 - Align CONTINUE with actual interruption or user-requested pause; remove conflicting terminal SOP wording.

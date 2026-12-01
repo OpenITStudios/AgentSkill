@@ -37,7 +37,7 @@ On a new ChatGPT session: **user topic → exact branch/HEAD → current owner/s
 
 ## Real GitHub object verification — before source-level coverage claims
 
-After a material commit or when reconciling old work, read the **actual selected branch HEAD** and **exact GitHub commit object**, check its parent against the observed prior HEAD where applicable, and inspect the returned changed files/status/rename paths. More than 300 changed files may be paginated; missing binary patches or incomplete responses must be marked partial. Source/file metadata can support only **source-level** conclusions, not runtime PASS. Arbitrary patch text or snapshot JSON is **not** proof that GitHub returned those bytes. The canonical decision procedure is `commit-continuity-and-recovery.md`; the source-only pilot is in `docs/research/` of AgentSkill. Do not run localtest, GitHub Actions or cloud CI to compensate.
+After a material commit or when reconciling old work, verify the **actual selected branch HEAD**, exact commit SHA, parent and changed paths using the receipt contract in `commit-continuity-and-recovery.md`. Reuse complete authentic commit responses; fetch missing evidence only. More than 300 changed files may be paginated; missing binary patches or incomplete responses must be marked partial. Source/file metadata can support only **source-level** conclusions, not runtime PASS. Arbitrary patch text or snapshot JSON is **not** proof that GitHub returned those bytes. The canonical decision procedure is `commit-continuity-and-recovery.md`; the source-only pilot is in `docs/research/` of AgentSkill. Do not run localtest, GitHub Actions or cloud CI to compensate.
 
 ## Version and release discipline
 
