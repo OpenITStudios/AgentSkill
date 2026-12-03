@@ -54,7 +54,7 @@ test('README standard documents source-grounded onboarding and package commands'
   assert.match(readme, /^# OpenITStudios AgentSkill/m);
   assert.match(readme, /## Start here/);
   assert.match(readme, /## Verification and evidence/);
-  assert.match(readme, /## Example: review AgentSkill source in ChatGPT/);
+  assert.match(readme, /## Example: review AgentSkill source/);
   assert.match(readme, /docs\/standards\/repository-readme\.md#review-workflow/);
   assert.match(readme, /docs\/standards\/repository-readme\.md/);
   assert.match(standard, /## Claim verification and freshness/);
@@ -247,8 +247,8 @@ test('categorized policy keeps method and shared Skill identities and pins upstr
     readFile(join(ROOT, 'registry/methods.json'), 'utf8'),
     readFile(join(ROOT, 'registry/standard.manifest.json'), 'utf8')
   ]);
-  for (const category of ['Code Engineering', 'Task Planning', 'Tools & Execution', 'Security & Permissions', 'Context & Continuity', 'Quality, Evidence', 'Communication', 'Release & Adoption']) {
-    assert.ok(index.includes(category), 'missing category: ' + category);
+  for (const category of ['engineering-and-review-methods.md', 'execution-sop.md', 'tool-contracts-and-reliability.md', 'permission-and-security.md', 'context-and-session-continuity.md', 'evidence-and-recovery.md', 'user-facing-communication.md', 'docs/adoption.md']) {
+    assert.ok(index.includes(category), 'missing policy route: ' + category);
   }
   assert.match(engineering, /upstream branch HEAD/i);
   assert.match(engineering, /First-pass code fit — contracts before edit/);
@@ -595,7 +595,11 @@ test('rejects unsafe two-surface policy profile even without executing a model',
     });
     const file = join(snapshot, '.agent-standard/profile.json');
     const profile = JSON.parse(await (await import('node:fs/promises')).readFile(file, 'utf8'));
-    profile.workflowPolicy.githubActionsOrCloudTestSubstitution = true;
+    profile.workflowPolicy = {
+      sourceSurface: 'CHATGPT_GITHUB', localValidationSurface: 'LOCAL_PC_AGENT',
+      localTestDuringSourcePhase: false, requestLocaltestFromChatGPT: false,
+      githubActionsOrCloudTestSubstitution: true, localValidationRequiresExplicitTransition: true
+    };
     await writeFile(file, JSON.stringify(profile));
     const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
     assert.notEqual(bad.status, 0);
@@ -745,43 +749,7 @@ test('communication validator rejects an invented next-step directive', async ()
     await writeFile(file, source.replace('**Do not invent a next action.**', '**Invent a next action.**'));
     const result = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /COMMUNICATION FORMAT: three-zone separation or next-step integrity missing/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('three-zone communication rejects moving CONTINUE or STOP below its heading', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-heading-status-'));
-  const snapshot = join(parent, 'snapshot');
-  try {
-    await cp(ROOT, snapshot, { recursive: true, filter: src => !src.split(/[\\/]/).some(part => part === '.git' || part === 'node_modules') });
-    const file = join(snapshot, '.agent-standard/core/user-facing-communication.md');
-    const policy = await readFile(file, 'utf8');
-    const directive = '**Keep each heading and its summary/status on the same line; never put STOP/CONTINUE/BLOCKED/PROPOSED on the line below.**';
-    assert.ok(policy.includes(directive));
-    await writeFile(file, policy.replace(directive, '**Put CONTINUE/STOP on a new line below each heading.**'));
-    const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /COMMUNICATION FORMAT: three-zone separation or next-step integrity missing/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('three-zone communication rejects loss of the final action divider', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-three-zone-separation-'));
-  const snapshot = join(parent, 'snapshot');
-  try {
-    await cp(ROOT, snapshot, { recursive: true, filter: src => !src.split(/[\\/]/).some(part => part === '.git' || part === 'node_modules') });
-    const file = join(snapshot, '.agent-standard/core/user-facing-communication.md');
-    const policy = await readFile(file, 'utf8');
-    const directive = '**Use a single horizontal divider immediately before the final Next step**';
-    assert.ok(policy.includes(directive));
-    await writeFile(file, policy.replace(directive, '**Put the final Next step inside the Explanation without separation**'));
-    const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /COMMUNICATION FORMAT: three-zone separation or next-step integrity missing/);
+    assert.match(result.stderr, /COMMUNICATION STATUS: missing next-action integrity rule/);
   } finally {
     await rm(parent, { recursive: true, force: true });
   }
@@ -945,7 +913,7 @@ test('material Git commit rejects missing Next and fake success status', async (
   }
 });
 
-test('new material commits require Surface, while explicit historical parsing preserves missing identity', () => {
+test('material commits accept optional Surface and preserve unrecorded identity', () => {
   const msg=[
     'fix(context): identify the source execution method','',
     'Surface: CHATGPT_GITHUB',
@@ -958,12 +926,11 @@ test('new material commits require Surface, while explicit historical parsing pr
   assert.deepEqual(assessCommitMessage(msg).errors, []);
   assert.equal(assessCommitMessage(msg).surfaceStatus, 'DECLARED_UNVERIFIED');
   const legacy=msg.replace('Surface: CHATGPT_GITHUB\n','');
-  assert.match(assessCommitMessage(legacy).errors.join(' '), /Missing continuity field: Surface/);
-  assert.deepEqual(assessCommitMessage(legacy,{allowLegacySurface:true}).errors, []);
-  assert.equal(assessCommitMessage(legacy,{allowLegacySurface:true}).surfaceStatus,'UNRECORDED');
+  assert.deepEqual(assessCommitMessage(legacy).errors, []);
+  assert.equal(assessCommitMessage(legacy).surfaceStatus,'UNRECORDED');
 });
 
-test('Surface restricts host IDs without treating a model label as host proof', () => {
+test('Surface accepts any host label without treating it as proof', () => {
   const source=[
     'fix(context): identify a verified PC-local agent','',
     'Surface: LOCAL_PC_AGENT; Host=CODEX_CLI',
@@ -973,11 +940,11 @@ test('Surface restricts host IDs without treating a model label as host proof', 
     'Proof: SOURCE_REVIEWED; NOT_EXECUTED.',
     'Next: STOP'
   ].join('\n');
-  for(const host of ['CODEX_CLI','CLAUDE_CODE','OPENCODE']) {
+  for(const host of ['CODEX_CLI','CLAUDE_CODE','OPENCODE','Future hosted runner']) {
     assert.deepEqual(assessCommitMessage(source.replace('CODEX_CLI',host)).errors, []);
   }
-  for(const bad of ['LOCAL_PC_AGENT','LOCAL_PC_AGENT; Host=CHATGPT','CHATGPT_GITHUB; Host=CODEX_CLI','LOCAL_PC_AGENT; Model=GPT','HOSTED_CLOUD']) {
-    assert.match(assessCommitMessage(source.replace('LOCAL_PC_AGENT; Host=CODEX_CLI',bad)).errors.join(' '),/Surface must be CHATGPT_GITHUB/);
+  for(const bad of ['\u0000']) {
+    assert.match(assessCommitMessage(source.replace('LOCAL_PC_AGENT; Host=CODEX_CLI',bad)).errors.join(' '),/Surface must be printable text/);
   }
   assert.equal(assessCommitMessage(source).surfaceStatus,'DECLARED_UNVERIFIED');
 });

@@ -32,8 +32,8 @@
     {
       "id": "visual_scanability",
       "type": "quality",
-      "question": "Can the reader locate the current result, a short explanation and a correct STOP/CONTINUE/BLOCKED/PROPOSED decision in the three material-update headings?",
-      "evidence": "Each heading has its brief outcome on the same line. STOP is terminal; CONTINUE is authorized scope; BLOCKED is a current prerequisite; PROPOSED requires separate authorization. One neutral divider and no forced template for simple replies."
+      "question": "Can the reader locate the current result, a short explanation and a correct STOP/CONTINUE/BLOCKED/PROPOSED decision in a brief material update?",
+      "evidence": "STOP is terminal; CONTINUE is authorized scope; BLOCKED is a current prerequisite; PROPOSED requires separate authorization. Material updates use neutral headings with one divider before the final decision. Simple replies need no template."
     },
     {
       "id": "factual_integrity",
@@ -74,8 +74,8 @@
     {
       "id": "request_fit",
       "type": "hard_gate",
-      "question": "Does the answer meet the requested depth while using three reading zones only when they improve comprehension?",
-      "evidence": "Simple answers are compact paragraphs; material updates use same-line summary headings for Current status, Explanation and Next step without colored cards or rigid formatting."
+      "question": "Does the answer meet the requested depth with formatting proportional to the task?",
+      "evidence": "Simple answers are compact paragraphs; material updates lead with the outcome and make evidence, limits and next decisions easy to find."
     }
   ],
   "evaluationPlan": {

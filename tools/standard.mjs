@@ -113,7 +113,9 @@ function validateProfile(profile) {
     ensure(typeof h.until === 'string' && h.until.length > 0, 'hold release rule required');
   }
   ensure(['public-standards-only','private-repository','confidential-project'].includes(profile.dataPolicy), 'invalid data policy');
+  // Keep validating profiles from earlier adoptions without requiring the legacy block.
   const surface = profile.workflowPolicy;
+  if (surface === undefined) return;
   requireKnownKeys(surface, ['sourceSurface','localValidationSurface','localTestDuringSourcePhase','requestLocaltestFromChatGPT','githubActionsOrCloudTestSubstitution','localValidationRequiresExplicitTransition'], 'workflowPolicy');
   ensure(surface && surface.sourceSurface === 'CHATGPT_GITHUB' && surface.localValidationSurface === 'LOCAL_PC_AGENT', 'invalid two-surface policy');
   ensure(surface.localTestDuringSourcePhase === false && surface.requestLocaltestFromChatGPT === false && surface.githubActionsOrCloudTestSubstitution === false && surface.localValidationRequiresExplicitTransition === true, 'two-surface safety policy cannot be relaxed');
@@ -142,8 +144,8 @@ function validateSkill(text, entry, seen) {
 
 async function validateActivationContracts(manifest) {
   const routing = await readFile(join(ROOT, '.agent-standard/core/decision-routing-and-ownership.md'), 'utf8');
-  const section = routing.split('## Activation decision table\n')[1]?.split('\n## ')[0];
-  ensure(typeof section === 'string', 'SKILL ROUTING: missing activation decision table');
+  const section = ownedMarkdownSection(routing, 'Activation decision table');
+  ensure(section, 'SKILL ROUTING: missing activation decision table');
   const lines = section.split(/\r?\n/).filter(line => line.startsWith('| '));
   ensure(lines.length >= 3 && lines[0] === '| Route ID | Positive trigger | Primary selection | Negative trigger / abstain |',
     'SKILL ROUTING: invalid activation table header');
@@ -441,7 +443,7 @@ async function validateRepositoryReadme() {
   const pkg = await readJson('package.json');
   ensure(readme.startsWith('# OpenITStudios AgentSkill\n') &&
     readme.includes('## Start here') &&
-    readme.includes('## Example: review AgentSkill source in ChatGPT') &&
+    readme.includes('## Example: review AgentSkill source') &&
     readme.includes('## Verification and evidence') &&
     readme.includes('docs/standards/repository-readme.md') &&
     standard.includes('## Claim verification and freshness') &&
@@ -538,7 +540,7 @@ async function validateGithubEfficiencyContracts() {
   const api = ownedMarkdownSection(tools, 'Cost-aware GitHub reads, writes and receipt reuse');
   const strategy = ownedMarkdownSection(github, 'Proportionate source and commit strategy');
   const receipt = ownedMarkdownSection(continuity, 'Verify real GitHub source identity before claiming commit coverage');
-  ensure(work.includes('**Use proportionate ChatGPT-GitHub effort:**') &&
+  ensure(work.includes('**Use proportionate effort:**') &&
     work.includes('**Never optimize by bypassing permission, safety, affected consumers or material proof.**') &&
     workflow.includes('**Understand → Solve → Verify → Close**') &&
     workflow.includes('**Never waive branch, permission, security, compatibility or proof checks for speed.**') &&
@@ -625,28 +627,16 @@ async function validateCanonical() {
   const communication = await readFile(join(ROOT, communicationPath), 'utf8');
   ensure(communication.includes('Answer first') && communication.includes('ASD-STE100') && communication.includes('Diagram-first'), 'MANDATORY COMMUNICATION POLICY: content incomplete');
   const sentenceRules = ownedMarkdownSection(communication, 'Sentence clarity — identify the actor and the action');
-  const reportRules = ownedMarkdownSection(communication, 'Material work reports — three reading zones');
+  const reportRules = ownedMarkdownSection(communication, 'Material work reports');
   ensure(sentenceRules.includes('subject–verb–object') && sentenceRules.includes('Do **not** mechanically require an object'),
     'COMMUNICATION FORMAT: clear but non-mechanical sentence contract missing');
-  ensure(reportRules.includes('**Current status:**') &&
-    reportRules.includes('**Explanation:**') &&
-    reportRules.includes('**Completed work:**') &&
-    reportRules.includes('**Evidence and limits:**') &&
-    reportRules.includes('**Next step:**') &&
-    reportRules.includes('**Keep each heading and its summary/status on the same line; never put STOP/CONTINUE/BLOCKED/PROPOSED on the line below.**') &&
-    reportRules.includes('**Use a single horizontal divider immediately before the final Next step**') &&
-    reportRules.includes('**Do not invent a next action.**') &&
-    reportRules.includes('**"Next step — STOP"**') &&
-    reportRules.includes('not a mandatory report template') &&
-    reportRules.includes('no mandatory badge, colored callout, enclosing card'),
-    'COMMUNICATION FORMAT: three-zone separation or next-step integrity missing');
-  ensure(reportRules.includes('**Never label a report STOP while assigning an actionable Next step.**') &&
-    reportRules.includes('**Next step — PROPOSED**') && reportRules.includes('**Next step — BLOCKED**') &&
-    rootInstructions.includes('Next step — STOP / CONTINUE / BLOCKED / PROPOSED'),
-    'COMMUNICATION STATUS: STOP with actionable follow-up or missing proposed/blocked distinction');
+  ensure(reportRules.includes('**Do not invent a next action.**'),
+    'COMMUNICATION STATUS: missing next-action integrity rule');
+  ensure(reportRules.includes('**Never label a report STOP while assigning an actionable Next step.**'),
+    'COMMUNICATION STATUS: STOP with actionable follow-up');
   const recoveryRules = await readFile(join(ROOT, '.agent-standard/core/commit-continuity-and-recovery.md'), 'utf8');
   ensure(recoveryRules.includes('**Skip history loading when current status, source and decisions already resolve the requested task.**') &&
-    rootInstructions.includes('skip the 30-commit scan when current source and decisions are sufficient'),
+    rootInstructions.includes('Consult history only for material gaps.'),
     'CONTEXT RECOVERY: history loading must be conditional on a material gap');
 
   const visualRules = ownedMarkdownSection(communication, 'Visual-first selection — match the information structure');

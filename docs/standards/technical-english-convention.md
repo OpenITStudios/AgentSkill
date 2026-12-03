@@ -17,6 +17,6 @@ Write new **technical discussions, explanations, architecture, designs, implemen
 
 ## Source ownership, rollout and proof
 
-This file is the English-language owner for the [ChatGPT Project workspace template](../templates/chatgpt-project-workspace-instructions.md). The [account Custom Instructions](../templates/chatgpt-custom-instructions.md) remain a separate approved historical template. Neither this file nor the project template changes the byte-identical portable AgentSkill core or automatically applies to other repository hosts.
+This policy also applies to the optional [ChatGPT Project adapter](../templates/chatgpt-project-workspace-instructions.md).
 
 Any downstream policy/source change still requires that repository's selected branch, current source, permission and privacy checks. No mass file translation, Skill replacement, CI/test execution, native proof, version bump, or private-document publication is authorized by this convention. Actual Project Instructions installation and host behavior are **NOT_VERIFIED** until observed.

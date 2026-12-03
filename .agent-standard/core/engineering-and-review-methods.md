@@ -46,7 +46,7 @@ An official installer may transform generated host paths or templates. In that c
 1. **Assumptions:** identify the requested outcome, one material uncertainty and first correct source owner.
 2. **Minimal complete implementation:** choose the simplest solution that actually meets the specification. Touch only affected code, interfaces and downstream consumers.
 3. **Preservation:** check callers, configuration, security, trust boundaries, data compatibility, accessibility and regressions **where relevant**. For changed public or persistent contracts, check relevant old-consumer/new-source and old-data/new-source compatibility, migration and rollback implications; preserve data and existing defaults unless a breaking change is explicitly resolved and authorized. The fewest lines are not automatically the best change.
-4. **Falsifiable acceptance:** choose the smallest reliable check available in the **current authorized environment**. In ChatGPT + GitHub finish source architecture/source review and write tests as source if useful; do **not** ask for localtest or substitute GitHub Actions/cloud tests.
+4. **Falsifiable acceptance:** choose the smallest reliable check available in the **current authorized environment**. Use the [SOP](execution-sop.md#verify) to decide when execution adds necessary evidence.
 5. **Two-axis finish:** did the source follow engineering standards **and** meet the user's actual specification? Report what was truly observed; stop.
 
 Skip the coding pass entirely for simple factual discussion, ordinary non-code writing or read-only status that does not need engineering design.
@@ -65,7 +65,7 @@ Before the first edit, answer only what changes the implementation: **Which beha
 
 **Simplicity and structural clarity:** solve actual needs. Prefer correcting or simplifying the existing owner before adding components. Keep one authoritative owner per responsibility and state, direct execution paths, cohesive modules, clear domain names and traceable dependencies. Add abstractions, interfaces, dependencies, caches, configuration or compatibility layers only when actual benefit justifies maintenance cost. Avoid forced reuse, arbitrary size limits and speculative renames. Remove obsolete complexity only within scope after checking consumers; preserve capabilities, validation, security, compatibility and data. Optimize evidenced bottlenecks or redundant work, not line count. Check complexity in the existing acceptance pass.
 
-Prepare the smallest **coherent** source change, including truly affected callers, schema/docs or regression fixtures where needed. Do not generate a test, abstraction, report or second owner only to demonstrate activity. Review the changed source against the accepted specification and preservation requirements before a commit. In `CHATGPT_GITHUB`, label any authored but unrun tests `TEST_AUTHORED_NOT_RUN`; no CI or cloud runner substitutes for a user-PC native check.
+Prepare the smallest **coherent** source change, including truly affected callers, schema/docs or regression fixtures where needed. Do not generate a test, abstraction, report or second owner only to demonstrate activity. Review the changed source against the accepted specification and preservation requirements before a commit. Label any authored but unrun tests `TEST_AUTHORED_NOT_RUN`; no CI or cloud runner substitutes for a user-PC native check.
 
 ## Evidence-led diagnosis without excessive process
 

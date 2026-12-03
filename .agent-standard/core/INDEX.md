@@ -13,7 +13,7 @@ Use this table directly; no category selection or extra routing step is required
 | How do I author a Skill? | `skill-authoring.md` |
 | How do I change source safely? | `engineering-and-review-methods.md` + method registry |
 | May I perform this action? | `permission-and-security.md` |
-| Which execution surface or host is real? | `work-surfaces-and-phase-gates.md`, `host-identification.md` |
+| What can this environment execute or prove? | `work-surfaces-and-phase-gates.md`, `host-identification.md` |
 | Which tool or recovery action is appropriate? | `tool-contracts-and-reliability.md` |
 | What context must survive? | `context-and-session-continuity.md` |
 | How do I commit or recover history? | `commit-continuity-and-recovery.md` — select **Commit message: choose the smallest sufficient tier** or **Verify real GitHub source identity before claiming commit coverage** for ordinary commits; history recovery only when needed |
@@ -23,7 +23,7 @@ Use this table directly; no category selection or extra routing step is required
 | How do I present results? | `user-facing-communication.md` |
 | May I release or adopt the standard? | `GITHUB_RULES.md`, local profile; central `docs/adoption.md` |
 
-**Always-loaded gates:** root rules, actual selected branch and target profile determine authority. Work-surface boundaries apply to repository development. The communication contract applies to every answer. Do not preload unrelated owners.
+**Always-loaded gates:** root rules, actual selected branch and target profile determine authority. Execution and evidence rules apply in every environment. The communication contract applies to every answer. Do not preload unrelated owners.
 
 **Preservation rule:** Existing project Skills and agents—including any installed Karpathy/Ponytail Skills—remain owned by their original project. A portable `method` reference is not a replacement for an installed Skill. Inventory and preserve actual assets before any authorized change to a target repository.
 

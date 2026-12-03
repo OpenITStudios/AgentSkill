@@ -51,7 +51,6 @@ test('consistent GitHub-like metadata remains explicitly unauthenticated and run
   assert.match(actual.proof,/NOT_RUNTIME/);
   assert.equal(actual.surface,null);
   assert.equal(actual.surfaceStatus,'UNRECORDED');
-  assert.ok(actual.warnings.includes('SURFACE_UNRECORDED_LEGACY'));
 });
 test('snapshot records declared host identity but cannot authenticate actual PC execution',()=>{
   const declared=criticalMessage.replace('Goal:','Surface: LOCAL_PC_AGENT; Host=CODEX_CLI\nGoal:');
@@ -61,10 +60,10 @@ test('snapshot records declared host identity but cannot authenticate actual PC 
   assert.equal(actual.surface,'LOCAL_PC_AGENT; Host=CODEX_CLI');
   assert.equal(actual.surfaceStatus,'DECLARED_UNVERIFIED');
   assert.match(actual.origin,/NOT_AUTHENTICATED/);
-  const wrong=declared.replace('Host=CODEX_CLI','Host=CHATGPT');
+  const wrong=declared.replace('Host=CODEX_CLI','Host=\u0000');
   const rejected=reviewGitHubCommitSnapshot(record(wrong,files));
   assert.equal(rejected.state,'REJECTED');
-  assert.match(rejected.errors.join(' '),/Surface must be CHATGPT_GITHUB/);
+  assert.match(rejected.errors.join(' '),/Surface must be printable text/);
 });
 
 test('incorrect branch, commit or parent cannot inherit HEAD proof',()=>{

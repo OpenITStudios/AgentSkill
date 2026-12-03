@@ -12,8 +12,7 @@
     "permissions",
     "protectedPaths",
     "holds",
-    "dataPolicy",
-    "workflowPolicy"
+    "dataPolicy"
   ],
   "properties": {
     "schemaVersion": {

@@ -15,9 +15,9 @@ Never invent an execution receipt, approval, performance number or claim of obse
 ## Surface and phase labels — never confused with test PASS
 
 - `SOURCE_IN_PROGRESS` / `SOURCE_READY_FOR_LOCAL` are **architecture/source phase statuses**, not proof that an application was built or executed.
-- `LOCAL_TEST_DEFERRED` is the correct default in `CHATGPT_GITHUB`. It requires **no user request or workaround**; explicitly state only when material.
+- Report deferred local checks when the target environment or authorization is unavailable.
 - `LOCAL_VALIDATION` requires an observed user-PC agent host, actual local tool context and user-selected transition. `LOCALLY_VERIFIED` requires matched actual executed evidence.
-- A source-only ChatGPT/GitHub run cannot claim local/native PASS even if a code sandbox, CI tool or uploaded transcript exists.
+- A source-only review gives source evidence. A runtime or native claim requires an observed result from a matching, permitted executor.
 
 ## Minimum evidence receipt
 `taskId; repository; branch/ref; headSHA; actor/host; changedOwners; action; testCommandOrObservation; outcome; evidencePointer; limitations; unresolved; timestamp(if actually observed)`.
@@ -50,7 +50,7 @@ For a material research-backed recommendation, capture the smallest useful cover
 
 **Breadth and depth are separate.** Breadth should cover the current project's source, relevant original upstream publishers, competing implementations, and independent standards/empirical/community findings when useful. Depth should inspect the decisive original files, versions, implementation assumptions, dependencies and failure reports. Mirrors, snippets and community rewordings are weaker evidence than a verified original file. Follow references and related implementations to uncover materially different approaches when appropriate.
 
-**Do not stop after the first favorable or convenient source.** Compare credible alternatives and seek conflicting evidence rather than only support for the first hypothesis. Continue while another relevant source could materially change architecture, acceptance, risk or cost. End when coverage of the relevant source families and major alternatives is sufficient to make a defensible choice and further search brings little new decision value. This is an **adaptive saturation judgment**, not proof of exhaustive global coverage.
+**Do not stop after the first favorable or convenient source.** Compare credible alternatives and seek counterevidence rather than only support for the first hypothesis. Continue while another relevant source could materially change architecture, acceptance, risk or cost. End when coverage of the relevant source families and major alternatives is sufficient to make a defensible choice and further search brings little new decision value. This is an **adaptive saturation judgment**, not proof of exhaustive global coverage.
 
 Source quantity alone is not a quality metric. Distinguish `OBSERVED`, `INFERRED`, `UNKNOWN` and `RESEARCH_INCOMPLETE`. State exact publisher/path/commit when relevant and accessible, privacy and licensing limits, and missing evidence without invented confidence. No original Skill installation, PC runtime behavior, full repository coverage or user acceptance can be inferred from source research.
 

@@ -4,6 +4,10 @@ A release version records a **meaningful approved milestone**, not every feature
 
 ## [Unreleased]
 
+- Keep interim work local and publish only authorized milestones. Remove the obsolete ChatGPT account template.
+
+- Apply one workflow across agent hosts. Repository profiles govern verification, and commit environment metadata is optional. Group necessary test runs at integration. Keep host adapters focused on setup and use a concise report format for material updates.
+
 ### Changed
 - Align complete commit receipt reuse, avoid redundant checkpoint writes and direct routine commit reads to existing policy sections.
 - Consolidate diagnosis and checkpoint references, clarify recovered decision evidence, and prioritize simplifying existing owners before adding components.
@@ -53,7 +57,6 @@ A release version records a **meaningful approved milestone**, not every feature
 - Put each material ChatGPT report's brief result on its heading line, including “Next step — STOP/CONTINUE”; synchronize policy, examples, Custom Instructions, rubric and authored static guards.
 - Make material ChatGPT updates use three brief scannable summaries (Current status, Explanation and final STOP/CONTINUE) while preserving detailed audits on request and minimal plain answers; synchronize the copy-ready account instructions.
 - Document a conditional, non-destructive repository root layout standard based on a read-only inventory of OpenITStudios roots and official toolchain conventions; link it from README/adoption without changing project trees.
-- Document the approved copy-ready ChatGPT Custom Instructions in `docs/templates/chatgpt-custom-instructions.md` and link it from README; account settings, repository rules, and release version remain unchanged.
 - Require source-first intent readiness and meaningful broad research across original publishers, independent alternatives and counterevidence for material design choices; preserve direct action for clear tasks and keep design approval separate from write authorization.
 - Record concise execution surface in new material Git commits; distinguish ChatGPT/GitHub API from a verified PC-local agent host without duplicating Git metadata or retroactively rewriting legacy history.
 - Distinguish Current status, Explanation (completed work plus evidence), and a separated final Next step in material ChatGPT answers using neutral headings and a subtle divider; preserve concise responses for simple questions.
