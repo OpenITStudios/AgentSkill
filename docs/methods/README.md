@@ -18,7 +18,7 @@ Perbaiki source → Periksa bukti yang tersedia → STOP
 | --- | --- | --- |
 | **Karpathy + Ponytail** | Perubahan kode paling sederhana **namun tetap lengkap dan aman** | Tanya jawab biasa |
 | **Pstack / Poteto** | Bug sulit, arsitektur, insiden atau performa | Perbaikan kecil yang sudah jelas |
-| **Harness²** | Membandingkan kualitas aturan AI dengan pengujian yang diizinkan | Pengembangan biasa |
+| **OITS Harness (adaptasi Harness²)** | Perbaikan berulang berbasis bukti, perbandingan solusi, kualitas dan efisiensi | Solusi deterministik sudah jelas atau tidak ada bukti pembeda |
 | **DeepSeek Harness** | Desain tool, sesi, pemulihan dan izin | Tidak ada masalah pada tool/sesi |
 | **REA** | Investigasi file/aplikasi tertutup yang sah dan memiliki tool | Source sudah tersedia |
 | **UI UX Pro Max** | Tampilan, navigasi, aksesibilitas dan interaksi | Pekerjaan backend |

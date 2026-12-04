@@ -9,6 +9,7 @@ A release version records a **meaningful approved milestone**, not every feature
 - Apply one workflow across agent hosts. Repository profiles govern verification, and commit environment metadata is optional. Group necessary test runs at integration. Keep host adapters focused on setup and use a concise report format for material updates.
 
 ### Changed
+- Integrate OITS Harness into the existing conditional method, evaluation owner and agent-quality Skill: individual regression gates, separate efficiency review, recheck composed candidates and stop at the available evidence ceiling. No new Skill or runner; behavioral effectiveness NOT_MEASURED.
 - Align complete commit receipt reuse, avoid redundant checkpoint writes and direct routine commit reads to existing policy sections.
 - Consolidate diagnosis and checkpoint references, clarify recovered decision evidence, and prioritize simplifying existing owners before adding components.
 - Strengthen Minimal Complete Change with explicit complexity justification, cohesive ownership and domain naming; add focused structural regression cases.
