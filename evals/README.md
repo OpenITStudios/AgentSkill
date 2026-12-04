@@ -135,3 +135,7 @@ Four additional normative, not executed cases cover premature selection, best-ca
 ## Standalone universal research and deliverable review (GOV-314–GOV-319)
 
 Six normative cases cover the new independent deliverables, abstention on incidental work, domain QA precedence, unavailable host loading and read-only/held-proof pressure. The frozen GOV-211–GOV-220 pilot remains unchanged; compare new cases with matching host/model/permissions, with evaluator-only labels kept separate. No host evaluation has been executed.
+
+## Standalone technical documentation (GOV-320–GOV-324)
+
+Five normative cases distinguish substantial documentation authoring from incidental edits, domain-owned specifications, unsupported proof claims and unavailable host loading. Reuse existing evidence, permission and routing checks. Evaluate actual document acceptance and unnecessary activation separately; no new runner or executed host result is claimed.

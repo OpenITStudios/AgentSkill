@@ -36,7 +36,7 @@ From Codex, Claude Code, T3 or another host with access to the target source, su
 ## What this repository contains
 
 - **Portable rules:** `AGENTS.md`, `GITHUB_RULES.md`, and `.agent-standard/core/` define shared governance and source-work boundaries.
-- **Skills and methods:** `skills/core/` contains five conditional shared Skills: repository audit, complex development brief, agent quality review, evidence research and deliverable review. The [activation table](.agent-standard/core/decision-routing-and-ownership.md#activation-decision-table) selects by requested outcome, with domain procedures taking priority where sufficient. The [method catalog](docs/methods/README.md) describes selectively applied engineering methods. A method reference is not an installed Skill.
+- **Skills and methods:** `skills/core/` contains six conditional shared Skills: repository audit, complex development brief, agent quality review, evidence research, deliverable review and technical documentation. The [activation table](.agent-standard/core/decision-routing-and-ownership.md#activation-decision-table) selects by requested outcome, with domain procedures taking priority where sufficient. The [method catalog](docs/methods/README.md) describes selectively applied engineering methods. A method reference is not an installed Skill.
 - **Distribution contracts:** `registry/standard.manifest.json`, `registry/methods.json`, and `schemas/` define the canonical package's structure and metadata.
 - **Review source:** `tools/`, `tests/`, and `evals/` contain static validation, authored regression tests, and normative evaluation cases. Normative cases are **not executed model results**.
 
