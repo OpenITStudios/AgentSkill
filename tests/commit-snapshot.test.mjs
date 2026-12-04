@@ -93,6 +93,27 @@ test('normal commit on protected AGENTS requires critical decision and unresolve
   assert.equal(good.state,'SNAPSHOT_CONSISTENT');
   assert.equal(good.tier,'critical');
 });
+test('snapshot uses the same critical-tier guard for Skill bundles and nested instructions',()=>{
+  const paths=[
+    'skills/core/oits-design/SKILL.md',
+    '.agents/skills/domain/SKILL.md',
+    '.claude/skills/domain/references/guide.md',
+    '.opencode/skills/domain/SKILL.md',
+    '.codex/skills/domain/SKILL.md',
+    'packages/ui/AGENTS.md'
+  ];
+  for(const filename of paths) {
+    const files=[{filename,status:'modified',patch:'@@ -1 +1 @@\n-old\n+new'}];
+    const rejected=reviewGitHubCommitSnapshot(record(normalMessage,files));
+    assert.equal(rejected.state,'REJECTED',filename);
+    assert.match(rejected.errors.join(' '),/Missing continuity field: Decision/,filename);
+    const accepted=reviewGitHubCommitSnapshot(record(criticalMessage,files));
+    assert.equal(accepted.state,'SNAPSHOT_CONSISTENT',filename);
+    assert.equal(accepted.tier,'critical',filename);
+    assert.match(accepted.origin,/NOT_AUTHENTICATED/,filename);
+  }
+});
+
 test('subject-only typo requires actual patch in commit metadata',()=>{
   const msg='docs(readme): correct misspelled heading';
   const file={filename:'README.md',status:'modified',patch:'@@ -1 +1 @@\n-# Headng\n+# Heading'};

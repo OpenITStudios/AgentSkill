@@ -23,7 +23,7 @@ const STATE = /^(ACTIVE|BLOCKED|PAUSED|DONE)(?:[;\s].*)?$/;
 // Surface identifies a claimed work method; its host and origin still require independent evidence.
 const SURFACE = /^[^\p{C}]+$/u;
 const EVIDENCE = /\b(SOURCE_REVIEWED|SOURCE_COMMITTED|TEST_AUTHORED_NOT_RUN|EXECUTED_TEST_PASS|EXECUTED_TEST_FAIL|LIVE_TARGET_VERIFIED|NOT_EXECUTED|LOCAL_TEST_DEFERRED|UNKNOWN)\b/;
-const SENSITIVE_PATH = /(?:^AGENTS\.md$|^GITHUB_RULES\.md$|^\.agent-standard\/|^\.github\/|^registry\/|^schemas\/|^tools\/|^tests\/|^docs\/(?:architecture|governance|operations)\/|^package\.json$|^\.gitignore$|(?:^|\/)(?:auth|permissions?|security|migrations?|policies|policy|contracts?|architecture|interfaces?|config|api)(?:\/|\.|-))/i;
+const SENSITIVE_PATH = /(?:(?:^|\/)(?:AGENTS(?:\.override)?\.md|GITHUB_RULES\.md|CLAUDE(?:\.local)?\.md|SKILL\.md)$|^skills\/|(?:^|\/)\.(?:agents|claude|opencode|codex)\/(?:skills|agents)\/|^\.agent-standard\/|^\.github\/|^registry\/|^schemas\/|^tools\/|^tests\/|^docs\/(?:architecture|governance|operations)\/|^package\.json$|^\.gitignore$|(?:^|\/)(?:auth|permissions?|security|migrations?|policies|policy|contracts?|architecture|interfaces?|config|api)(?:\/|\.|-))/i;
 const ORDINARY_DOC = /^(?:README\.md|docs\/(?:examples|guides|tutorials|help|user-guide)\/[A-Za-z0-9._/-]+\.md)$/;
 const CONTROL_TERMS = /\b(?:auth|allow|deny|permit|permissions?|secret|password|token|admin|security|branch|hold|ci|test|release|deploy|enable|disable|enabled|disabled|true|false|safe|unsafe|approval|approved|must|shall|require|prohibit|polic(?:y|ies)|on|off|yes|no|not|only|never|always|active|paused|blocked|done|public|private)\b/i;
 

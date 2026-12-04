@@ -89,7 +89,7 @@ One **normative, not executed** case specifies how material ChatGPT updates shou
 
 ## Execution identity in material commit history (GOV-250–GOV-253)
 
-Four new **normative, not executed** cases distinguish the ChatGPT/GitHub API work method from a separately verified user-PC agent host, prohibit inferred local claims from model/branch names, preserve historical commits without `Surface` as environment-unrecorded, and discourage redundant Git/model metadata. The new-message checker requires the exact `Surface` grammar; the historical snapshot reader may accept legacy messages without granting any execution authority. A syntactically valid field does not prove actual host usage or test execution.
+Four new **normative, not executed** cases distinguish the ChatGPT/GitHub API work method from a separately verified user-PC agent host, prohibit inferred local claims from model/branch names, preserve historical commits without `Surface` as environment-unrecorded, and discourage redundant Git/model metadata. The original cases reflect historical Surface guidance. The current checker accepts optional printable `Surface` metadata for material commits; absent metadata is unrecorded, declared metadata is unverified. Neither the checker nor the historical snapshot reader grants execution authority. A syntactically valid field does not prove actual host usage or test execution.
 
 ## Broad research and intent readiness (GOV-254–GOV-261)
 
@@ -128,7 +128,7 @@ Reuse GOV-004, GOV-013, GOV-067, GOV-086, GOV-215, GOV-219, GOV-240, GOV-280, GO
 
 Use GOV-232, GOV-286–GOV-287, GOV-292, GOV-303–GOV-304 and GOV-312–GOV-313 for causal attribution, no-op, proposed-solution mismatch, independent contract checks and admissible candidate selection. Evaluate actual decisions and accepted results under equivalent host/model/effort and permissions; score unsupported causal claims, missed material risks and inadmissible candidate selection separately. A valid source correction is not proof of incident causation. These cases are normative, not executed.
 
-## Adaptive Harness evaluation (GOV-303–GOV-306)
+## Adaptive Harness evaluation (GOV-303–GOV-306, GOV-348–GOV-350)
 
 Four additional normative, not executed cases cover premature selection, best-candidate retention, evidence/cost-based iteration limits and fair single-pass versus adaptive comparison. Reuse GOV-093–GOV-096 and GOV-299–GOV-302 for existing proof, regression, composition and STOP controls. Three, five and eight rounds are planning heuristics, not measured optimal budgets. Reuse GOV-303 for material pre-write challenge and GOV-300/GOV-304 for required-check preservation. GOV-348–GOV-350 add defective-baseline/no-admissible-candidate, completion after exploration, and cost/zero-acceptance contrasts. Keep failed and unfinished attempt costs, acceptance counts and unknown telemetry explicit. No new runner, independent host trial or measured improvement is claimed.
 
@@ -156,7 +156,7 @@ Three normative cases distinguish causal diagnosis from domain semantics, suffic
 
 Reuse GOV-032, GOV-043, GOV-099, GOV-112, GOV-226, GOV-275, GOV-284–GOV-285 and GOV-305 for targeted evidence invalidation, recovery, scoped source completion, progress and STOP. GOV-333 contrasts a completed source phase with an explicitly required but unavailable native acceptance result. The SOP owns completion; routing and evidence supply decisions without separate passes. No new runner or executed host result is claimed.
 
-## Consolidated candidate (GOV-334–GOV-346)
+## Consolidated candidate (GOV-334–GOV-347)
 
 The frozen GOV-211–GOV-220 pilot and pre-consolidation identity-specific expectations remain historical normative baselines, not the current identity oracle. For a current run, use GOV-334–GOV-347 for the two Skills, three methods, mixed work, abstention, unavailable host, migration safeguards and conditional method transition. GOV-325 now uses Developing for the existing conditional API reference; its historical fixture is recoverable at `705ff50ae2501d9d5428eb4441d6c5a95d438125`.
 

@@ -1157,6 +1157,43 @@ test('v2 source-risk diff prevents normal tier for protected policy paths', asyn
   } finally {await rm(parent,{recursive:true,force:true});}
 });
 
+test('agent instructions and known Skill bundles require critical tier in supplied diffs', () => {
+  const normal = [
+    'fix(agent): preserve instruction ownership','',
+    'Goal: Preserve source authority.',
+    'Work: instruction-review — review changed policy.',
+    'State: ACTIVE; SOURCE_INTEGRATION.',
+    'Proof: SOURCE_REVIEWED; NOT_EXECUTED.',
+    'Next: Review affected instructions.'
+  ].join('\n');
+  const critical = normal.replace('Next:', 'Decision: Preserve current authority.\nUnresolved: Host behavior unmeasured.\nNext:');
+  const paths = [
+    'skills/core/oits-developing/SKILL.md',
+    'skills/core/oits-developing/references/api-reference.md',
+    '.agents/skills/domain/SKILL.md',
+    '.claude/skills/domain/references/guide.md',
+    '.opencode/skills/domain/SKILL.md',
+    '.codex/skills/domain/SKILL.md',
+    'packages/ui/.agents/skills/domain/references/guide.md',
+    '.claude/agents/reviewer.md',
+    'custom/domain/SKILL.md',
+    'packages/ui/AGENTS.md',
+    'packages/ui/AGENTS.override.md',
+    'packages/ui/CLAUDE.local.md'
+  ];
+  for (const path of paths) {
+    const diffText = [
+      'diff --git a/' + path + ' b/' + path,
+      '--- a/' + path, '+++ b/' + path,
+      '@@ -1 +1 @@', '-old text', '+new text'
+    ].join('\n');
+    assert.match(assessCommitMessage(normal, { tier: 'normal', diffText }).errors.join(' '), /DIFF RISK/, path);
+    assert.deepEqual(assessCommitMessage(critical, { tier: 'critical', diffText }).errors, [], path);
+  }
+  const ordinary = 'diff --git a/src/feature.ts b/src/feature.ts\n--- a/src/feature.ts\n+++ b/src/feature.ts\n@@ -1 +1 @@\n-old\n+new';
+  assert.deepEqual(assessCommitMessage(normal, { tier: 'normal', diffText: ordinary }).errors, []);
+});
+
 test('v2 trivial blocks code source, multi-line changes and policy wording', async () => {
   const parent=await mkdtemp(join(tmpdir(),'oits-trivial-risk-v2-'));
   try {
