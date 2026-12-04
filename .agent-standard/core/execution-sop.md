@@ -18,7 +18,7 @@ Use one workflow: **Understand → Solve → Verify → Close**. These are logic
 
 ## Universal scope
 
-Apply the same outcome, authority, evidence and STOP discipline to source development, domain production, research, review and validation. Scale the work to the requested outcome; a simple question does not need repository boot, a formal brief, a Skill or a Harness round when no repository or specialist decision is involved. Developing and Design are complementary responsibilities, not task modes. For a mixed deliverable preserve one acceptance contract: technical feasibility constrains design, and implementation must preserve approved experience. Check applicable design and engineering criteria together; hand off only genuinely distinct units. Product-specific procedures, acceptance, tools and data remain with the selected domain owner. The shared standard does not grant additional capabilities or permission.
+Use the same workflow for source development, production, research, review and validation. Direct answers need no repository boot, formal brief, Skill or Harness when none adds value. Developing and Design share one acceptance contract: technical feasibility and approved experience must both fit. Domain owners retain product-specific procedures, tools, data and acceptance; the shared standard grants no extra authority.
 
 ## Understand
 
@@ -28,15 +28,15 @@ Match actual tool access, target and repository policy to the requested action; 
 
 ### Continuity boot for returning GitHub tasks
 
-Recover the **same topic** and first unfinished authorized unit under `commit-continuity-and-recovery.md`. Pin current ref/HEAD and read current authority/source first; consult history only for material gaps. The newest commit is not a task instruction.
+Recover the **same topic** and first unfinished authorized unit using `commit-continuity-and-recovery.md`. Pin current ref/HEAD and source first; consult history only for material gaps. The newest commit is not a task instruction.
 
 ### Current authority
 
-For repository work, use root startup to pin repo/ref/HEAD and read actual applicable rules, profile, local/nested policy, scope and holds. Reuse current facts and resolve the responsible source, not the latest commit. No new form or record is required.
+Apply root startup: actual repo/ref/HEAD, applicable rules, profile, local/nested policy, scope and holds. Reuse verified current facts; no extra form.
 
 ### Determine authorized effects
 
-Apply `permission-and-security.md`: inspection, audit, research and design are read-only unless separately authorized; validation does not authorize repair. Source/domain production needs current intent and actual permissions. Packaging, promotion, deployment and release remain separately controlled. A read-only request needs no mutation pipeline.
+Apply `permission-and-security.md` to the actual action. Inspection, audit, research and design are read-only unless separately authorized; validation does not authorize repair. Production requires current intent and actual permissions; packaging, promotion, deployment and release remain separately controlled. No mutation pipeline for read-only work.
 
 ### Define acceptance
 
@@ -44,21 +44,15 @@ Keep one compact internal contract: `USER_GOAL | REQUIRED_RESULT | ACCEPTANCE | 
 
 ### Route once
 
-Use `decision-routing-and-ownership.md` if the owner is unclear. Select the first responsible semantic owner and at most one primary Skill per acceptance unit; honor required local domain procedures. Load only required source and direct references, verify positive/negative triggers and actual host identity/capability. If unavailable, use accessible source-owned guidance without claiming activation. Abstain when no Skill adds value; helpers supply only independently necessary capabilities, not another router. Revisit owner selection only if material evidence changes responsibility.
+Use `decision-routing-and-ownership.md`: select the first responsible owner and at most one primary Skill per acceptance unit; honor required local procedures. Check positive/negative triggers, host capability and effective loading; load only required source/direct references. If loading is unavailable, use accessible source guidance without claiming activation. Abstain when no Skill adds value. Revisit routing only when material evidence changes ownership.
 
 ### Clarification and broad research — before material implementation
 
-Use the `decision-routing-and-ownership.md` readiness decision after examining **already available** user context and current source; do not start with a generic questionnaire.
+Use the `decision-routing-and-ownership.md` readiness decision after inspecting **already available** user context, current source and relevant callers. Do not ask for known facts or introduce a generic questionnaire.
 
-1. **Interpret:** identify the intended result, existing problem, limits/non-goals, affected owner, acceptance and permission. Distinguish user instruction, current repo source, external evidence and agent inference.
-2. **Inspect before asking:** read the selected source/ref and relevant callers when warranted; reuse previously approved decisions and do not ask the user to repeat available information.
-3. **Research when material or explicitly requested:** search relevant original maintainer repositories and exact files, official vendor/standards documents, and genuinely independent alternatives. On an explicit broad/deep research request, **expand beyond the first credible answer** to other implementations, maintainer discussions, empirical or community evidence where they may affect the design. Look for contradictions, known limits and counterevidence. Search results and mirrors are discovery, not original-source proof.
-4. **Synthesize:** compare serious approaches on applicability, tradeoffs, actual source evidence, safety/compatibility and remaining gaps. Prefer a decision-oriented comparison over a large undifferentiated link list; do not claim an exhaustive or up-to-date survey without supporting coverage.
-5. **Discuss material unknowns only:** offer a concrete interpretation and meaningful alternatives. Ask **one decision-changing question per turn** only when the answer changes the deliverable and context cannot settle it. If the user requested design discussion first, remain read-only until the design decision is clear.
-6. **Gate and stop:** continue searching while a plausible relevant source family, alternative or conflict could change the decision. **Do not stop after the first convenient result.** Stop when the significant original and alternative sources have been considered, their key contradictions addressed or disclosed, and further targeted searching has little decision value. If critical access remains missing, state `RESEARCH_INCOMPLETE`, not `FULLY_RESEARCHED`; choose `DISCUSS_FIRST` or `BLOCKED` as appropriate.
-
-**Do not implement a materially ambiguous design merely because sources were found.** A mature research summary is not an implementation authorization. Conversely, do not delay an already clear small fix with broad research, unnecessary interviews or new plan files. Respect current repository holds.
-
+- Research when material or explicitly requested. Use `evidence-and-recovery.md` for original-source depth, independent alternatives, counterevidence and coverage. **Do not stop after the first convenient result.** Compare applicability, safety/compatibility, cost and gaps; continue while relevant evidence could change the decision. If critical access remains missing, state `RESEARCH_INCOMPLETE`, not `FULLY_RESEARCHED`; use `DISCUSS_FIRST` or `BLOCKED` as appropriate.
+- Discuss only material uncertainty. Present concrete alternatives and ask **one decision-changing question per turn** only if available evidence cannot settle a consequential choice. Stay read-only when discussion/design was requested first.
+- **Do not implement a materially ambiguous design merely because sources were found.** Research or design readiness is not write authority. A clear bounded fix does not need broad research, interviews or new plan files.
 
 ## Solve
 
@@ -74,12 +68,13 @@ Once the existing acceptance contract is ready, execute the first unfinished aut
 
 ### Source efficiency
 
-Use the read/write/receipt selection in `tool-contracts-and-reliability.md` and source-reuse rules in `context-and-session-continuity.md`. If exact source remains present and its blob is confirmed unchanged, reuse it; do not repeatedly fetch identical files, all Skills or long history. When HEAD changes, inspect affected paths and refresh only stale owners. A hash or summary without source content is not sufficient.
+Use the read/write/receipt procedure in `tool-contracts-and-reliability.md` and context reuse in `context-and-session-continuity.md`. Reuse available exact source with confirmed unchanged blob; refresh only affected facts when HEAD changes. A hash or summary alone is insufficient.
 
-Prepare related changes and necessary regression source together. Do not create extra reports, validators or cleanup rounds without material acceptance value. Refresh HEAD and permissions before mutation; inspect the actual branch, parent, changed files and relevant source after writing. **Reducing tool calls never justifies unsafe writes, missing dependencies, skipped permissions or false proof.**
+Prepare related changes and regression source together. Avoid reports, validators or cleanup rounds without acceptance value. Guard current HEAD and permission before mutation; verify branch, commit, parent, changed paths and affected source afterward. **Reducing tool calls never justifies unsafe writes, missing dependencies, skipped permissions or false proof.**
 
 ### Execute only authorized effects
-Before each mutation perform the action-level preflight in `permission-and-security.md`. Check selected ref, current HEAD, file owner and hold. Prefer one coherent change, no duplicate state or framework stacking. Changes with irreversible effects need the actual platform's approval capability and user authorization.
+
+Apply the action preflight in `permission-and-security.md` before each mutation: selected ref, current HEAD, owner, hold, actual effects and any required platform/user approval. Prefer one coherent change without duplicate state or framework stacking.
 
 ### Failure and recovery
 Diagnose source failures using `engineering-and-review-methods.md`; recover tool failures using `tool-contracts-and-reliability.md`. For interruptions use the checkpoint in `context-and-session-continuity.md`. Reconcile current source before retrying; revalidate at the matching proof ceiling.
@@ -118,7 +113,7 @@ Finish all permitted source work before reporting an unavailable required check.
 
 ### Material Git commit and future session recovery
 
-For material changes, select **NORMAL** (five continuity fields) or **CRITICAL** (seven fields) according to real scope; reserve **TRIVIAL** for proven one-word non-policy documentation edits. Apply `commit-continuity-and-recovery.md` and the existing proof ceiling. A commit history note is not localtest, deployment authorization, or a new user instruction. Recovery is branch- and work-topic-scoped, with current status/source winning over old Next.
+Use `commit-continuity-and-recovery.md` for **NORMAL** (five continuity fields), **CRITICAL** (seven fields), and proven one-word non-policy **TRIVIAL** edits. Recover by branch and work topic; current status/source and authority outrank historical Next. A commit note proves neither localtest nor permission.
 
 ### Source-to-local phase transition (not automatic)
 
