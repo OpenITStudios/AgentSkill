@@ -620,6 +620,7 @@ test('staging parity cannot masquerade as adopted host without a local profile',
     assert.match(staged.stdout, /STAGING ONLY; NOT ADOPTED/);
     const lockPath = join(dest, '.agent-standard/standard.lock.json');
     const lock = JSON.parse(await (await import('node:fs/promises')).readFile(lockPath, 'utf8'));
+    assert.equal(lock.sourceRepository, 'OpenITStudios/M-AgentSkill');
     lock.status = 'ADOPTED';
     lock.sourceCommit = 'a'.repeat(40);
     await writeFile(lockPath, JSON.stringify(lock));

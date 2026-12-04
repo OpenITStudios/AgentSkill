@@ -85,6 +85,10 @@ Use the existing SOP, not an additional workflow. Invoke this conditional method
 
 For a separately authorized pilot, compare single-pass and adaptive multi-pass on equivalent frozen cases, initial source, inputs, host/model/config and permissions. Separate candidate-selection cases from independent preservation/generalization cases; evaluate repeated actual outcomes, required-check regressions, material blind spots, human corrections and total cost per accepted result including rejected rounds. Reuse the existing evaluator and receipt requirements. The `evals/cases.json` corpus is normative, **not executed**; use GOV-093–GOV-096 and GOV-299–GOV-306 for Harness-specific contrasts. Missing independent executed receipts remain `NOT_MEASURED`.
 
+## Transfer reusable lessons, not product procedures
+
+When an authorized improvement exposes a candidate shared lesson, record only the failure mechanism, proposed general rule, its positive/negative trigger, evidence ceiling and affected consumers. Challenge it against a materially different domain or task and a case where the rule should abstain; a successful product-specific result alone is not evidence of universal benefit. Reuse the existing canonical owner and cases, revise or remove obsolete guidance rather than adding another Skill, router or duplicated instruction. Preserve stricter local constraints and keep unverified transfer hypotheses out of mandatory policy. Public standards use only public or synthetic examples; keep private project identities, source, data and traces outside the public corpus. Generalization and downstream adoption remain separate, evidence-based and authorized decisions. No automatic cross-repository writes.
+
 ## User-facing communication evaluation — mandatory when changing response rules
 
 The canonical instruction owner is `.agent-standard/core/user-facing-communication.md`. Use `evals/communication-rubric.json` to check: answer-first, plain language, visual usefulness and accuracy, correct limits, next-action clarity, request-fit and repetition. **Factual integrity and critical safety/proof limits are hard gates**, never offset by fewer words.

@@ -9,6 +9,10 @@ Use one workflow: **Understand → Solve → Verify → Close**. These are logic
 **Never waive branch, permission, security, compatibility or proof checks for speed.** A short security or contract change can require deeper review. Retain the existing `TRIVIAL/NORMAL/CRITICAL` commit-message tiers by change risk. Prefer one coherent acceptance unit per commit; separate independent milestones only when justified.
 
 
+## Universal scope
+
+Apply the same outcome, authority, evidence and STOP discipline to source development, domain production, research, review and validation. Scale the work to the requested outcome; a simple question does not need repository boot, a formal brief, a Skill or a Harness round when no repository or specialist decision is involved. Product-specific modes, technical procedures, acceptance, tools and data remain with the selected domain owner. The shared standard does not grant additional capabilities or permission.
+
 ## Understand
 
 ### Check available execution
@@ -27,7 +31,7 @@ Capture `repo`, `selectedRef`, `currentHead`, `userGoal`, `userScope`, `authoriz
 Inspection, audit, research and design are read-only unless separately authorized. Validation does not authorize repair. Source changes and domain production require current intent and applicable permissions. Promotion, packaging, deployment and release remain separately controlled. No task-mode or complexity classification is required.
 
 ### Route once
-Resolve first wrong semantic owner. Read root/profile, relevant canonical documentation and one primary `SKILL.md`. Use helper skills only for independently needed capability; avoid preloading every skill and avoid duplicate router roles. Verify every skill's positive/negative trigger and host capability.
+Resolve first wrong semantic owner. Read current root/profile and actual project policy where present or required; use the relevant canonical documentation and at most one primary `SKILL.md` when its trigger, availability and identity are established. Otherwise use the source-owned procedure without claiming activation, or abstain when no Skill adds value. Use helper skills only for independently needed capability; avoid preloading every skill and avoid duplicate router roles. Verify every skill's positive/negative trigger and host capability.
 
 ### Define acceptance
 `Goal → observable acceptance → forbidden shortcuts → selected owner → inputs/evidence → allowed actions → verification → STOP`. Record assumptions that affect implementation; do not manufacture requirements. For material work, derive acceptance from the intended use and authoritative contract, including relevant failure behavior and preservation constraints. Apply goal lock throughout the workflow, not only at Close. For complex work add non-goals, architecture boundaries, affected consumers and rollback conditions.

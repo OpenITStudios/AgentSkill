@@ -748,7 +748,7 @@ async function packageBundle(rawTarget, validated) {
     standard: validated.manifest.name,
     version: validated.manifest.version,
     status: 'STAGED_NOT_INSTALLED',
-    sourceRepository: 'OpenITStudios/AgentSkill',
+    sourceRepository: 'OpenITStudios/M-AgentSkill',
     sourceCommit: null,
     note: 'Stage only; adoption requires a pinned source commit, a project profile and actual host conformance.',
     files

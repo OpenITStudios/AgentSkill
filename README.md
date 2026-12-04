@@ -21,13 +21,15 @@ Choose the path for your task. Reading these files does not authorize changes to
 
 Use one adaptive workflow: **Understand → Solve → Verify → Close**. No task or effort classifier is required. For source work, identify the selected repository, branch, exact HEAD, and requested outcome. Read the applicable rules and only the relevant owner documents. A GitHub URL or Skill source file does not prove that an agent host loaded those instructions.
 
+The [universal scope](.agent-standard/core/execution-sop.md#universal-scope) covers source development, domain production, research, review and validation without imposing one product's tools or technical procedures on another. The [quality loop](.agent-standard/core/evaluation-and-improvement.md) is conditional; use ordinary direct work when it suffices.
+
 In T3, use the selected agent workspace and confirm it points to the intended repository and revision. Follow the same repository instructions from that workspace.
 
 ## Example: review AgentSkill source
 
 From Codex, Claude Code, T3 or another host with access to the target source, submit this **read-only** request:
 
-> Review OpenITStudios/AgentSkill on branch `main`. Pin the current HEAD and inspect `AGENTS.md`, `GITHUB_RULES.md`, `.agent-standard/profile.json`, `README.md`, and `package.json`. Check whether the commands described in the README match the source. Do not modify files, invoke tests, or dispatch CI. Report observed source facts, anything not verified, and a clear STOP decision.
+> Review OpenITStudios/M-AgentSkill on branch `main`. Pin the current HEAD and inspect `AGENTS.md`, `GITHUB_RULES.md`, `.agent-standard/profile.json`, `README.md`, and `package.json`. Check whether the commands described in the README match the source. Do not modify files, invoke tests, or dispatch CI. Report observed source facts, anything not verified, and a clear STOP decision.
 
 **Expected result:** a report identifying the observed branch/commit, relevant source findings, and honest limits such as `NOT_EXECUTED` for unrun tests. This prompt does not guarantee that a GitHub connection is installed, that a test passed, or that the model loaded repository rules automatically. For README changes, see the [source review workflow](docs/standards/repository-readme.md#review-workflow).
 
