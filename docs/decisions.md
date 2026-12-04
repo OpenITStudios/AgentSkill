@@ -170,3 +170,22 @@ Reviewed additional original conceptual sources (public pages/abstracts, accesse
 - [DesignBench](https://arxiv.org/abs/2506.06251) and [Design Theater](https://arxiv.org/abs/2607.22928): separate generation/edit/repair and verify actual implementation instead of rationale. Research abstracts are not validation of this Skill or desktop UX.
 
 Decision: use one refined reference, no new files, workflow, mandatory artifact or dependency; add only five distinct normative contrasts. Stop further speculative instruction expansion when remaining comparisons require actual host/output evidence. Source review and scenario analysis are not independent experiments; token savings, aesthetic quality and usability gains remain NOT_MEASURED. Behavioral adoption and consumer rollout remain separate.
+
+## ADR-035: Visual craft calibration — adaptive source refinement
+
+Baseline: `d75669f6cb010a4a8dd61dde828677dd7c5e4c45`. Goal: improve visual judgment, not simply increase anti-slop restrictions. Keep the single conditional UI reference, existing design-system owner and proof boundaries.
+
+| Review round | Source-level observation and decision |
+| --- | --- |
+| Explore | The current reference defines visual roles but does not explain how to transfer visual inspiration safely or correct competing emphasis. Compared a mandatory style recipe, a larger reference catalog and targeted diagnostic replacements. Reject universal style recipes and mandatory browsing: both conflict with local identity or bounded work. |
+| Refine | Use reference relationships, low-detail composition, semantic token choice, control geometry, typographic hierarchy and optical balance. Replace redundant anti-slop prose with symptom-to-correction guidance; a small optional starting scale is illustrative only, never a platform/accessibility standard. |
+| Challenge | Check desktop refinement, approved reference inspiration, multiple themes and a visually preferred candidate that regresses keyboard interaction. Preserve all required actions, identity, readable labels, hit areas and evidence boundaries. Assess actual appearance and task outcomes separately; do not select a candidate on aesthetics alone. |
+
+Additional conceptual sources inspected 2026-12-05 (public publisher pages; no copied prompts, assets, implementation, licensed book content or installed dependencies):
+- [Refactoring UI public overview](https://refactoringui.com/): concrete tactics for reducing visual clutter, deliberate hierarchy and consistent choices; only publicly available overview examined, not the paid book.
+- [Apple HIG design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), [layout](https://developer.apple.com/design/human-interface-guidelines/layout), [typography](https://developer.apple.com/design/human-interface-guidelines/typography), [buttons](https://developer.apple.com/design/human-interface-guidelines/buttons): content/control separation, visual hierarchy, legibility and action roles. Platform conventions are contextual, not mandatory macOS styling for a cross-platform tool.
+- [Atlassian spacing](https://atlassian.design/foundations/spacing/) and [design tokens](https://atlassian.design/foundations/tokens/design-tokens): relative grouping, optical correction and semantic tokens across themes.
+- [USWDS typography](https://designsystem.digital.gov/typography/) and [GNOME typography](https://developer.gnome.org/hig/guidelines/typography.html): readable text measure and restrained typography variants; avoid applying prose rules to every compact control.
+- [NN/g aesthetic-usability effect](https://www.nngroup.com/articles/aesthetic-usability-effect/): perceived appearance can mask functional problems; require actual task evidence for usability claims.
+
+Retain the diagnostic candidate at source proof only. No new reference, Skill, workflow, tool, dependency or required artifact. Four new normative cases cover previously distinct gaps; all existing cases preserved. This comparison is not an independent executed experiment; visual quality and cost gains remain NOT_MEASURED. No rollout.

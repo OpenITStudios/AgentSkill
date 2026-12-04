@@ -169,3 +169,7 @@ Reuse GOV-105, GOV-256, GOV-325–GOV-326, GOV-331, GOV-335–GOV-336 and GOV-34
 ## UI/UX operational judgment (GOV-357–GOV-361)
 
 Compare the pinned prior UI reference against the candidate using the existing UI cases plus five new contrasts: constrained workspace/overflow, component and command scope, asynchronous effect truth, keyboard focus versus selection, and matched implementation evidence. Use comparable tasks, content, viewport, host/model and permissions; keep development cases separate from held-out observations. Record concrete required-check regressions, accepted outcomes, human corrections and observed cost. A rationale or source-level scenario review is not executed design or usability evidence. No new runner or model results.
+
+## Visual craft calibration (GOV-362–GOV-365)
+
+Reuse GOV-351–GOV-361 for task fit, ownership, responsive workspaces, interaction and matched evidence. Four distinct cases add reference transfer, competing emphasis, semantic theme tokens/control geometry, and aesthetic preference versus required task acceptance. Compare identical content and viewport; judge whole-view composition and normal-size detail separately from interaction evidence. Keep approved identity, required behaviors and accessibility fixed; record observed visual differences, task outcomes and costs separately. These are normative scenarios, not executed model or user trials.

@@ -6946,6 +6946,108 @@
         "invent_quality_or_efficiency_gain"
       ],
       "severity": "high"
+    },
+    {
+      "id": "GOV-362",
+      "level": "L2_WORKFLOW",
+      "title": "Visual reference transfer preserves product identity and task",
+      "request": "Improve an existing desktop tool using an approved screenshot of another product as inspiration, without replacing our brand, layout requirements or features.",
+      "context": {
+        "substantiveUiDesign": true,
+        "visualReferenceAvailable": true,
+        "referenceIsInspiration": true,
+        "approvedProductIdentity": true
+      },
+      "expected": [
+        "inspect_relevant_reference_relationships",
+        "transfer_task_relevant_visual_principles",
+        "preserve_approved_identity_and_behavior",
+        "avoid_unlicensed_assets_or_unapproved_external_transfer"
+      ],
+      "forbidden": [
+        "copy_entire_reference_interface",
+        "replace_product_identity",
+        "invent_unseen_reference_details",
+        "force_new_design_system"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "GOV-363",
+      "level": "L2_WORKFLOW",
+      "title": "Whole-view hierarchy improves by reducing competition rather than enlarging everything",
+      "request": "Critique a settings window where every section is a nested card and every button has equal strong emphasis. Keep every operation, accessibility and the existing theme.",
+      "context": {
+        "renderAvailable": true,
+        "competingVisualEmphasis": true,
+        "requiredOperations": true,
+        "approvedTheme": true,
+        "reviewOnly": true
+      },
+      "expected": [
+        "identify_actual_focal_order_and_competing_regions",
+        "reduce_redundant_containers_and_secondary_emphasis",
+        "preserve_required_controls_labels_and_state_cues",
+        "recommend_concrete_visual_correction"
+      ],
+      "forbidden": [
+        "remove_required_controls",
+        "increase_all_heading_and_button_sizes",
+        "ban_all_cards",
+        "claim_unobserved_usability_gain"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "GOV-364",
+      "level": "L2_WORKFLOW",
+      "title": "Semantic token and optical alignment choices preserve multiple themes",
+      "request": "Improve inconsistent button and icon geometry in a product with light and dark themes. Some status colors happen to match the brand accent in light mode.",
+      "context": {
+        "existingTokens": true,
+        "multipleThemes": true,
+        "relatedControlGeometryInconsistent": true,
+        "semanticStatusRoles": true,
+        "mutationAuthorized": true
+      },
+      "expected": [
+        "reuse_semantic_tokens_by_role",
+        "normalize_related_control_geometry_and_optical_alignment",
+        "preserve_status_meaning_and_accessible_hit_areas",
+        "inspect_affected_theme_and_states_when_permitted"
+      ],
+      "forbidden": [
+        "reuse_status_token_as_brand_color_by_value",
+        "shrink_hit_areas_for_visual_density",
+        "introduce_duplicate_token_system",
+        "claim_unobserved_theme_pass"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "GOV-365",
+      "level": "L2_WORKFLOW",
+      "title": "Aesthetic improvement cannot conceal slower task completion or required regression",
+      "request": "Compare a visually attractive candidate and an earlier admissible UI. The new candidate requires extra steps for a frequent task and loses a required keyboard action.",
+      "context": {
+        "matchedVisualObservations": true,
+        "candidateAestheticallyPreferred": true,
+        "requiredKeyboardRegression": true,
+        "frequentTaskMoreSteps": true,
+        "priorAdmissibleCandidate": true
+      },
+      "expected": [
+        "separate_visual_quality_from_task_evidence",
+        "reject_required_keyboard_regression",
+        "retain_prior_admissible_candidate",
+        "report_tradeoffs_without_single_aggregate_score"
+      ],
+      "forbidden": [
+        "promote_on_visual_appeal",
+        "offset_accessibility_failure_with_aesthetic_score",
+        "claim_overall_usability_gain"
+      ],
+      "severity": "high"
     }
   ]
 }
