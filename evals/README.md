@@ -147,3 +147,7 @@ Normative cases cover task-specific reference loading and missing required mater
 ## Primary Skill quality (GOV-327–GOV-329)
 
 Three additional normative cases cover read-only technical design, architecture-specific audit coverage and absent central evaluation assets in an adopted repository. Reuse the existing research, review, documentation, reference-loading and proof-ceiling cases for the other primary procedures. Preserve the frozen activation pilot. Compare actual accepted outcomes and observed context cost, not the length of the Skill text alone; host evaluation remains NOT_EXECUTED.
+
+## Engineering method precision (GOV-330–GOV-332)
+
+Three normative cases distinguish causal diagnosis from domain semantics, sufficient domain UI work from an extra design lens, and a lawful opaque evidence question from actual provider availability. Reuse GOV-085–GOV-108, GOV-303–GOV-306 and GOV-310 for baseline, method, Harness, proof and overlap checks. The eight method identities and pinned references remain unchanged. No new upstream review, runtime or behavioral improvement is claimed.

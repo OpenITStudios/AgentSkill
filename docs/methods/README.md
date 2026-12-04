@@ -17,12 +17,12 @@ Perbaiki source → Periksa bukti yang tersedia → STOP
 | Metode | Dipakai untuk | Tidak perlu ketika |
 | --- | --- | --- |
 | **Karpathy + Ponytail** | Perubahan kode paling sederhana **namun tetap lengkap dan aman** | Tanya jawab biasa |
-| **Pstack / Poteto** | Bug sulit, arsitektur, insiden atau performa | Perbaikan kecil yang sudah jelas |
+| **Pstack / Poteto** | Diagnosis penyebab atau struktur yang belum jelas | Penyebab dan koreksi sudah diketahui |
 | **OITS Harness (adaptasi Harness²)** | Perbaikan berulang berbasis bukti, perbandingan solusi, kualitas dan efisiensi | Solusi deterministik sudah jelas atau tidak ada bukti pembeda |
-| **DeepSeek Harness** | Desain tool, sesi, pemulihan dan izin | Tidak ada masalah pada tool/sesi |
-| **REA** | Investigasi file/aplikasi tertutup yang sah dan memiliki tool | Source sudah tersedia |
-| **UI UX Pro Max** | Tampilan, navigasi, aksesibilitas dan interaksi | Pekerjaan backend |
-| **Matt Pocock** | Istilah domain, modul rumit, diagnosis dan review Standar+Tujuan | Perubahan sederhana |
+| **DeepSeek Harness** | Desain lifecycle tool/sesi yang belum terselesaikan | Pemulihan tool biasa sudah ditangani kebijakan |
+| **REA** | Bukti opaque yang diperlukan, dengan hak dan provider nyata | Source/inspeksi biasa cukup atau akses tidak tersedia |
+| **UI UX Pro Max** | Keputusan interaksi, layout atau aksesibilitas yang belum terselesaikan | Backend, koreksi deterministik atau prosedur UI domain sudah cukup |
+| **Matt Pocock** | Arti istilah domain atau kontrak antarmodul yang belum jelas | Kontrak sudah jelas; review dua sumbu tetap wajib |
 
 **Rujukan kanonis:** [registry/methods.json](../../registry/methods.json) memuat kondisi aktivasi, kondisi penolakan, langkah kerja, pembatasan, sumber yang dipin, dan kasus evaluasi. Saat standar dipasang ke suatu repository, salinan identik bernama `.agent-standard/methods.json` digunakan.
 

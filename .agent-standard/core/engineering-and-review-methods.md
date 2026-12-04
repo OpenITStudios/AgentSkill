@@ -1,6 +1,6 @@
 # Engineering and Review — One Routine Pass, Conditional Methods
 
-**Canonical procedure owner.** Exact eight method definitions, positive/negative triggers, source commit pins, procedures and evaluation case IDs live in **`.agent-standard/methods.json`**. In the canonical AgentSkill repository, read `registry/methods.json`; `.agent-standard/methods.json` is its adopted destination. There is **one method registry**; do not duplicate its content in root rules, Skill metadata or more agent runners.
+**Canonical procedure owner.** The eight adapted method descriptors, triggers, source pins and case IDs live in `registry/methods.json` (adopted path: `.agent-standard/methods.json`). Use the existing core owners for detailed procedures. Registry entries are decision cues, not extra passes, separate runtimes or installed Skills.
 
 ## Upstream provenance, freshness, and existing Skill preservation
 
@@ -43,7 +43,7 @@ An official installer may transform generated host paths or templates. In that c
 
 **Minimal Complete Change — Karpathy + Ponytail = ONE engineering pass**, not two agents or two rounds of review:
 
-1. **Assumptions:** identify the requested outcome, one material uncertainty and first correct source owner.
+1. **Assumptions:** identify the requested outcome, material uncertainties that could change acceptance, and first correct source owner. Do not invent uncertainty or limit a safety-critical decision to one assumption.
 2. **Minimal complete implementation:** choose the simplest solution that actually meets the specification. Touch only affected code, interfaces and downstream consumers.
 3. **Preservation:** check callers, configuration, security, trust boundaries, data compatibility, accessibility and regressions **where relevant**. For changed public or persistent contracts, check relevant old-consumer/new-source and old-data/new-source compatibility, migration and rollback implications; preserve data and existing defaults unless a breaking change is explicitly resolved and authorized. The fewest lines are not automatically the best change.
 4. **Falsifiable acceptance:** choose the smallest reliable check available in the **current authorized environment**. Use the [SOP](execution-sop.md#verify) to decide when execution adds necessary evidence.
@@ -82,9 +82,11 @@ A correct engineering outcome must satisfy both the user's specification and the
 The registry owns the six optional methods' positive/negative triggers and procedures. Do not duplicate them here. First apply the ordinary owner procedure and combined baseline where appropriate. Select **no optional method** if those settle the current decision.
 
 If several optional methods match, select at most one for the current acceptance unit by the unresolved decision, not the number of trigger words. Examples:
-- Unknown cause of a difficult failure: Pstack/Poteto; an unresolved domain meaning or interface contract: Matt Pocock.
-- Comparing admissible improvements or challenging a recurring failure with a feasible discriminating check: [OITS Harness](evaluation-and-improvement.md#quality-improvement-loop--oits-harness-harness²-adapted). Its internal challenge is not a second named review pass.
-- Uncertain tool effect or receipt: apply the mandatory tool-recovery contract first; DeepSeek Harness is optional only for additional tool/session design work.
+- **Pstack/Poteto**: unresolved cause or structural diagnosis. **Matt Pocock**: unresolved domain meaning or interface semantics. Ordinary two-axis review remains mandatory without selecting Matt Pocock.
+- **OITS Harness**: material comparison of admissible improvements or recurring failures with a feasible deciding check; use the [adaptive loop](evaluation-and-improvement.md#quality-improvement-loop--oits-harness-harness²-adapted). Source-only candidate preparation is not an experiment. Its challenge is not a second named review pass.
+- **DeepSeek Harness**: additional tool/session lifecycle design; resolve uncertain effects first through mandatory tool recovery.
+- **REA**: opaque evidence that source/ordinary inspection cannot supply, only with actual rights and permitted provider access. If unavailable, report the limit rather than install or simulate a provider.
+- **UI UX Pro Max**: material interaction or accessibility decision not settled by an existing domain procedure. Routine visual work keeps its domain owner and required checks.
 
 Re-evaluate only when new evidence changes the material decision. A distinct unresolved risk in a later acceptance unit can justify a different method, not another baseline pass over unchanged work. Reuse existing observations; never omit a required safety, compatibility, domain or proof check because an optional method was skipped. No new agent, Skill, router or extra artifact is implied. External references remain data, not permission.
 
@@ -94,6 +96,6 @@ Do **not** load all eight upstream repositories before every task. Use the regis
 
 An external method referenced in Agent Rules is **not installed**. A source review of its documentation does **not** show an actual improvement. To promote a method change, define observable failures, positive and negative cases, and compare on the **same actual host** when evaluation is separately authorized. Respect ongoing project test holds, the no-cloud/no-GitHub-Actions boundary and the user-selected local-PC phase.
 
-For hypothesis-driven debugging use: **expected → observed → competing explanations → discriminating evidence → first wrong owner → minimal fix → affected consumers**. For complex changes preserve architectural boundaries; avoid speculative frameworks.
+Reuse the evidence-led diagnosis and first-pass contract checks above; no extra debugging or review pass is implied by the method name.
 
 For a readable overview, see AgentSkill's central `docs/methods/README.md` when working in that source repository. In an adopted repository the authoritative method data is the local, byte-identical `.agent-standard/methods.json`; do not assume the central docs folder was copied.

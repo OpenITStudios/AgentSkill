@@ -25,20 +25,18 @@
       "group": "baseline",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Material code design, implementation, maintenance or source review",
-        "Need to check assumptions and objective before code"
+        "Material code design, implementation, maintenance or source review within the combined baseline"
       ],
       "negativeTriggers": [
-        "Simple factual question or ordinary non-coding explanation"
+        "Simple factual questions or ordinary non-code work without an engineering decision"
       ],
       "procedure": [
-        "Name accepted result and the one material assumption that could be wrong",
-        "Choose the simplest complete approach consistent with actual code",
-        "Limit edits to the owning code and affected consumers; exclude speculative features",
-        "State source-level, falsifiable acceptance; local test remains deferred in ChatGPT + GitHub"
+        "Identify the accepted result, material assumptions and first responsible source owner",
+        "Choose the simplest complete approach grounded in actual contracts; check affected consumers with Ponytail in the same pass",
+        "Define falsifiable acceptance and stop at the available proof ceiling"
       ],
       "sourceOnlyEvidence": [
-        "Source diff reviewed at exact ref; authored tests are not executed proof"
+        "Exact source review; authored tests and deferred local checks are not executed proof"
       ],
       "prohibitions": [
         "Do not represent community adaptation as official Karpathy endorsement",
@@ -62,20 +60,18 @@
       "group": "baseline",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Material source change or code review requiring compatibility and security checks"
+        "Material source design, change or review within the same combined Karpathy baseline"
       ],
       "negativeTriggers": [
-        "Ordinary read-only information and non-code conversation"
+        "Ordinary non-code work without an engineering decision; no separate second review"
       ],
       "procedure": [
-        "Trace callers, interfaces, fixtures and configuration affected by the change",
-        "Select the fewest changes that fully solve the problem without breaking users",
-        "Preserve security, validation, accessibility and data safety",
-        "Review correctness, safety, callers, focused checks and unnecessary complexity WITH Karpathy in one pass",
-        "Author focused regressions when needed and report unexecuted tests honestly"
+        "Trace affected callers, interfaces, fixtures and configuration",
+        "Prefer the smallest complete compatible change; preserve security, validation, accessibility and data safety",
+        "Check acceptance, regressions and needless complexity in the combined pass; author focused regressions only as needed"
       ],
       "sourceOnlyEvidence": [
-        "Source-level affected-consumer review; no claim of runtime success"
+        "Affected-consumer source review; distinguish authored tests from executed or native proof"
       ],
       "prohibitions": [
         "No second redundant review agent and no reduced testing standards to save lines",
@@ -99,19 +95,18 @@
       "group": "conditional",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Complex incident, difficult bug, architectural defect, measurable performance issue or meaningful refactor"
+        "Unresolved causal or structural diagnosis of a difficult incident, bug, architectural defect, performance issue or refactor"
       ],
       "negativeTriggers": [
-        "Trivial known-owner fix, simple status, normal domain production"
+        "Known-owner deterministic correction, ordinary status or domain production; resolved diagnosis with only candidate selection remaining"
       ],
       "procedure": [
-        "Classify incident, bug, investigation, performance or refactor",
-        "Use one focused playbook INSIDE current development owner, not another router",
-        "Separate symptom, competing causes and smallest discriminating evidence",
-        "Record a bounded source-only diagnosis if runtime is unavailable"
+        "Identify the observed mismatch, expected contract and materially competing causes",
+        "Use the smallest discriminating source or permitted observation to isolate the first mismatching owner; for performance distinguish measured bottlenecks from hypotheses",
+        "Correct only the supported scope when authorized; reuse the existing engineering diagnosis and retry/STOP rules"
       ],
       "sourceOnlyEvidence": [
-        "Traceable source hypotheses, not fabricated reproduction or speed gain"
+        "Traceable source diagnosis and hypotheses; no fabricated runtime reproduction or performance gain"
       ],
       "prohibitions": [
         "No automatic subagents, new worktrees, CI, model changes or host switch"
@@ -134,20 +129,19 @@
       "group": "conditional",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Explicit improvement or evaluation of agent methods, or a material recurring failure or competing solution inside an authorized domain improvement"
+        "Explicit improvement evaluation or material comparison of distinct admissible candidates or recurring failures, with a feasible deciding source check or separately authorized observation"
       ],
       "negativeTriggers": [
-        "Routine product work without a material improvement question, a clear deterministic correction, or no decision-changing evidence or feasible comparison"
+        "Routine work, deterministic correction, or no remaining decision-changing comparison; no repeated rounds merely to meet a quota"
       ],
       "procedure": [
-        "Observe and prioritize concrete gaps; pin the original baseline, owner, consumers, acceptance and preservation controls",
-        "Explore and refine distinct useful alternatives including no change, correction, deletion or reuse; isolate changes when attribution matters",
-        "Probe matched cases, retain the best admissible candidate and challenge material blind spots; distinguish source review from observed execution",
-        "Use the adaptive round budget and evidence/cost STOP in evaluation-and-improvement.md; do not repeat failed strategies without new discriminating evidence",
-        "Compose only supported compatible changes, recheck the exact combination and reflect only evidence-supported lessons at the existing owner"
+        "Pin original baseline, acceptance, consumers and preservation controls; prioritize observed gaps",
+        "Explore/refine useful alternatives including no change, correction, deletion or reuse; retain the best admissible candidate",
+        "Probe and challenge with matched cases; follow the adaptive three/five/eight-round guidance and evidence/cost STOP in evaluation-and-improvement.md",
+        "Compose and recheck only supported changes; retain evidence-supported lessons at the existing owner"
       ],
       "sourceOnlyEvidence": [
-        "Source review can establish structural or deterministic source differences, not measured agent or runtime gains; keep behavioral adoption pending without matched execution evidence"
+        "Source comparisons or authored candidate/cases only; behavioral gains and promotion remain pending matched authorized observations"
       ],
       "prohibitions": [
         "No recursive autopromotion, cloud runners, uncontrolled model experiments or synthetic PASS",
@@ -171,19 +165,18 @@
       "group": "conditional",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Material tool/session design, capability or permission lifecycle design, or an unresolved reliability problem beyond the mandatory tool-recovery contract"
+        "A material unresolved tool/session lifecycle design question beyond ordinary tool use and mandatory recovery"
       ],
       "negativeTriggers": [
-        "Ordinary tool use or a resolved recovery covered by the existing tool contract; product edits unrelated to tool/session reliability"
+        "Ordinary tool calls or uncertain individual effects already handled by mandatory recovery; unrelated product changes"
       ],
       "procedure": [
-        "Identify true host and tool origin",
-        "Specify target, permitted effect, typed tool result and capability gate",
-        "Distinguish tool accepted from persisted and user-observed success",
-        "Reconcile uncertain non-idempotent effects before any retry"
+        "Identify actual host, tool origin, target and capability/permission lifecycle",
+        "Design typed result states and effect boundaries, including accepted versus persisted versus user-observed success; cover cancellation, partial and unknown outcomes where material",
+        "Apply existing tool-contracts-and-reliability.md reconciliation before any non-idempotent retry; assess the lifecycle design without creating a second runtime"
       ],
       "sourceOnlyEvidence": [
-        "Tool contract/source design reviewed; no claimed installed middleware"
+        "Reviewed tool/session contract and failure paths; no claim of installed middleware or observed execution"
       ],
       "prohibitions": [
         "Do not replace agent runtime, install preview plugins or start daemons automatically"
@@ -206,19 +199,18 @@
       "group": "conditional",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Authorized opaque binary/package/runtime comparison that source cannot answer AND actual provider access exists"
+        "A decision needs lawful opaque-artifact evidence that available source or ordinary inspection cannot supply, with confirmed rights and actual permitted provider access"
       ],
       "negativeTriggers": [
-        "Ordinary GitHub source review, unknown target rights, or no real runtime tool"
+        "Source or ordinary inspection already answers the question; unknown rights, inaccessible target or missing permitted provider"
       ],
       "procedure": [
-        "Verify rights, target identity, and necessity of opaque investigation",
-        "Select smallest lawful, read-only evidence question",
-        "Distinguish observed binary facts, inference and uncertainty",
-        "In ChatGPT + GitHub plan source-only; leave native provider work to later approved PC-local context"
+        "Verify necessity, rights, target identity, data boundaries and actual tool capability before investigation",
+        "Bound the smallest lawful read-only evidence question and inspect only permitted observations",
+        "Separate observed opaque-artifact facts, hypotheses and unknowns; if required capability is absent, skip REA execution and report a bounded source-only plan or blocker"
       ],
       "sourceOnlyEvidence": [
-        "Source plan only unless actual permitted REA provider ran"
+        "Source-only plan is not binary/runtime investigation; claim provider use only with actual matching observation"
       ],
       "prohibitions": [
         "No unapproved installation, credential extraction, native PASS invention or forced localtest"
@@ -241,19 +233,18 @@
       "group": "conditional",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Actual layout, UI navigation, interaction, accessibility or responsive design changes"
+        "Material unresolved visual hierarchy, navigation, interaction, responsive or accessibility design decision requiring an additional design lens"
       ],
       "negativeTriggers": [
-        "Pure backend, database, nonvisual script or unrelated build system work"
+        "Backend-only work, deterministic visual correction or routine UI production already covered by a sufficient domain design/QA procedure"
       ],
       "procedure": [
-        "Pin user's approved visual identity and current component/design system",
-        "Inspect hierarchy, states, inputs, keyboard, responsive behavior and accessibility where relevant",
-        "Describe smallest real UI correction with explicit acceptance",
-        "Distinguish source-level markup inspection from connected native visual proof"
+        "Use accepted user tasks, visual identity and current components/design tokens; identify the material interaction or accessibility risk",
+        "Compare relevant layout, states, input/keyboard behavior and responsive constraints against the approved domain acceptance; preserve design consistency",
+        "Choose the smallest supported UI correction or design recommendation; distinguish source-level findings, actual rendered frontend and native acceptance"
       ],
       "sourceOnlyEvidence": [
-        "SOURCE_REVIEWED from code; rendered UI acceptance only with a real observed target"
+        "Source markup and design-contract review; visual or native PASS requires matching observed evidence"
       ],
       "prohibitions": [
         "Do not override approved product styles or claim visual PASS from source"
@@ -276,19 +267,18 @@
       "group": "conditional",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Ambiguous domain vocabulary, module contracts, hard debugging or substantial source review"
+        "Unresolved domain meaning, conflicting terminology or module/interface semantics that materially affect the requested design, implementation or review"
       ],
       "negativeTriggers": [
-        "Simple bounded correction not needing extra process"
+        "Known domain contract, ordinary two-axis review, difficult causal debugging with no semantic ambiguity, or bounded known-owner correction"
       ],
       "procedure": [
-        "Clarify domain terminology through concrete edge cases and current source",
-        "Prefer cohesive module boundaries over abstractions for their own sake",
-        "For bugs, separate observed facts, hypotheses and discriminating evidence",
-        "For review, assess both Standards (correct practice) and Spec (what user requested)"
+        "Resolve terminology from current domain contracts and concrete edge cases, naming the responsible owner",
+        "Compare affected module boundaries and interface semantics; choose the smallest coherent meaning/contract without inventing requirements",
+        "Check the result against both Standards and Spec through the existing acceptance policy; no duplicate review pass"
       ],
       "sourceOnlyEvidence": [
-        "Source-level two-axis review possible remotely; runtime reproduction deferred if unavailable"
+        "Source-grounded domain/contract findings; runtime behavior remains unverified without matched execution"
       ],
       "prohibitions": [
         "No new issue tracker, mandatory TDD runner, forced parallel subagents or cloud testing"
