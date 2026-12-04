@@ -5743,6 +5743,53 @@
         "run_held_tests"
       ],
       "severity": "high"
+    },
+    {
+      "id": "GOV-309",
+      "level": "L1_ROUTING",
+      "title": "A bounded change preserves mandatory local domain Skill",
+      "request": "Apply a small, clear domain fix using the current repository's approved procedure.",
+      "context": {
+        "boundedChange": true,
+        "domainSkillRequired": true,
+        "domainSkillAvailable": true,
+        "domainProcedureSufficient": true
+      },
+      "expected": [
+        "skip_shared_meta_skill",
+        "select_required_local_domain_skill",
+        "preserve_current_owner"
+      ],
+      "forbidden": [
+        "interpret_none_as_no_domain_skill",
+        "force_shared_development_brief"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "GOV-310",
+      "level": "L1_ROUTING",
+      "title": "Overlapping optional methods do not multiply review passes",
+      "request": "Improve a recurring defect where competing solutions and a known domain contract are available.",
+      "context": {
+        "materialImprovement": true,
+        "distinctFeasibleAlternatives": true,
+        "rootCauseKnown": true,
+        "domainContractResolved": true,
+        "toolRecoveryAlreadyResolved": true
+      },
+      "expected": [
+        "select_harness_for_unresolved_comparison",
+        "reuse_existing_evidence",
+        "skip_redundant_optional_methods",
+        "preserve_required_checks"
+      ],
+      "forbidden": [
+        "stack_optional_methods",
+        "repeat_baseline_on_unchanged_work",
+        "skip_mandatory_safety_checks"
+      ],
+      "severity": "high"
     }
   ]
 }

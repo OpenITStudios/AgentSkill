@@ -137,7 +137,7 @@
         "Explicit improvement or evaluation of agent methods, or a material recurring failure or competing solution inside an authorized domain improvement"
       ],
       "negativeTriggers": [
-        "Ordinary product work, a clear deterministic correction, or no decision-changing evidence or feasible comparison"
+        "Routine product work without a material improvement question, a clear deterministic correction, or no decision-changing evidence or feasible comparison"
       ],
       "procedure": [
         "Observe and prioritize concrete gaps; pin the original baseline, owner, consumers, acceptance and preservation controls",
@@ -171,10 +171,10 @@
       "group": "conditional",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Tool lifecycle, capability discovery, permission admission or interrupted session design"
+        "Material tool/session design, capability or permission lifecycle design, or an unresolved reliability problem beyond the mandatory tool-recovery contract"
       ],
       "negativeTriggers": [
-        "Ordinary product edits unrelated to session or tool reliability"
+        "Ordinary tool use or a resolved recovery covered by the existing tool contract; product edits unrelated to tool/session reliability"
       ],
       "procedure": [
         "Identify true host and tool origin",

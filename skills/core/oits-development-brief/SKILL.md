@@ -30,7 +30,7 @@ Classify source/test/tool/permission/native cause; fix the first wrong owner. If
 
 ## Method selection within this Skill
 
-Use the **Minimal Complete Change (Karpathy + Ponytail, one pass)** for code changes; check assumptions, minimal complete source, callers/security and actual source-level proof. For difficult diagnosis or domain ambiguity, select **at most one relevant optional method** from `.agent-standard/methods.json` (e.g. Pstack for difficult investigation, Matt Pocock for domain or interface conflicts). Do not install external Skills, force localtest or add a second task router.
+Use the **Minimal Complete Change (Karpathy + Ponytail, one pass)** for code changes; check assumptions, minimal complete source, callers/security and actual source-level proof. For difficult diagnosis or domain ambiguity, follow the optional-method selection in `engineering-and-review-methods.md` using the local registry (canonical source: `registry/methods.json`; adopted path: `.agent-standard/methods.json`). Do not install external Skills, force localtest or add a second task router.
 
 ## Core references
 Use `.agent-standard/core/engineering-and-review-methods.md` for one combined quality review and conditional deep diagnosis; use `handoff-and-state.md` only when several owners genuinely participate; use `tool-contracts-and-reliability.md` when capabilities, receipts or retries are material. Root/profile permissions always govern.

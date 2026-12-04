@@ -9,7 +9,7 @@ Tentukan pemilik source dan izin
         ↓
 Perubahan kode? Karpathy + Ponytail (satu pemeriksaan)
         ↓
-Ada masalah khusus? Pilih satu metode pendukung
+Ada keputusan yang belum selesai? Pilih maksimal satu metode pendukung
         ↓
 Perbaiki source → Periksa bukti yang tersedia → STOP
 ```
@@ -26,6 +26,6 @@ Perbaiki source → Periksa bukti yang tersedia → STOP
 
 **Rujukan kanonis:** [registry/methods.json](../../registry/methods.json) memuat kondisi aktivasi, kondisi penolakan, langkah kerja, pembatasan, sumber yang dipin, dan kasus evaluasi. Saat standar dipasang ke suatu repository, salinan identik bernama `.agent-standard/methods.json` digunakan.
 
-Metode adalah **cara kerja**, bukan agent atau plugin baru. Detail khusus Minecraft, Blockbench, UI dan proyek lainnya tetap dimiliki skill repository masing-masing.
+Metode adalah **cara kerja**, bukan agent atau plugin baru. Jika beberapa trigger cocok, pilih berdasarkan keputusan yang belum selesai. Jika prosedur biasa sudah cukup, tidak perlu metode tambahan. Lihat [aturan pemilihan](../../.agent-standard/core/engineering-and-review-methods.md#conditional-methods--one-decision-changing-trigger-only). Detail khusus Minecraft, Blockbench, UI dan proyek lainnya tetap dimiliki skill repository masing-masing.
 
 **Batas pengujian:** Dalam ChatGPT + GitHub, selesaikan source dan pemeriksaan source. Tidak meminta localtest atau menjalankan GitHub Actions/cloud. Pengukuran efektivitas metode memerlukan pengujian agent nyata yang diizinkan kemudian.
