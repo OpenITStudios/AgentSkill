@@ -130,7 +130,7 @@ Use GOV-232, GOV-286–GOV-287, GOV-292, GOV-303–GOV-304 and GOV-312–GOV-313
 
 ## Adaptive Harness evaluation (GOV-303–GOV-306)
 
-Four additional normative, not executed cases cover premature selection, best-candidate retention, evidence/cost-based iteration limits and fair single-pass versus adaptive comparison. Reuse GOV-093–GOV-096 and GOV-299–GOV-302 for existing proof, regression, composition and STOP controls. Three, five and eight rounds are planning heuristics, not measured optimal budgets. No new runner, independent host trial or measured improvement is claimed.
+Four additional normative, not executed cases cover premature selection, best-candidate retention, evidence/cost-based iteration limits and fair single-pass versus adaptive comparison. Reuse GOV-093–GOV-096 and GOV-299–GOV-302 for existing proof, regression, composition and STOP controls. Three, five and eight rounds are planning heuristics, not measured optimal budgets. Reuse GOV-303 for material pre-write challenge and GOV-300/GOV-304 for required-check preservation. GOV-348–GOV-350 add defective-baseline/no-admissible-candidate, completion after exploration, and cost/zero-acceptance contrasts. Keep failed and unfinished attempt costs, acceptance counts and unknown telemetry explicit. No new runner, independent host trial or measured improvement is claimed.
 
 ## Standalone universal research and deliverable review (GOV-314–GOV-319)
 

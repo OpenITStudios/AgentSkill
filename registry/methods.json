@@ -87,8 +87,8 @@
       ],
       "procedure": [
         "Pin original baseline, acceptance, affected consumers and preservation controls",
-        "Explore/refine alternatives including no change; probe matched cases and retain best admissible candidate",
-        "Challenge blind spots, compose and recheck supported changes; use adaptive round/evidence/cost STOP in evaluation-and-improvement.md"
+        "Explore distinct mechanisms including no change; state a falsifiable improvement hypothesis and challenge material risks before an affected write",
+        "Probe matched evidence, retain best admissible candidate or none, recheck composition; use round/cost STOP in evaluation-and-improvement.md without ending required work"
       ],
       "sourceOnlyEvidence": [
         "Source candidates and authored tests cannot establish measured behavior or runtime performance"
