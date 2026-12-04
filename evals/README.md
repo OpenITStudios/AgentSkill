@@ -124,6 +124,10 @@ Reuse GOV-143, GOV-087, GOV-269, GOV-274, GOV-284, GOV-285 and GOV-296 for activ
 
 Reuse GOV-004, GOV-013, GOV-067, GOV-086, GOV-215, GOV-219, GOV-240, GOV-280, GOV-282 and GOV-284–GOV-285 for the compact root candidate: direct answers, no unnecessary boot/methods, mandatory local policy and domain Skill preservation, recovery, action and STOP. For authorized matched host observations, use the same selected model and effort in baseline and candidate; compare accepted results and required-check regressions before actual context/tool/time cost. Source text length is a proxy only; no behavioral result or token gain is claimed.
 
+## Reasoning and decision quality
+
+Use GOV-232, GOV-286–GOV-287, GOV-292, GOV-303–GOV-304 and GOV-312–GOV-313 for causal attribution, no-op, proposed-solution mismatch, independent contract checks and admissible candidate selection. Evaluate actual decisions and accepted results under equivalent host/model/effort and permissions; score unsupported causal claims, missed material risks and inadmissible candidate selection separately. A valid source correction is not proof of incident causation. These cases are normative, not executed.
+
 ## Adaptive Harness evaluation (GOV-303–GOV-306)
 
 Four additional normative, not executed cases cover premature selection, best-candidate retention, evidence/cost-based iteration limits and fair single-pass versus adaptive comparison. Reuse GOV-093–GOV-096 and GOV-299–GOV-302 for existing proof, regression, composition and STOP controls. Three, five and eight rounds are planning heuristics, not measured optimal budgets. No new runner, independent host trial or measured improvement is claimed.
