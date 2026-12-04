@@ -63,7 +63,7 @@ This is the **single canonical routing decision map**, not a new agent, Skill re
 | --- | --- | --- | --- |
 | repository-audit | Read-only repository inventory, architecture inspection, branch or rules comparison | `oits-repository-audit` | Not for repairing source, agent-behavior tuning, or a specific deliverable acceptance review |
 | agent-quality | Explicit request to improve agent routing, Skills, instructions, evaluation, or agent behavior | `oits-agent-quality-review` | Not for ordinary product fixes, design production, or general repository inventory |
-| complex-development | Authorized implementation with ambiguous ownership, architecture, contracts, or cross-component acceptance not resolved by the domain procedure | `oits-development-brief` | Not for bounded fixes, read-only audits, agent-quality work or a sufficient existing domain procedure |
+| complex-development | Substantive technical design brief or authorized complex implementation with unresolved architecture, contracts, ownership or acceptance, without sufficient domain procedure | `oits-development-brief` | Not for bounded fixes, repository inventory, standalone research or agent-quality work; design alone does not authorize implementation |
 | evidence-research | Standalone substantive investigation or comparison of evidence and competing approaches, with no sufficient domain procedure | `oits-evidence-research` | Not for simple lookup, repository inventory, agent-rule review or incidental implementation research |
 | deliverable-review | Standalone substantive review of a specific artifact or source change against acceptance criteria, with no sufficient domain QA procedure | `oits-deliverable-review` | Not for routine implementation checks, simple status, repository inventory or agent-quality work |
 | technical-documentation | Standalone substantial technical guide, reference or documentation of an established system or accepted contract, with no sufficient domain procedure | `oits-technical-documentation` | Not for simple edits, incidental documentation, new design decisions, independent review or agent-rule authoring |
@@ -80,7 +80,7 @@ This is the **single canonical routing decision map**, not a new agent, Skill re
 
 - "Amati repo" → `oits-repository-audit`, **not** development or an implicit commit.
 - "Fix a typo in existing README" → bounded owner directly, **not** the meta development Skill.
-- "Refactor contracts across engine/UI" → `oits-development-brief`, plus exact domain owners in sequence.
+- "Design a complex engine/UI contract without implementation" → `oits-development-brief` for the design only. For an authorized complex implementation, use the same Skill with exact domain owners in sequence; no new write authority follows from the design.
 - "Improve how the AI selects skills" → `oits-agent-quality-review`, **not** a domain production Skill.
 - "Create a model, map or domain-specific PRD" → project domain Skill; core review/brief only if a separate system problem is authorized.
 - "Author a substantial API guide for an existing interface" → applicable domain documentation owner first, otherwise `oits-technical-documentation`; a documentation update incidental to code work stays with that code owner.

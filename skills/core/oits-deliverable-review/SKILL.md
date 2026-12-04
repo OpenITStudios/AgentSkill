@@ -1,28 +1,21 @@
 ---
 name: oits-deliverable-review
-description: Review a specific completed or candidate deliverable against its requirements and acceptance evidence. Use for substantive standalone quality or acceptance review, not routine verification during implementation, repository inventory, agent-rule review or a sufficient domain QA procedure.
+description: Review a concrete artifact or source change against requirements and acceptance evidence. Use for substantive standalone acceptance review, not routine implementation checks, repository inventory, agent-quality review or sufficient domain QA procedures.
 ---
 
 # Deliverable Review — Acceptance and evidence
 
 ## Activation and inputs
 
-Use when the requested result is an independent review of a concrete artifact or source change and no adequate project/domain review procedure already owns the task. Do not load for a simple status check or as a mandatory second review of every implementation. Review is not permission to repair the original.
-
-Identify the actual deliverable, revision or version, intended consumer, authoritative specification, applicable domain/permission constraints and available evidence. If acceptance is incomplete, state the missing criterion and review only what can be supported. Do not invent requirements.
+Identify the actual artifact/version, intended consumer, authoritative requirements, applicable domain/permission constraints and available evidence. Use this shared Skill only if no sufficient domain QA procedure owns the review. A standalone review is not automatically independent empirical proof. Review alone grants no permission to repair the original.
 
 ## Procedure
 
-1. Establish scope and identify the exact artifact(s), source revision and relevant consumers. Derive acceptance from the requested outcome and authoritative contract, not from the candidate alone.
-2. Review specification fit and standards/preservation as separate checks. Inspect the actual output, not just its description or a tool success response. Check relevant failure cases, accessibility, security, data integrity and compatibility where applicable. Use deterministic checks when sufficient and permitted; use qualitative or rendered evidence when the claim requires it.
-3. Record each material finding once, with location, expected versus observed behavior, user impact, supporting evidence and first likely owner. Distinguish confirmed defects, hypotheses, missing evidence and optional polish. Prioritize blockers and required acceptance gaps; do not inflate the finding count.
-4. Reconcile the findings against actual available proof using `.agent-standard/core/evidence-and-recovery.md` and `.agent-standard/core/work-surfaces-and-phase-gates.md`. An authored test, source review or screenshot cannot prove an unobserved runtime result.
-5. Report accepted, failed and unverified criteria within the reviewed scope. If a required check is unavailable or held, identify the gap instead of approving or running a substitute. STOP when the requested review is complete.
+1. Inspect the actual output and relevant consumers. Derive acceptance from the user's requirements and authoritative contract, not the candidate's description or a tool success response. Mark missing criteria rather than inventing them.
+2. Check specification fit and standards/preservation separately. Examine relevant failure behavior, accessibility, safety, data integrity and compatibility at the affected boundaries. Use the smallest permitted discriminating checks; match qualitative, rendered, runtime or native evidence to the claim.
+3. Record each material finding once: location, expected/observed behavior, user consequence, evidence, and likely responsible owner. Distinguish confirmed defect, hypothesis, evidence gap and optional polish; rank by consequence and required acceptance.
+4. Reconcile acceptance using `.agent-standard/core/evidence-and-recovery.md`. For each material criterion distinguish satisfied, failed and unverified. A failed or unverified required criterion precludes full acceptance at the required proof level, even if available source checks are satisfactory. State the exact remaining proof; do not substitute cloud or a screenshot for unobserved runtime/native evidence.
 
-## Output and acceptance
+## Acceptance and STOP
 
-Result first; scoped artifact/revision and criteria; material findings ordered by consequence; evidence and limitations; whether acceptance is established at the reviewed proof level. State any required missing proof. Recommendations are advisory unless a separate authorized implementation request exists.
-
-## Boundaries
-
-Preserve the original artifact, repository, permissions and domain QA rules. No automatic repairs, commits, CI, release or localtest requests; permitted observations never bypass holds or substitute cloud for user-PC/native proof. Use the actual domain owner for product-specific acceptance. If host Skill loading is unavailable, use the applicable source-owned procedure without claiming activation.
+Return the reviewed scope and result, prioritized findings, supporting evidence and limits. Do not manufacture defects or require an additional reviewer where sufficient evidence exists. If the review itself is complete, stop even if the reviewed artifact is not accepted. Preserve originals, domain QA and permission holds; no automatic repair, commit, CI, release or localtest demand. If the Skill cannot load, use the applicable source-owned procedure and disclose the limit.

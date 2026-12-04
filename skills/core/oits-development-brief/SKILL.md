@@ -1,41 +1,30 @@
 ---
 name: oits-development-brief
-description: Scope complex repository implementation with unclear architecture, ownership, acceptance or cross-component effects. Use when development needs a real brief; not for bounded fixes, read-only audits or agent-quality work.
+description: Plan a substantive technical design or complex repository implementation with unresolved architecture, ownership or acceptance. Use for a design brief or complex authorized development, not bounded fixes, repository inventory, agent-quality work or sufficient domain procedures.
 ---
 
 # Development Brief — Smallest Complete Plan
 
-## Activation
-Use for an authorized complex change that cannot safely proceed from a known bounded owner. Skip this skill for a trivial modification, an audit-only request or a domain procedure that already provides an adequate execution contract.
+## Activation and inputs
 
-## Required contract
-`Goal | Observable acceptance | Forbidden proxy | Selected repo/ref/HEAD | User permissions | Current holds | First wrong owner | Affected consumers | Tools available | Proof ceiling | STOP`.
+Use when a technical design or complex change requires resolving material contracts or cross-owner acceptance. A design-only request authorizes a brief, not implementation. Skip when a bounded owner or adequate domain procedure already supplies the plan.
+
+Retain the goal, observable acceptance, non-goals, relevant repo/ref/HEAD, permissions and holds, responsible owner, affected consumers, available proof and STOP. This is a working contract, not a mandatory new file.
 
 ## Readiness and source-grounded clarification
 
-Use the existing intent/readiness decision in `decision-routing-and-ownership.md` before producing a complex implementation brief. Recover the user's goal and accepted decisions from the conversation and current source, not guessed requirements. On an explicit broad research request, compare relevant original publishers, meaningful alternative approaches and counterevidence using `execution-sop.md` and `evidence-and-recovery.md`; do not settle an important architecture choice from one attractive repository.
+Follow `.agent-standard/core/decision-routing-and-ownership.md`: recover accepted decisions and current source before asking. Inspect meaningful alternatives and counterevidence when a choice is material or broad research is requested; use the existing SOP and evidence policy. Do not manufacture requirements or repeat settled questions.
 
-If a product-changing decision remains material, remain read-only, summarize goal/scope/acceptance, compare approaches and ask one specific question. Record the selected design, rejected material alternatives, affected owners, non-goals, evidence and remaining uncertainty within the existing project owner if persistent documentation is needed. **Do not implement a material unresolved design solely because the brief was written.** Research/design agreement and source-write authorization are separate. Do not invoke this Skill for clear bounded fixes.
+If a design choice still changes architecture, safety, data or acceptance, remain read-only and resolve it through deciding evidence or one consequential question. Show the smallest useful design and trade-offs. **Do not implement a material unresolved design solely because the brief was written.** Design approval and write authorization remain separate.
 
 ## Procedure
-1. Recover current authority from `AGENTS.md`, `GITHUB_RULES.md` and the local profile. Confirm the requested source change is authorized; inspection and design alone do not permit writes.
-2. Read minimal source, failing behavior and dependent contracts. Distinguish unverified hypothesis from observed root cause.
-3. Specify non-goals and architecture boundary, preserving the existing canonical owner. Use a spec/change record only when complexity warrants one.
-4. Break work into **coherent integration units**, not speculative micro-tasks. Choose the cheapest valid proof for each affected invariant.
-5. Before any side effect: check branch/HEAD, action permission, protected paths, test/CI holds and actual host capability. One development brief is a conductor, **not a second router or multi-agent runtime**.
-6. Implement within authorized scope, compare to acceptance and preservation invariants, and report matched source revision and real evidence.
 
-## Failure and STOP
-Classify source/test/tool/permission/native cause; fix the first wrong owner. If tools or approval are absent, finish safe independent work and report unresolved proof explicitly. Never manufacture PASS, start CI on hold, add unsolicited branches or continue after the outcome is achieved.
+1. Read actual current rules, local policy and relevant contracts/callers. Confirm the intended behavior and material uncertainty.
+2. Choose the smallest admissible design. Define responsibility, interface and compatibility boundaries, failure behavior and affected consumers where material.
+3. Order coherent integration units by dependency; keep coupled changes together. State the smallest falsifiable acceptance and preservation check for each.
+4. If the requested deliverable is the design, return the brief and unresolved decisions. Do not start implementation or write to the repository unless that effect is authorized.
+5. For authorized development, preflight the exact target, current HEAD, permissions, holds and effects; execute feasible units and verify against the original acceptance. Use Minimal Complete Change (Karpathy + Ponytail) as one pass; select additional methods only through `.agent-standard/core/engineering-and-review-methods.md`.
 
-## Method selection within this Skill
+## Acceptance and STOP
 
-Use the **Minimal Complete Change (Karpathy + Ponytail, one pass)** for code changes; check assumptions, minimal complete source, callers/security and actual source-level proof. For difficult diagnosis or domain ambiguity, follow the optional-method selection in `engineering-and-review-methods.md` using the local registry (canonical source: `registry/methods.json`; adopted path: `.agent-standard/methods.json`). Do not install external Skills, force localtest or add a second task router.
-
-## Core references
-Use `.agent-standard/core/engineering-and-review-methods.md` for one combined quality review and conditional deep diagnosis; use `handoff-and-state.md` only when several owners genuinely participate; use `tool-contracts-and-reliability.md` when capabilities, receipts or retries are material. Root/profile permissions always govern.
-
-
-## Two-surface execution boundary
-
-For all tasks in ChatGPT+GitHub, use `.agent-standard/core/work-surfaces-and-phase-gates.md` and `host-identification.md`. Complete available source architecture and review, **never require user localtest or replace it with GitHub Actions/cloud CI**. Actual local-PC validation belongs to a later user-selected Claude Code/Codex CLI/OpenCode session; a source report or this Skill does not authorize it.
+A useful brief resolves the material design decisions or identifies exact blockers, with coherent scope, interfaces, consumers and observable acceptance. For implementation, require actual in-scope changes and matched proof, not just a completed plan. Use `.agent-standard/core/work-surfaces-and-phase-gates.md`: no held checks, incremental user localtest or CI/cloud substitution. Correct the first wrong owner, reconcile unknown effects before retrying, and report only actual evidence. Stop at the requested design or authorized implementation proof ceiling.

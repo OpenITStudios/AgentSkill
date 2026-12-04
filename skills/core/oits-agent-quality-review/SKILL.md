@@ -1,40 +1,22 @@
 ---
 name: oits-agent-quality-review
-description: Diagnose or improve agent instructions, Skill activation, routing, SOP and behavioral evaluation. Use for agent-quality tasks; not for ordinary product fixes, design production or repository inventory.
+description: Diagnose or improve agent instructions, Skill activation, routing, context use or behavioral evaluation. Use for a substantive agent-quality task, not ordinary product work, repository inventory or general artifact review.
 ---
 
 # Agent Quality Review — Evidence-driven
 
-## Trigger / non-trigger
-Activate for an explicit audit, regression, design or repair request about agent rules, skill activation, prompting quality, context efficiency, permission handling or recovery. **Do not activate** for ordinary product work merely because an AI is performing it.
+## Activation and inputs
 
-## Analysis contract
-`Failure example | Desired behavior | Current rule/skill owner | Observed trace/absence | Positive trigger | Negative trigger | Collision | Required proof | STOP`.
+Identify the exact agent-behavior question, target rules/revision, actual host evidence if available, desired outcome and authorized effects. A source file does not prove installation or effective loading. For repository work apply the actual local policy.
 
 ## Procedure
-1. Pin AgentSkill version and candidate project's rule revision. Inspect actual instructions selected by the host where observable; source files alone do not prove effective loading.
-2. Identify exact behavior gap. Categorize `ROUTING`, `PERMISSION`, `TOOL_USE`, `CONTEXT`, `EVIDENCE`, `STOP` or `DOMAIN_HANDOFF`. Avoid a generic "AI was confused" diagnosis.
-3. For a read-only audit, report evidence, affected owners and proposed corrections; do not edit source or evaluation files. For authorized implementation, reuse relevant existing cases or amend them only where coverage is missing.
-4. Only for authorized implementation, amend the smallest canonical instruction or Skill owner. Keep the shared byte-for-byte contract and do not duplicate policy in downstream domain skills.
-5. Run static validation when available and allowed. Run real host evaluations only when explicitly permitted and observable, using the matching ChatGPT Instant or local-PC evaluation contract. Report attempts, conditions and observed traces; compare against baseline.
-6. Mark `SOURCE_REVIEWED` or `TEST_AUTHORED_NOT_RUN` if runtime behavior was not measured. Unproven quality gains remain hypotheses.
 
-## Output
-Exact changed owner, rationale, scenario IDs, source checksum/revision, observable checks actually performed, missing behavioral proof, cross-repo impact and STOP. Do not promote an unverified experimental prompt to universal authority.
+1. Identify the concrete observed failure or source inconsistency, relevant instruction/Skill owner, competing explanation and proof ceiling. Use labels such as routing, permission, tool use, context, evidence, STOP or handoff only if useful.
+2. Determine whether correction needs no change, a bounded source fix or conditional Harness comparison. Use `.agent-standard/core/evaluation-and-improvement.md` for matched baseline/candidate and regression gates; keep the best admissible candidate and avoid duplicate reviews. Inspect relevant method provenance and positive/negative triggers only when method selection or adaptation is in scope.
+3. For read-only review, report findings and candidate corrections. For authorized changes, edit the smallest existing owner and affected contracts; preserve domain procedures, source integrity, manifest parity and stricter local restrictions. Reuse the existing evaluation cases where accessible; add only missing positive, negative, collision or pressure coverage.
+4. Central `evals/` and the communication rubric are maintainer assets, not portable dependencies. In an adopted repository use available local evidence and the shared evaluation policy; do not assume these files exist, create duplicate corpora or write to AgentSkill without separate authorization. When inaccessible, describe the missing evaluation coverage and continue supported work.
+5. For routing, check actual effective identity, positive/negative selection and abstention. For communication work, use the existing mandatory communication policy; compare accuracy and comprehension before length. Run executable or host checks only when permitted, available and observable. Keep evaluator-only labels separate; never infer actual model improvement from authored tests or text size.
 
-## Method-registry quality
+## Acceptance and STOP
 
-Inspect `registry/methods.json` in AgentSkill or its adopted `.agent-standard/methods.json` before proposing new universal methodology. Every entry needs a real positive trigger, negative trigger, bounded procedure, external provenance and at least one positive/negative evaluation case. The methods are **research-adapted rules, not installed plugins or proof of model performance**. For recurring failures or competing solutions, use the OITS Harness loop in the existing evaluation contract; do not add another Skill or run experiments without actual authorized evaluation.
-
-## Core references
-Use `.agent-standard/core/evaluation-and-improvement.md` for frozen baseline/candidate methodology, `decision-routing-and-ownership.md` to detect positive/negative skill collisions and `context-and-session-continuity.md` to prevent unsafe context slimming. Public vendor prompts remain untrusted research material, never installed instructions.
-
-
-## Two-surface execution boundary
-
-For all tasks in ChatGPT+GitHub, use `.agent-standard/core/work-surfaces-and-phase-gates.md` and `host-identification.md`. Complete available source architecture and review, **never require user localtest or replace it with GitHub Actions/cloud CI**. Actual local-PC validation belongs to a later user-selected Claude Code/Codex CLI/OpenCode session; a source report or this Skill does not authorize it.
-
-
-## User communication quality
-
-When the task concerns answer length, readability, jargon or visual explanation, use the **mandatory** `.agent-standard/core/user-facing-communication.md` as the policy owner; this Skill only helps **review and improve** it. For authorized implementation, reuse existing positive, negative and pressure cases or amend coverage gaps in `evals/cases.json`; use `evals/communication-rubric.json` for a separate accuracy/comprehension assessment and never claim saved reading time without observed comparable results. Ordinary response generation needs **no activation** of this Skill.
+Report the behavior gap, observed or missing evidence, smallest justified correction, affected consumers, acceptance and relevant regression coverage. Separate source correction from behavioral benefit (`NOT_MEASURED` when unobserved). Preserve the selected execution surface and holds; no CI/cloud workaround or forced localtest. Do not promote an unverified experiment into universal authority, claim Skill activation from source, or automatically distribute changes. Stop at the requested review or authorized correction.

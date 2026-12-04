@@ -143,3 +143,7 @@ Five normative cases distinguish substantial documentation authoring from incide
 ## Modular Skill references (GOV-325–GOV-326)
 
 Normative cases cover task-specific reference loading and missing required material. The existing deterministic suite also checks canonical reference inventory, direct links, exact destination, packaged bytes and parity drift. These are authored checks, not executed observations. Compare accepted output and measured context cost only in an authorized matching host evaluation.
+
+## Primary Skill quality (GOV-327–GOV-329)
+
+Three additional normative cases cover read-only technical design, architecture-specific audit coverage and absent central evaluation assets in an adopted repository. Reuse the existing research, review, documentation, reference-loading and proof-ceiling cases for the other primary procedures. Preserve the frozen activation pilot. Compare actual accepted outcomes and observed context cost, not the length of the Skill text alone; host evaluation remains NOT_EXECUTED.

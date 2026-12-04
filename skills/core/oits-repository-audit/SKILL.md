@@ -1,30 +1,23 @@
 ---
 name: oits-repository-audit
-description: Read-only inventory of repository rules, Skills, permissions and architecture. Use for repository audits and inspections; not for implementation, agent-behavior improvement or migration.
+description: Inspect repository structure, architecture, governance or adoption feasibility. Use for a scoped read-only repository audit, not implementation, agent-behavior improvement, standalone artifact acceptance review or actual migration.
 ---
 
 # Repository Audit — Read-only
 
-## Activate / decline
-Use when the authorized user requests observation, structural review, rules inventory, skill comparison or migration feasibility. **Do not activate** to implement features or to treat a discovered issue as consent for repair.
+## Activation and inputs
+
+Establish the requested audit question, repository/ref, expected coverage and authority. Pin each selected HEAD; never guess a working branch. Read actual applicable root, nested instructions, profile and project policy when present or required. Preserve local holds and confidentiality.
 
 ## Procedure
-1. Identify exact repo(s), selected ref(s) and user scope. For each repo pin current HEAD and record read-access limits; do not guess that default `main` is the working branch.
-2. Read root/nearest `AGENTS.md`, `GITHUB_RULES.md`, local policy profile (if present), registries, skill names and evidence pointers. For missing sources verify against the exact ref before asserting absence.
-3. Classify each observed rule as `CORE`, `PROFILE`, `DOMAIN`, `HISTORY` or `CONFLICT`. Preserve existing branch/CI/test holds and privacy restrictions.
-4. Inspect actual skill triggers, IDs, nested instruction paths, owner collisions, missing proof, negative cases and instruction-loading risks. Read only affected files, not entire repository trees.
-5. Report findings with evidence by path/ref and an ordered bounded recommendation. Separate observed defects from hypotheses, and source inspection from executable proof.
 
-## Output
-Repository/ref/HEAD; owners inspected; direct evidence; conflict matrix; adoption implications; known unknowns; no-write confirmation; recommended next authorized action.
+1. Inventory the relevant scope at the pinned revision. Use complete tree metadata when completeness or absence matters; otherwise inspect the smallest relevant inventory. Read only content that answers the audit question. Mark inaccessible or truncated coverage.
+2. For an architecture audit, trace actual entrypoints, owning modules, contracts, dependencies and affected consumers. Distinguish implemented, proposed and unverified runtime behavior; do not substitute a governance inventory for architecture analysis.
+3. For a governance/adoption audit, inspect actual Skill identities, triggers, instruction precedence, permissions, conflicts and evidence boundaries. Classify relevant rules as `CORE`, `PROFILE`, `DOMAIN`, `HISTORY` or `CONFLICT` when that classification informs the decision. Compare portable files to their verified baseline when relevant.
+4. Compare observed findings to the requested scope and applicable contracts. Distinguish defects, plausible risks, unknowns and optional improvements. Cite exact paths/revisions and prioritize by consequence, not finding count.
 
-## Proof and STOP
-`SOURCE_REVIEWED` is the highest claim without a real executor. No commits, PRs, issues, CI dispatch, branch edits, migrations or data exports on a read-only audit. STOP when the requested review is explained or the permission boundary prevents further evidence.
+## Acceptance and STOP
 
-## Core references
-For multiple repos or ambiguous skill ownership, consult `.agent-standard/core/decision-routing-and-ownership.md` and `context-and-session-continuity.md` via the root policy index. Preserve confidentiality when source repositories are private; see the public research ledger's publication boundary. Never escalate inspection into a write.
+Report the audit question, selected refs/HEADs, actual coverage, material findings and evidence limits. Include adoption implications or a conflict matrix only when requested or useful. Confirm no target mutation. Recommendations do not authorize repair.
 
-
-## Two-surface execution boundary
-
-For all tasks in ChatGPT+GitHub, use `.agent-standard/core/work-surfaces-and-phase-gates.md` and `host-identification.md`. Complete available source architecture and review, **never require user localtest or replace it with GitHub Actions/cloud CI**. Actual local-PC validation belongs to a later user-selected Claude Code/Codex CLI/OpenCode session; a source report or this Skill does not authorize it.
+Use `.agent-standard/core/evidence-and-recovery.md` and the execution policy for proof. No commits, PRs, issues, migration, CI, held tests, user-PC test demands or cloud substitute. Stop when the question is answered or the precise remaining evidence is inaccessible.
