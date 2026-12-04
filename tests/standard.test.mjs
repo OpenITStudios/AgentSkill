@@ -627,6 +627,20 @@ test('staging parity cannot masquerade as adopted host without a local profile',
     const invalid = run('verify', dest);
     assert.notEqual(invalid.status, 0);
     assert.match(invalid.stderr, /ADOPTION PROFILE REQUIRED/);
+
+    // A syntactically valid declared SHA is not remotely authenticated by offline parity.
+    await writeFile(join(dest, '.agent-standard/profile.json'), await readFile(join(ROOT, '.agent-standard/profile.json'), 'utf8'));
+    const declared = run('verify', dest);
+    assert.equal(declared.status, 0, declared.stderr);
+    assert.match(declared.stdout, /ADOPTION DECLARED; profile present; source commit and effective host NOT_VERIFIED/);
+    lock.sourceRepository = 'OpenITStudios/AgentSkill';
+    await writeFile(lockPath, JSON.stringify(lock));
+    assert.equal(run('verify', dest).status, 0, 'historical canonical identity must remain compatible');
+    lock.sourceRepository = 'example/unrelated';
+    await writeFile(lockPath, JSON.stringify(lock));
+    const wrongSource = run('verify', dest);
+    assert.notEqual(wrongSource.status, 0);
+    assert.match(wrongSource.stderr, /LOCK SOURCE REPOSITORY MISMATCH/);
   } finally {
     await rm(parent, { recursive: true, force: true });
   }

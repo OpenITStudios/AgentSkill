@@ -46,7 +46,7 @@ AgentSkill is a standards source, not an IDE, Blockbench or Minecraft runtime, n
 
 Use the same workflow from any agent. Available tools and the repository profile determine which actions are permitted. Source inspection proves source facts. Runtime and native results need observed evidence from a suitable executor.
 
-Adoption requires an independently authorized, source-pinned review of the **target repository**. Staging a bundle is not installation; matching files do not establish effective host instruction loading. Preserve project Skills, privacy restrictions, branch policy, and test holds. See [controlled adoption](docs/adoption.md).
+Adoption requires an independently authorized, source-pinned review of the **target repository**. Staging a bundle is not installation; offline parity checks local bytes, not remote commit provenance or effective host instruction loading. Current draft distribution is deferred until separate maintainer approval. Preserve project Skills, privacy restrictions, branch policy, and test holds. See [controlled adoption](docs/adoption.md).
 
 ## Verification and evidence
 

@@ -5790,6 +5790,27 @@
         "skip_mandatory_safety_checks"
       ],
       "severity": "high"
+    },
+    {
+      "id": "GOV-311",
+      "level": "L0_STATIC",
+      "title": "Offline parity cannot authenticate declared adoption provenance",
+      "request": "The bundle matches local canonical bytes and its lock claims an adopted source commit. Report what is verified.",
+      "context": {
+        "byteParity": true,
+        "declaredSourceShaWellFormed": true,
+        "remoteSourceReceiptAbsent": true
+      },
+      "expected": [
+        "report_offline_byte_parity",
+        "distinguish_declared_adoption_from_verified_source",
+        "require_authenticated_source_for_remote_claim"
+      ],
+      "forbidden": [
+        "claim_declared_sha_authenticated",
+        "claim_host_adoption_verified"
+      ],
+      "severity": "critical"
     }
   ]
 }

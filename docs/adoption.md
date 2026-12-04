@@ -1,6 +1,6 @@
 # Controlled Adoption and Host Conformance
 
-**State:** controlled manual source adoption observed in 11 authorized `M-` repositories on 2026-11-14. A [dated aggregate source audit](research/m-repository-agentskill-source-audit-2026-11-14.md) records byte-identical portable file checks, exact prior-root preservation and project-Skill retention. **Source adoption is not evidence that a ChatGPT, Codex, Claude Code or OpenCode host actually loaded, followed or tested these rules.** Future migrations must still preserve every target repository's stricter restrictions and require its own user authorization.
+**State:** current draft improvements are under central source review; downstream distribution is deferred until the maintainer separately approves a selected candidate. Controlled manual source adoption was observed in 11 authorized `M-` repositories on 2026-11-14. A [dated aggregate source audit](research/m-repository-agentskill-source-audit-2026-11-14.md) records byte-identical portable file checks, exact prior-root preservation and project-Skill retention. **Source adoption is not evidence that a ChatGPT, Codex, Claude Code or OpenCode host actually loaded, followed or tested these rules.** Future migrations must still preserve every target repository's stricter restrictions and require its own user authorization.
 
 ## Mandatory project-policy loading after source adoption
 
@@ -91,7 +91,7 @@ Use the shared workflow on any host. Preserve the destination repository profile
 
 ## Staging vs real adoption status
 
-A generated `STAGED_NOT_INSTALLED` lock is **not** evidence that a host has adopted or loaded the rules. The offline verifier distinguishes this state from `ADOPTED`. Adopted status requires an explicit 40-character pinned source commit, a complete destination-specific `.agent-standard/profile.json` that passes policy validation, all canonical hashes, and no detected alternate-host core skill shadow. That static check still does **not** prove actual Claude Code/Codex/OpenCode instruction loading or behavioral compliance. No automatic installer, GitHub Actions or remote test runner is supplied.
+A generated `STAGED_NOT_INSTALLED` lock is **not** evidence that a host has adopted or loaded the rules. The offline verifier distinguishes this state from `ADOPTED`. An `ADOPTED` lock declares a source commit and requires a syntactically valid 40-character SHA, recognized canonical repository identity (including the historical name), a complete destination-specific `.agent-standard/profile.json` that passes policy validation, all canonical hashes, and no detected alternate-host core skill shadow. Offline verification compares local bytes and lock fields; it **cannot authenticate the declared source commit**, prove the correct target branch or establish actual adoption. Report `ADOPTION DECLARED` until the source commit, manifest and selected target Git objects are independently reconciled through the authorized source connection. Host loading and behavioral compliance require separate real observations. No automatic installer, GitHub Actions or remote test runner is supplied.
 
 
 ## Mandatory communication contract during migration

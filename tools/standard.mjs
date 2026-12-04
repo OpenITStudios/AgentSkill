@@ -767,6 +767,8 @@ async function verifyParity(rawTarget, validated) {
   const lock = await readJson('.agent-standard/standard.lock.json', target);
   ensure(lock.schemaVersion === 1 && lock.standard === validated.manifest.name && lock.version === validated.manifest.version, 'lock/version mismatch');
   ensure(lock.files && typeof lock.files === 'object' && !Array.isArray(lock.files), 'lock files missing');
+  // Historical locks may use the old canonical repository name. This is an identity check, not remote authentication.
+  ensure(['OpenITStudios/M-AgentSkill', 'OpenITStudios/AgentSkill'].includes(lock.sourceRepository), 'LOCK SOURCE REPOSITORY MISMATCH');
   const staged = lock.status === 'STAGED_NOT_INSTALLED';
   ensure(staged || lock.status === 'ADOPTED', 'invalid lock status: not staged or adopted');
   if (staged) {
@@ -793,7 +795,7 @@ async function verifyParity(rawTarget, validated) {
       }
     }
   }
-  process.stdout.write('PARITY PASS: ' + (staged ? 'STAGING ONLY; NOT ADOPTED' : 'ADOPTED PROFILE PRESENT; effective host not verified') + '; ' + expectedNames.length + ' canonical files match SHA-256. SOURCE ONLY; not behavioral/native proof.\n');
+  process.stdout.write('PARITY PASS: ' + (staged ? 'STAGING ONLY; NOT ADOPTED' : 'ADOPTION DECLARED; profile present; source commit and effective host NOT_VERIFIED') + '; ' + expectedNames.length + ' canonical files match the local standard SHA-256. SOURCE ONLY; no remote provenance or behavioral/native proof.\n');
 }
 
 async function main() {
