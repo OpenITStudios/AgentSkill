@@ -45,7 +45,7 @@ An implementation technology alone does not justify a new Skill. No separate Ski
 
 ## Methods are not Skills
 
-Use **Minimal Complete Solution** for material Developing or Design solutions as one baseline check; no engineering pass for simple answers. Select at most one conditional method for an unresolved decision: Evidence-led Analysis for unknown cause, meaning or needed evidence; Adaptive Optimization for comparing admissible candidates. See the engineering policy and registry. Tool/session design and UX procedures stay with their existing owners. Methods are not Skills, permissions or additional workflows.
+Use **Minimal Complete Solution** once for material Developing or Design solutions. For an unresolved decision, select Evidence-led Analysis (cause, meaning or evidence) or Adaptive Optimization (candidate comparison) under `engineering-and-review-methods.md` and the registry; switch only when the first decision is settled and a distinct unresolved decision warrants it. Abstain for simple or settled work. Methods do not grant authority or create another workflow.
 
 ## Conditional skill selection
 

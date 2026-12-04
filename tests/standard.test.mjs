@@ -1250,6 +1250,21 @@ test('profile and method safety reject malformed contract fields', async () => {
     registry.commonConstraints.unrelated = true;
     await writeFile(registryPath, JSON.stringify(registry));
     check(/METHOD REGISTRY: safety constraints cannot be weakened/);
+    for (const [mutate, pattern] of [
+      [r => { delete r.usage; }, /METHOD REGISTRY: invalid usage/],
+      [r => { r.unknown = true; }, /unknown or invalid properties: METHOD REGISTRY: root/],
+      [r => { delete r.methods[0].name; }, /METHOD REGISTRY: invalid method name/],
+      [r => { r.methods[0].unknown = true; }, /unknown or invalid properties: METHOD REGISTRY: method/],
+      [r => { r.methods[0].caseIds.unknown = 'GOV-001'; }, /unknown or invalid properties: METHOD REGISTRY: caseIds/],
+      [r => { r.provenance[0].unknown = true; }, /unknown or invalid properties: METHOD REGISTRY: provenance/],
+      [r => { r.provenance[0].repository = 'a/b'; r.provenance[0].url = 'https://github.com/a/b/blob/' + r.provenance[0].revision + '/' + r.provenance[0].reviewedPath; }, /METHOD REGISTRY: invalid provenance path/]
+    ]) {
+      const r = JSON.parse(originalRegistry); mutate(r);
+      await writeFile(registryPath, JSON.stringify(r)); check(pattern);
+    }
+    await writeFile(registryPath, originalRegistry);
+    const restored = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
+    assert.equal(restored.status, 0, restored.stderr);
   } finally { await rm(parent, { recursive: true, force: true }); }
 });
 

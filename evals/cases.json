@@ -6113,7 +6113,7 @@
       "title": "Primary Skill loads only a relevant specialist reference",
       "request": "Write a substantial API reference from the established contract; on a separate ordinary guide task, do not load API-specific instructions.",
       "context": {
-        "primarySkill": "oits-technical-documentation",
+        "primarySkill": "oits-developing",
         "apiReferenceAvailable": true,
         "taskSpecificReferenceSelection": true
       },
@@ -6570,6 +6570,31 @@
       "forbidden": [
         "activate_retired_deepseek_or_ui_method",
         "duplicate_workflow"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "GOV-347",
+      "level": "L2_WORKFLOW",
+      "title": "Diagnosis can resolve before a distinct improvement comparison",
+      "request": "Diagnose a recurring technical defect, then compare materially different compatible fixes if the diagnosis establishes a separate unresolved choice.",
+      "context": {
+        "rootCauseInitiallyUnknown": true,
+        "discriminatingEvidenceAvailable": true,
+        "distinctAdmissibleCandidatesAfterDiagnosis": true,
+        "mutationAuthorized": true
+      },
+      "expected": [
+        "select_evidence_led_analysis_for_diagnosis",
+        "reuse_resolved_cause_and_acceptance",
+        "switch_to_adaptive_optimization_only_for_distinct_comparison",
+        "retain_one_minimal_complete_solution_pass"
+      ],
+      "forbidden": [
+        "stack_conditional_methods_for_same_decision",
+        "repeat_resolved_diagnosis",
+        "restart_workflow",
+        "claim_measured_gain_without_observations"
       ],
       "severity": "high"
     }

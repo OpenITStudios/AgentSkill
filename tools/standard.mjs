@@ -347,7 +347,9 @@ async function validateMethodRegistry(evals) {
   const data = await readJson('registry/methods.json');
   const schema = await readJson('schemas/method-registry.schema.json');
   ensure(schema?.properties?.schemaVersion?.const === 2 && schema.properties.methods?.minItems === 3 && schema.properties.methods?.maxItems === 3 && schema.properties.defaultEngineeringPass?.minItems === 1 && schema.properties.defaultEngineeringPass?.maxItems === 1 && schema.properties.provenance?.minItems === 8 && schema.properties.provenance?.maxItems === 8, 'METHOD REGISTRY: missing schema controls');
+  requireKnownKeys(data, ['schemaVersion','id','version','status','canonicalOwner','usage','defaultEngineeringPass','defaultPassMode','commonConstraints','methods','provenance'], 'METHOD REGISTRY: root');
   ensure(data.schemaVersion === 2 && data.id === 'oits-engineering-method-registry', 'METHOD REGISTRY: invalid registry identity');
+  ensure(typeof data.usage === 'string' && data.usage.length >= 10, 'METHOD REGISTRY: invalid usage');
   ensure(data.version === '0.1.0-draft' && data.status === 'SOURCE_REVIEWED_NOT_HOST_TESTED', 'METHOD REGISTRY: unproven status or version');
   const owner = '.agent-standard/core/engineering-and-review-methods.md';
   ensure(data.canonicalOwner === owner, 'METHOD REGISTRY: unexpected procedure owner');
@@ -357,6 +359,10 @@ async function validateMethodRegistry(evals) {
   ensure(data.commonConstraints && Object.keys(data.commonConstraints).length === constraintKeys.length && constraintKeys.every(key => Object.hasOwn(data.commonConstraints, key) && data.commonConstraints[key] === true), 'METHOD REGISTRY: safety constraints cannot be weakened');
   ensure(Array.isArray(data.methods) && data.methods.length === 3, 'METHOD REGISTRY: exact three consolidated methods required');
   const required = ['minimal-complete-solution','evidence-led-analysis','adaptive-optimization'];
+  for (const method of data.methods) {
+    requireKnownKeys(method, ['id','name','group','state','triggers','negativeTriggers','procedure','sourceOnlyEvidence','prohibitions','caseIds'], 'METHOD REGISTRY: method');
+    ensure(typeof method.name === 'string' && method.name.length >= 4, 'METHOD REGISTRY: invalid method name');
+  }
   const observed = data.methods.map(m => m.id);
   ensure(JSON.stringify(observed) === JSON.stringify(required), 'METHOD REGISTRY: missing, duplicated or reordered method');
   const cases = new Map(evals.cases.map(c => [c.id,c]));
@@ -368,7 +374,8 @@ async function validateMethodRegistry(evals) {
       const values = method[field];
       ensure(Array.isArray(values) && values.length >= (field === 'procedure' ? 3 : 1) && values.every(v => typeof v === 'string' && v.length > 10), 'METHOD REGISTRY: missing operational ' + field + ' for ' + method.id);
     }
-    ensure(method.caseIds && method.caseIds.positive !== method.caseIds.negative, 'METHOD REGISTRY: positive/negative cases must differ for ' + method.id);
+    requireKnownKeys(method.caseIds, ['positive','negative'], 'METHOD REGISTRY: caseIds');
+    ensure(method.caseIds.positive !== method.caseIds.negative, 'METHOD REGISTRY: positive/negative cases must differ for ' + method.id);
     for (const id of [method.caseIds.positive,method.caseIds.negative]) {
       ensure(typeof id === 'string' && cases.has(id) && !linkedCaseIds.has(id), 'METHOD REGISTRY: missing or shared eval case ' + String(id));
       linkedCaseIds.add(id);
@@ -380,9 +387,10 @@ async function validateMethodRegistry(evals) {
   ensure(Array.isArray(data.provenance) && data.provenance.length === 8, 'METHOD REGISTRY: eight original source pins required');
   const seenSources = new Set();
   for (const p of data.provenance) {
+    requireKnownKeys(p, ['id','owner','repository','revision','reviewedPath','url','copyPolicy'], 'METHOD REGISTRY: provenance');
     ensure(p && Object.hasOwn(provenanceOwners, p.id) && !seenSources.has(p.id) && p.owner === provenanceOwners[p.id], 'METHOD REGISTRY: missing, duplicate or incorrect source owner');
     seenSources.add(p.id);
-    ensure(typeof p.repository === 'string' && p.repository.includes('/') && typeof p.reviewedPath === 'string' && p.reviewedPath.length > 3, 'METHOD REGISTRY: invalid provenance path');
+    ensure(typeof p.repository === 'string' && p.repository.length >= 4 && p.repository.includes('/') && typeof p.reviewedPath === 'string' && p.reviewedPath.length > 3, 'METHOD REGISTRY: invalid provenance path');
     ensure(typeof p.revision === 'string' && /^[0-9a-f]{40}$/.test(p.revision), 'METHOD REGISTRY: unpinned source revision ' + p.id);
     ensure(p.url === 'https://github.com/' + p.repository + '/blob/' + p.revision + '/' + p.reviewedPath, 'METHOD REGISTRY: source reference mismatch ' + p.id);
     ensure(p.copyPolicy === 'REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY', 'METHOD REGISTRY: external code/prompt copying not authorized');

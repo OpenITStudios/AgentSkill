@@ -4,7 +4,7 @@
   "version": "0.1.0-draft",
   "status": "SOURCE_REVIEWED_NOT_HOST_TESTED",
   "canonicalOwner": ".agent-standard/core/engineering-and-review-methods.md",
-  "usage": "Three adapted decision methods; use one baseline for material solutions and at most one conditional lens per unresolved acceptance decision. Source references are not active methods or installed Skills.",
+  "usage": "Three adapted decision methods: one material baseline, at most one conditional lens per unresolved decision; switch only for a distinct newly unresolved decision. Source references are not active methods or installed Skills.",
   "defaultEngineeringPass": [
     "minimal-complete-solution"
   ],
