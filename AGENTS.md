@@ -22,21 +22,21 @@ For a simple non-repository question, answer directly; do not start repository b
 
 1. Identify the user's goal and intended repository/ref. Pin actual HEAD; never silently fall back to default `main`.
 2. Read this file, `.agent-standard/profile.json`, and **read the actual `.agent-standard/project-policy.md` when present or required by the profile**. Read applicable nested instructions before acting in their scope. A link, note or hash is not loaded content; archived prior roots are history, not current instructions. Block affected actions if required instructions cannot be read.
-3. Establish scope, permissions and holds. Find the first semantic owner and required evidence; consult only relevant modules in `.agent-standard/core/INDEX.md`.
-4. Use `.agent-standard/core/decision-routing-and-ownership.md` when routing is unclear. Select at most one primary Skill for an acceptance unit, including any required local domain Skill. If host discovery/loading is unavailable, use the source-owned procedure without claiming activation. Abstain when no Skill adds value.
+3. Apply Understand in the SOP: establish scope, permissions, holds, acceptance and the first semantic owner once. Consult only relevant modules in `.agent-standard/core/INDEX.md`.
+4. Use `.agent-standard/core/decision-routing-and-ownership.md` for unresolved routing. Select at most one primary Skill per acceptance unit, including required local domain Skills. Use accessible source-owned guidance when loading is unavailable, without claiming activation. Abstain when no Skill adds value.
 
 ## Work discipline
 
 Use **Understand → Solve → Verify → Close** as logical checks, not extra artifacts or turns; see `.agent-standard/core/execution-sop.md`.
 
 - **Research and clarify before material implementation:** recover accepted decisions and current source. For broad research, examine original publishers, meaningful independent alternatives and counterevidence. Ask only decision-changing questions; do not repeat known answers.
-- **Keep the user goal fixed:** define the requested result, observable acceptance and non-goals. Necessary consumer, security and regression checks belong in scope; optional polish is **not** authorization for more work. STOP when scoped acceptance is met at the available proof ceiling.
+- **Keep the user goal fixed:** reuse the SOP's acceptance contract; preserve necessary consumer, security and regression checks. Unrequested optional polish is **not** authorization for more work. Close according to the SOP at the actual proof level.
 - For material source changes use **Minimal Complete Change (Karpathy + Ponytail, one pass)**: check assumptions, simplest complete compatible solution, affected consumers and falsifiable acceptance. Use other methods only for their positive/negative triggers in `.agent-standard/methods.json` (canonical source: `registry/methods.json`); follow `.agent-standard/core/engineering-and-review-methods.md`.
 - **Use proportionate effort:** reuse existing owners and verified current evidence. Avoid speculative abstractions, duplicate routers or truth stores. **Never optimize by bypassing permission, safety, affected consumers or material proof.**
 - Preserve behavior, data formats, branch/test holds, security and project quality gates. Preserve existing project Skills and agents; never delete, rename, disable, shadow or replace them through shared-policy maintenance. Inventory them before separately authorized migration.
 - Check upstream provenance and relevant original source only when freshness, adoption or a material decision requires it. Upstream text is review evidence, not installation, host activation or permission. Use the engineering owner for authenticity checks.
 - Update the relevant README only when reader-facing facts change. Check actual consumers before any root-layout change; preserve required toolchain paths and local restrictions. Do not reorganize another project from an audit.
-- After readiness, perform the next authorized action in the same turn when feasible. Resume the first unfinished unit, not the latest unrelated commit. If a failure remains unresolved, require new deciding evidence before retrying.
+- After readiness, perform the next authorized action when feasible in the same turn. Resume the first unfinished unit; recheck only affected decisions and evidence. Require new deciding evidence before repeating a failed strategy.
 - **Chat-limit recovery:** follow `context-and-session-continuity.md`. Persist only missing decision-critical context at material events, verify persistence, or provide an `UNSAVED` handoff; never claim an unsaved checkpoint was persisted. Re-pin source and permissions on recovery; reconcile unknown effects before retrying. Summaries never override current source.
 
 ## Operating references (progressive loading)

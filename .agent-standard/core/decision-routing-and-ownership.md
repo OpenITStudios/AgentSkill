@@ -4,15 +4,15 @@
 
 ## Decision before action
 
-Use the goal and acceptance contract in `execution-sop.md`; retain decision-critical facts in the existing active-work record when needed. Work directly when requirements and authority are clear; no separate planning document or questionnaire is required.
+Use the one goal and acceptance contract established in `execution-sop.md`. Routing is a decision within Understand, not a separate planning phase, form or authority check. Reuse a settled owner unless material evidence changes responsibility.
 
 Distinguish the requested outcome, proposed diagnosis or solution, mandatory constraints and unresolved design choices. Treat a user's causal explanation or preferred implementation as a hypothesis unless established by evidence or explicitly required as a design constraint. A proposal is not proof; do not silently replace a required design. For a material change, check the current target's intended use and whether it already satisfies acceptance; if so, report the verified no-op without a cosmetic commit. Do not substitute a different solution for an explicitly required design without resolving the material difference. Resolve conflicting acceptance requirements before the affected write; preserve explicit non-goals and applicable safety invariants. For a material choice, first exclude options that fail mandatory acceptance, authority, safety or compatibility. Among remaining options, prefer the simplest complete supported solution, including no change or reuse where appropriate; compare actual benefits, risks, reversibility and total cost without assuming unknown values are favorable. If an unresolved trade-off could change acceptance, inspect deciding evidence or ask one consequential question before the affected action.
 
-Determine permitted actions directly from intent and permissions. Review, audit and research are read-only; validation does not authorize repair; production does not authorize system development. Use a fuller brief only when ownership, acceptance, architecture or cross-component implications are genuinely ambiguous.
+Action authority remains with the SOP and `permission-and-security.md`. A fuller brief is needed only for unresolved ownership, architecture, acceptance or cross-component implications; production does not authorize system development.
 
 ## Intent and research readiness — mandatory decision, conditional depth
 
-Before material implementation, inspect the user's actual goal, selected source/ref, current decisions, scope/non-goals, acceptance, and real permissions. Choose the **lightest** justified outcome. This decision check is mandatory; a new Skill, form or persistent checklist is not.
+Apply the **lightest** justified outcome to the current acceptance contract before material implementation. If it is already settled, proceed without repeating the readiness assessment. Do not skip updated permission or evidence checks when facts change.
 
 | Decision | When and what to do |
 | --- | --- |

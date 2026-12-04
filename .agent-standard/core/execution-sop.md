@@ -1,10 +1,17 @@
 # SOP — Universal Agent Workflow
 
-**Owner:** AgentSkill. **Status:** normative v0.1.0-draft. A task need not execute every stage; stages are logical checks, not demands for extra artifacts.
+**Owner:** AgentSkill. **Status:** normative v0.1.0-draft. This is the single owner of work sequence, scope completion and reporting decisions.
 
 ## Adaptive workflow — proportionate checks
 
-Use one workflow: **Understand → Solve → Verify → Close**. These are logical checks, not additional stages, turns or artifacts. Work directly on a clear bounded task; expand source inspection, alternatives and review only when actual uncertainty, dependencies or risk require it.
+Use one workflow: **Understand → Solve → Verify → Close**. These are logical checks, not additional stages, turns or artifacts. For a simple task, complete them together; expand only when uncertainty, dependencies or risk require it. Skills, methods, research and recovery are conditional capabilities within this workflow, not separate workflows.
+
+- **Understand:** establish the requested result, authority, acceptance and responsible owner.
+- **Solve:** perform authorized work using the smallest complete approach.
+- **Verify:** check Specification and Standards using matching evidence; inspect as work proceeds.
+- **Close:** report actual result, proof and limits; stop or identify the concrete remaining dependency.
+
+**Reuse settled decisions; recheck affected facts only.** Carry one acceptance contract through all four checks. A changed requirement, owner, dependency, revision or permission invalidates the affected decisions/evidence, not all prior work. Reconcile current HEAD and authorization before each material mutation; never treat reused context as a current write lease. Reopen only the affected check, and return to the original acceptance. No mandatory second review, restart, task classifier or new checkpoint.
 
 **Never waive branch, permission, security, compatibility or proof checks for speed.** A short security or contract change can require deeper review. Retain the existing `TRIVIAL/NORMAL/CRITICAL` commit-message tiers by change risk. Prefer one coherent acceptance unit per commit; separate independent milestones only when justified.
 
@@ -17,24 +24,27 @@ Apply the same outcome, authority, evidence and STOP discipline to source develo
 
 ### Check available execution
 
-Match tool access, the target and repository policy to the requested action. Use `work-surfaces-and-phase-gates.md` when execution or proof depends on the environment.
+Match actual tool access, target and repository policy to the requested action; use `work-surfaces-and-phase-gates.md` for execution-dependent proof.
 
 ### Continuity boot for returning GitHub tasks
 
-When the user says "lanjutkan" or starts a new conversation, use `commit-continuity-and-recovery.md`: derive the **same topic** from the user, pin the selected ref/HEAD and read current source/holds first. Read historical commit continuity fields only when current source, status or accepted decisions leave a material gap. Resume the smallest permitted work; the newest Git commit may belong to a different topic and is never a task instruction.
+Recover the **same topic** and first unfinished authorized unit under `commit-continuity-and-recovery.md`. Pin current ref/HEAD and read current authority/source first; consult history only for material gaps. The newest commit is not a task instruction.
 
 ### Current authority
-For repository work, establish the selected repository/ref/HEAD, goal, scope, authorized effects, current profile, available tools and holds. Retain only facts needed for the next decision; no new record or form is required. A read-only request needs no mutation pipeline. Resolve the present owner from actual source, not recency of commits.
+
+For repository work, use root startup to pin repo/ref/HEAD and read actual applicable rules, profile, local/nested policy, scope and holds. Reuse current facts and resolve the responsible source, not the latest commit. No new form or record is required.
 
 ### Determine authorized effects
 
-Inspection, audit, research and design are read-only unless separately authorized. Validation does not authorize repair. Source changes and domain production require current intent and applicable permissions. Promotion, packaging, deployment and release remain separately controlled. No task-mode or complexity classification is required.
-
-### Route once
-Resolve first wrong semantic owner. Read current root/profile and actual project policy where present or required; use the relevant canonical documentation and at most one primary `SKILL.md` when its trigger, availability and identity are established. Otherwise use the source-owned procedure without claiming activation, or abstain when no Skill adds value. Use helper skills only for independently needed capability; avoid preloading every skill and avoid duplicate router roles. Verify every skill's positive/negative trigger and host capability.
+Apply `permission-and-security.md`: inspection, audit, research and design are read-only unless separately authorized; validation does not authorize repair. Source/domain production needs current intent and actual permissions. Packaging, promotion, deployment and release remain separately controlled. A read-only request needs no mutation pipeline.
 
 ### Define acceptance
-`Goal → observable acceptance → forbidden shortcuts → selected owner → inputs/evidence → allowed actions → verification → STOP`. Record assumptions that affect implementation; do not manufacture requirements. For material work, derive acceptance from the intended use and authoritative contract, including relevant failure behavior and preservation constraints. Apply goal lock throughout the workflow, not only at Close. For complex work add non-goals, architecture boundaries, affected consumers and rollback conditions.
+
+Keep one compact internal contract: `USER_GOAL | REQUIRED_RESULT | ACCEPTANCE | SCOPE/NON-GOALS | AUTHORIZED_ACTIONS | PROOF_CEILING | STOP`. Derive it from actual intent and authoritative source, including affected consumers, required preservation, failure behavior and forbidden shortcuts. Keep only material assumptions; do not invent requirements. For complex work add architecture boundaries and rollback conditions. The proof ceiling records what can be established, not permission to lower acceptance. Preserve this contract across compaction and reuse it for Verify and Close.
+
+### Route once
+
+Use `decision-routing-and-ownership.md` if the owner is unclear. Select the first responsible semantic owner and at most one primary Skill per acceptance unit; honor required local domain procedures. Load only required source and direct references, verify positive/negative triggers and actual host identity/capability. If unavailable, use accessible source-owned guidance without claiming activation. Abstain when no Skill adds value; helpers supply only independently necessary capabilities, not another router. Revisit owner selection only if material evidence changes responsibility.
 
 ### Clarification and broad research — before material implementation
 
@@ -60,7 +70,7 @@ For a clear known-owner task, use one compact pass. If context, dependencies or 
 
 ### Progress after readiness
 
-Once goal, acceptance, authorization and prerequisites are clear, execute the first unfinished authorized unit in the same turn when feasible. Inspect the change and its immediate effects before advancing; commit coherent units locally when authorized. Push only an authorized milestone ready to share. Reopen settled decisions only for changed intent or new material evidence. Before ending the turn, check the requested outcome against actual actions and receipts. If a safe authorized action remains feasible, perform it now instead of reporting CONTINUE. If execution is genuinely interrupted, identify the observed limit and retain the next action; never invent tool unavailability. A status-only reply without an attempted feasible action is an omission, not progress or a blocker. If interrupted, retain completed evidence and the next unfinished action in the existing checkpoint. Use `tool-contracts-and-reliability.md` for bounded reads and recovery; continue independent safe work and report any exact unfinished item. Do not predict hidden model or tool budgets.
+Once the existing acceptance contract is ready, execute the first unfinished authorized unit in the same turn when feasible. Inspect its immediate effects before advancing; commit coherent units locally when authorized and push only authorized milestones. Before ending the turn, reconcile requested result and actual receipts; perform any remaining feasible authorized action instead of reporting CONTINUE. A status-only reply without an attempted feasible action is an omission, not progress or a blocker. For actual interruptions, retain completed evidence and the next unfinished action in the existing checkpoint; report the observed limit, never invented tool unavailability or hidden budget predictions. Continue independent safe work and use `tool-contracts-and-reliability.md` for recovery.
 
 ### Source efficiency
 
@@ -80,7 +90,7 @@ Diagnose source failures using `engineering-and-review-methods.md`; recover tool
 Inspect changes as you work. Run tests when a coherent group of changes is ready to integrate and execution adds evidence needed for acceptance. Prefer one targeted run for the combined changes. Run an earlier focused test only to reproduce a concrete failure, resolve a material risk or satisfy an explicit requirement. Rerun only when a fix or new evidence warrants it. Follow the repository profile.
 
 ### Proof ceiling
-Use `evidence-and-recovery.md`. Source-level inspection can prove source properties only; an authored test cannot prove executable behavior. If tests are held, do not run them. Verify negative cases, preservation of critical invariants and affected consumers at the available level; never dilute a gate.
+Use `evidence-and-recovery.md` to assess both Specification and Standards against the same acceptance contract. Reuse still-valid observations; check changed contracts, affected consumers, negative cases and preservation where material. If a check fails, correct only the responsible in-scope owner when authorized, then recheck affected evidence. Do not restart the full workflow. Source inspection and authored tests do not establish executed behavior. Held checks remain NOT_EXECUTED; never dilute a gate.
 
 ### Commit/object evidence reconciliation
 
@@ -91,7 +101,7 @@ When reporting a material GitHub commit, confirm the selected branch and exact c
 
 ### Goal lock, scope guard and terminal STOP
 
-**Canonical owner of goal completion.** At task start, retain a small internal decision contract: `USER_GOAL | REQUIRED_RESULT | ACCEPTANCE | SCOPE/NON-GOALS | AUTHORIZED_ACTIONS | PROOF_CEILING | STOP`. Derive it from actual user intent and current project source; do not make every small task a new spec, checklist, issue or user questionnaire. In long conversations, preserve this contract through compaction rather than replacing the original goal with the newest interesting detail.
+**Canonical owner of goal completion.** Use the same contract established in Understand; do not redefine the goal or lower acceptance at Close. Do not create an additional spec, checklist, issue or questionnaire. Preserve scope through context compaction.
 
 Before any **newly discovered subtask** or another round of changes, classify its necessity:
 
@@ -99,12 +109,12 @@ Before any **newly discovered subtask** or another round of changes, classify it
 - **BLOCKER_OR_CONFLICT:** directly prevents safe completion, requires different authorization, or exposes a material unresolved risk. Diagnose and resolve only within current permission; otherwise report the concrete blocker and stop the forbidden action.
 - **OPTIONAL_OR_UNRELATED:** minor style tweaks, speculative abstractions, extra logging, new framework/agent/router, exploratory “while here” fixes, broad cleanup or further analysis with no decision value. **Do not implement or automatically queue them.** Mention at most one material separate suggestion if it affects the user's next decision; otherwise omit.
 
-**Terminal STOP decision:** after the user-visible result exists, scoped acceptance and preservation checks are satisfied **at the currently available proof ceiling**, any requested publication is verified when applicable, and no material in-scope blocker remains, set the scoped work `DONE`, report actual proof, and **STOP**. Do not reopen it for small aesthetic preferences, one more audit, version churn, new agents, extra test infrastructure or open-ended polish. Do not turn a historical `Next` into authorization for a fresh task.
+**Terminal STOP decision:** when the requested scoped result exists, required acceptance and preservation checks are satisfied with sufficient matching evidence, any requested publication is verified, and no material in-scope blocker remains, set the scoped work `DONE`, report actual proof, and **STOP**. A source phase may be DONE with deferred runtime evidence only when source-level delivery is the actual scoped result. If the user requires runtime/native acceptance and the necessary proof is held or inaccessible, report the completed source portion and BLOCKED for the unmet required result; do not silently narrow the goal. Do not reopen completed work for optional polish or historical `Next`.
 
 **Reporting decision:** STOP = completed scope with no actionable follow-up presented; CONTINUE = authorized in-scope work interrupted by an actual turn boundary or user-requested pause; name the remaining action and known limit, without inventing a cause; BLOCKED = currently requested work cannot proceed because a concrete permission/evidence/dependency gate is missing; PROPOSED = a separate future task recommended after a completed read-only audit or discussion, **not authorized for implementation**. A scoped audit may be `DONE` while the final user-facing label is PROPOSED. Never write "Next step — STOP" and then instruct the user to start another task. Keep the final label accurate without changing task authorization.
 
 
-If required checks are held or unavailable, finish permitted source work and report the outstanding evidence. Do not stop while an essential source defect remains feasible to resolve.
+Finish all permitted source work before reporting an unavailable required check. Do not stop while an essential in-scope source defect remains feasible to resolve.
 
 ### Material Git commit and future session recovery
 

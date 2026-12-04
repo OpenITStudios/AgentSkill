@@ -60,12 +60,10 @@ Check **two independent axes** against the user's scoped result: **Specification
 
 Use the **smallest sufficient evidence**: current authorized source owner, affected interfaces and changed-path reconciliation; relevant positive/negative cases if they change a decision; actual execution evidence only when the permitted host has really run it. Mark an unsupported runtime claim `NOT_EXECUTED`, not `PASS`, and do not repeatedly inspect unrelated sources to fill that gap.
 
-At the source proof ceiling, decide: **CONTINUE** only for an unmet material in-scope acceptance item; **BLOCKED** for a required forbidden/unavailable action or unresolved material safety risk; or **DONE → STOP** when scope, preservation and available evidence are complete. Separate optional observations from unmet acceptance. A finished goal does not implicitly authorize a new goal or perpetual follow-up work.
-
-**Reporting versus task state:** `DONE` remains the current scoped work state. If a finished read-only audit identifies a useful **separate** repair, the report may end **Next step — PROPOSED**, explicitly requiring fresh authorization, rather than **STOP** plus a new action. STOP has no actionable next instruction; CONTINUE denotes permitted unfinished scope and BLOCKED denotes an actual current prerequisite. PROPOSED is not permission to mutate source, a new execution mode or a substitute for source/runtime proof.
+Pass the verified criteria, unmet required evidence and preservation results to the SOP's `Goal lock, scope guard and terminal STOP` section. **DONE → STOP** is justified only for the actual scoped result supported by sufficient matching evidence. A completed source phase cannot establish explicitly required native/runtime acceptance. The SOP is the sole owner of STOP, CONTINUE, BLOCKED and PROPOSED decisions; do not apply a second completion decision or infer new authorization from findings.
 
 
 ## Context and recovery checkpoint
 Use the compact active-work record and durable recovery requirements in `context-and-session-continuity.md`; do not maintain a separate checkpoint format here. On recovery, re-pin HEAD and compare current source; do not replay a prior unconfirmed write.
 
-Stop when the success condition is met; a required approval/permission is missing; a hold applies; the evidence ceiling prevents a claim; or retries do not reduce uncertainty. Make the blocker concrete, not a generic handoff request.
+For missing permission, holds, inaccessible evidence or unproductive retries, identify the exact affected claim/action and apply the SOP's completion decision. Do not use an evidence limit to stop unrelated feasible authorized work.

@@ -151,3 +151,7 @@ Three additional normative cases cover read-only technical design, architecture-
 ## Engineering method precision (GOV-330–GOV-332)
 
 Three normative cases distinguish causal diagnosis from domain semantics, sufficient domain UI work from an extra design lens, and a lawful opaque evidence question from actual provider availability. Reuse GOV-085–GOV-108, GOV-303–GOV-306 and GOV-310 for baseline, method, Harness, proof and overlap checks. The eight method identities and pinned references remain unchanged. No new upstream review, runtime or behavioral improvement is claimed.
+
+## Unified adaptive workflow (GOV-333)
+
+Reuse GOV-032, GOV-043, GOV-099, GOV-112, GOV-226, GOV-275, GOV-284–GOV-285 and GOV-305 for targeted evidence invalidation, recovery, scoped source completion, progress and STOP. GOV-333 contrasts a completed source phase with an explicitly required but unavailable native acceptance result. The SOP owns completion; routing and evidence supply decisions without separate passes. No new runner or executed host result is claimed.
