@@ -140,11 +140,11 @@
         "Ordinary product work, a clear deterministic correction, or no decision-changing evidence or feasible comparison"
       ],
       "procedure": [
-        "Observe and pin the failure, owner, baseline and acceptance; reuse the existing SOP",
-        "Propose the smallest useful alternative, including deletion or reuse; isolate one change when attribution matters",
-        "Probe matched cases with positive and preservation controls; distinguish source review from authorized observed execution",
-        "Compose only supported compatible changes; recheck the combined result and preserve every required safety and quality check",
-        "Reflect only evidence-supported reusable lessons at their existing owner; repeat only with new discriminating evidence and justified cost; otherwise STOP"
+        "Observe and prioritize concrete gaps; pin the original baseline, owner, consumers, acceptance and preservation controls",
+        "Explore and refine distinct useful alternatives including no change, correction, deletion or reuse; isolate changes when attribution matters",
+        "Probe matched cases, retain the best admissible candidate and challenge material blind spots; distinguish source review from observed execution",
+        "Use the adaptive round budget and evidence/cost STOP in evaluation-and-improvement.md; do not repeat failed strategies without new discriminating evidence",
+        "Compose only supported compatible changes, recheck the exact combination and reflect only evidence-supported lessons at the existing owner"
       ],
       "sourceOnlyEvidence": [
         "Source review can establish structural or deterministic source differences, not measured agent or runtime gains; keep behavioral adoption pending without matched execution evidence"

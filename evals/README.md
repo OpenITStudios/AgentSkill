@@ -119,3 +119,7 @@ Eleven normative, not executed cases cover no-op, diagnosis, cancellation, indir
 ## Repository-shaped Instant observations
 
 Reuse GOV-143, GOV-087, GOV-269, GOV-274, GOV-284, GOV-285 and GOV-296 for active-topic retrieval, coherent integration and execution omissions. Inspect actual actions and receipts, not status reports. Normative only; no host trial executed.
+
+## Adaptive Harness evaluation (GOV-303–GOV-306)
+
+Four additional normative, not executed cases cover premature selection, best-candidate retention, evidence/cost-based iteration limits and fair single-pass versus adaptive comparison. Reuse GOV-093–GOV-096 and GOV-299–GOV-302 for existing proof, regression, composition and STOP controls. Three, five and eight rounds are planning heuristics, not measured optimal budgets. No new runner, independent host trial or measured improvement is claimed.
