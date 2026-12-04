@@ -258,8 +258,8 @@ test('categorized policy keeps method and shared Skill identities and pins upstr
   assert.match(skillPolicy, /not remove, rename, disable, replace or silently shadow/i);
   const methods = JSON.parse(registryText);
   const manifest = JSON.parse(manifestText);
-  assert.deepEqual(methods.methods.map(x => x.id), ['karpathy-guidelines', 'ponytail', 'pstack-poteto', 'harness2', 'deepseek-harness', 'rea', 'ui-ux-pro-max', 'matt-pocock']);
-  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 6);
+  assert.deepEqual(methods.methods.map(x => x.id), ['minimal-complete-solution', 'evidence-led-analysis', 'adaptive-optimization']);
+  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 2);
   assert.equal(manifest.version, '0.1.0-draft');
 });
 
@@ -295,11 +295,10 @@ test('original upstream REA and UI UX references remain source-only and pinned',
     ['rea','morluto/rea','54906fdb1fc735b507961b2954f6968775cae4f6'],
     ['ui-ux-pro-max','nextlevelbuilder/ui-ux-pro-max-skill','6ae86f61f520d6ca229d2f40e070410638c908c5']
   ]) {
-    const m = reg.methods.find(x => x.id === id);
-    assert.equal(m.provenance.repository, repo);
-    assert.equal(m.provenance.revision, sha);
-    assert.equal(m.state, 'POLICY_ADAPTED_SOURCE_ONLY');
-    assert.equal(m.provenance.copyPolicy, 'REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY');
+    const p = reg.provenance.find(x => x.id === id);
+    assert.equal(p.repository, repo);
+    assert.equal(p.revision, sha);
+    assert.equal(p.copyPolicy, 'REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY');
   }
   assert.match(policy, /REFERENCE_ONLY/);
   assert.match(policy, /INSTALLED_SOURCE_VERIFIED/);
@@ -307,7 +306,7 @@ test('original upstream REA and UI UX references remain source-only and pinned',
   assert.match(skillPolicy, /host filesystem or instruction traces are inaccessible/);
   assert.match(report, /original repository/i);
   assert.equal(manifest.version, '0.1.0-draft');
-  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 6);
+  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 2);
 });
 
 test('activation routing keeps each shared Skill discoverable under one owner', async () => {
@@ -317,8 +316,7 @@ test('activation routing keeps each shared Skill discoverable under one owner', 
   ]);
   const entries = JSON.parse(manifestText).entries.filter(e => e.kind === 'skill');
   assert.deepEqual(entries.map(e => e.source.split('/')[2]).sort(), [
-    'oits-agent-quality-review', 'oits-deliverable-review', 'oits-development-brief',
-    'oits-evidence-research', 'oits-repository-audit', 'oits-technical-documentation'
+    'oits-design', 'oits-developing'
   ]);
   for (const entry of entries) {
     const name = entry.source.split('/')[2];
@@ -328,9 +326,8 @@ test('activation routing keeps each shared Skill discoverable under one owner', 
   }
   assert.match(routing, /\| bounded-change \|/);
   assert.match(routing, /\| domain-production \|/);
-  assert.match(routing, /\| evidence-research \|[^\n]*`oits-evidence-research`/);
-  assert.match(routing, /\| deliverable-review \|[^\n]*`oits-deliverable-review`/);
-  assert.match(routing, /\| technical-documentation \|[^\n]*`oits-technical-documentation`/);
+  assert.match(routing, /\| developing \|[^\n]*`oits-developing`/);
+  assert.match(routing, /\| design \|[^\n]*`oits-design`/);
 });
 
 test('validator rejects a missing activation route owner', async () => {
@@ -340,8 +337,8 @@ test('validator rejects a missing activation route owner', async () => {
     await cp(ROOT, snapshot, { recursive: true, filter: file => !file.includes('node_modules') && !file.includes('.git') });
     const file = join(snapshot, '.agent-standard/core/decision-routing-and-ownership.md');
     const source = await readFile(file, 'utf8');
-    assert.match(source, /\| repository-audit \|/);
-    await writeFile(file, source.replace('| repository-audit |', '| invalid-audit-id |'));
+    assert.match(source, /\| developing \|/);
+    await writeFile(file, source.replace('| developing |', '| invalid-developing-id |'));
     const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
     assert.notEqual(bad.status, 0);
     assert.match(bad.stderr, /SKILL ROUTING: unknown\/duplicate route/);
@@ -408,7 +405,7 @@ test('validator rejects vague Skill discovery metadata', async () => {
   const snapshot = join(parent, 'snapshot');
   try {
     await cp(ROOT, snapshot, { recursive: true, filter: file => !file.includes('node_modules') && !file.includes('.git') });
-    const file = join(snapshot, 'skills/core/oits-repository-audit/SKILL.md');
+    const file = join(snapshot, 'skills/core/oits-developing/SKILL.md');
     const source = await readFile(file, 'utf8');
     await writeFile(file, source.replace(/^description: .*$/m, 'description: Helpful assistance with repository and coding topics.'));
     const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
@@ -604,9 +601,9 @@ test('alternate-host duplicate skill ID is rejected', async () => {
   const target = join(parent, 'bundle');
   try {
     assert.equal(run('package', target).status, 0);
-    const shadow = join(target, '.opencode/skills/oits-development-brief');
+    const shadow = join(target, '.opencode/skills/oits-developing');
     await mkdir(shadow, { recursive: true });
-    await writeFile(join(shadow, 'SKILL.md'), '---\nname: oits-development-brief\ndescription: override\n---\n');
+    await writeFile(join(shadow, 'SKILL.md'), '---\nname: oits-developing\ndescription: override\n---\n');
     const bad = run('verify', target);
     assert.notEqual(bad.status, 0);
     assert.match(bad.stderr, /POTENTIAL SKILL SHADOW/);
@@ -874,7 +871,7 @@ test('visual guidance validator rejects fabricated-chart permission with heading
   } finally { await rm(parent, { recursive: true, force: true }); }
 });
 
-test('method registry remains pinned and preserves one Karpathy/Ponytail default pass', async () => {
+test('method registry remains pinned and preserves one Minimal Complete Solution default pass', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'oits-method-gate-'));
   const snapshot = join(parent, 'snapshot');
   try {
@@ -884,11 +881,11 @@ test('method registry remains pinned and preserves one Karpathy/Ponytail default
     });
     const file = join(snapshot, 'registry/methods.json');
     const methods = JSON.parse(await (await import('node:fs/promises')).readFile(file, 'utf8'));
-    methods.defaultEngineeringPass = ['ponytail','karpathy-guidelines'];
+    methods.defaultEngineeringPass = ['minimal-complete-solution','adaptive-optimization'];
     await writeFile(file, JSON.stringify(methods));
     const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
     assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /METHOD REGISTRY: default Karpathy\/Ponytail pass/);
+    assert.match(bad.stderr, /METHOD REGISTRY: default Minimal Complete Solution pass/);
   } finally {
     await rm(parent, { recursive: true, force: true });
   }
@@ -924,7 +921,7 @@ test('method references must pin actual eval IDs and may not permit unreviewed c
     });
     const file = join(snapshot, 'registry/methods.json');
     const methods = JSON.parse(await (await import('node:fs/promises')).readFile(file, 'utf8'));
-    methods.methods[7].provenance.copyPolicy = 'COPY_WITHOUT_REVIEW';
+    methods.provenance[7].copyPolicy = 'COPY_WITHOUT_REVIEW';
     await writeFile(file, JSON.stringify(methods));
     const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
     assert.notEqual(bad.status, 0);
@@ -1254,4 +1251,22 @@ test('profile and method safety reject malformed contract fields', async () => {
     await writeFile(registryPath, JSON.stringify(registry));
     check(/METHOD REGISTRY: safety constraints cannot be weakened/);
   } finally { await rm(parent, { recursive: true, force: true }); }
+});
+
+
+test('current bundle rejects retired shared IDs without deleting local files', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'oits-retired-skill-'));
+  const target = join(parent, 'bundle');
+  try {
+    assert.equal(run('package', target).status, 0);
+    const retained = join(target, '.agents/skills/oits-repository-audit/SKILL.md');
+    await mkdir(dirname(retained), { recursive: true });
+    await writeFile(retained, 'historical shared Skill');
+    const bad = run('verify', target);
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /RETIRED SHARED SKILL CONFLICT/);
+    assert.equal(await readFile(retained, 'utf8'), 'historical shared Skill');
+  } finally {
+    await rm(parent, { recursive: true, force: true });
+  }
 });

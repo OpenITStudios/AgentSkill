@@ -1,0 +1,22 @@
+---
+name: oits-developing
+description: Use for substantive software/system analysis, technical architecture, engineering, agent improvement or technical deliverables. Not for bounded known-owner tasks, sufficient domain procedures or design-led outcomes.
+---
+
+# Developing — System and software engineering
+
+## Activation and inputs
+
+Use when technical behavior, architecture, source, reliability or a technical deliverable is the principal result and the project has no sufficient domain procedure. Inspect actual applicable rules, scope, authority, selected revision, contracts and consumers. Keep the SOP's one acceptance contract; a design-only request or read-only audit authorizes no implementation.
+
+## Procedure
+
+1. **Understand the actual system.** For audit, inventory only relevant scope; use complete metadata when absence/completeness matters, mark inaccessible/truncated coverage. Trace entrypoints, contracts and consumers. For governance, inspect effective instruction identities, restrictions and provenance; include conflicts/adoption implications only when useful. Use the evidence policy for substantive research or review; those standalone tasks do not imply repair.
+2. **Resolve technical decisions.** Establish interface semantics, failure behavior, security, compatibility, data and affected consumers. Compare admissible alternatives when material. Resolve technical feasibility and intended user experience together; preserve approved design, do not silently downgrade requirements. **Do not implement a material unresolved design solely because the brief was written.** Use the smallest useful brief only if needed. Separate design approval from write authority.
+3. **Deliver the requested result.** For authorized material implementation, use Minimal Complete Solution once; choose Evidence-led Analysis for unresolved cause/meaning/evidence or Adaptive Optimization for material candidate comparison. Follow existing engineering policy and domain owners. Keep coupled design/implementation changes together or hand off a genuinely distinct acceptance unit with the same contract. For tool/session lifecycle design use `.agent-standard/core/tool-contracts-and-reliability.md`, not a separate Method.
+4. **Agent-system work:** identify the concrete behavior gap, source owner and observed/missing trace; compare matched baseline/candidate only when needed under the evaluation policy. Reuse relevant cases or author missing positive, negative, collision and pressure cases. Central evals and communication rubric are not portable dependencies; use actual local evidence, no duplicate corpus or cross-repo writes. Do not claim installation, host use or behavioral improvement from source.
+5. **Technical documentation:** for a standalone guide/reference, establish reader task, current authoritative contract, output format/language, existing owner and destination. Use [API and interface reference](references/api-reference.md) only for substantial established API/interface documentation; if required content is inaccessible block the affected decision. Use the common documentation checks in `.agent-standard/core/evidence-and-recovery.md`; use the existing README quality reference for substantive README work when available, not as a required portable dependency. Incidental docs stay with the current source owner; no implementation change just to make documentation true.
+
+## Acceptance and STOP
+
+Use Specification + Standards against the original result. Inspect affected source, consumers, relevant failure behavior and actual output; preserve required visual/interaction acceptance when coupled with Design. Review or research output is read-only and can be complete even when the examined artifact is not accepted. Match proof to the scoped result; held runtime checks remain NOT_EXECUTED. Do not demand incremental user localtest or substitute CI/cloud. Report material findings, exact source/evidence, limitations and SOP completion. If this Skill cannot load, use accessible source-owned guidance without claiming activation.

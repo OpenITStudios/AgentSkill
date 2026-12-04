@@ -33,6 +33,10 @@ This is a **design standard** for tools owned by individual projects, not a new 
 
 Do not infer an ability to run, read, write or automate ChatGPT conversations from a coding agent's ability to open a web page. Codex/OpenCode can act as hosts or workers only within the documented interfaces and permissions actually configured.
 
+## Tool and session lifecycle design
+
+For material lifecycle design, use the existing owner: identify actual host, tool origin, target and capability/permission lifecycle. Design typed result states and effect boundaries, including accepted, persisted and user-observed success; cover cancellation, partial and unknown outcomes where relevant. Use mandatory reconciliation before any non-idempotent retry. Do not create a separate runtime or install middleware; source review is not evidence of tool execution.
+
 ## ChatGPT-GitHub operational preflight and commit reconciliation
 
 For a material GitHub task, reuse root `GITHUB_RULES.md`, the selected repository profile and `commit-continuity-and-recovery.md`; do **not** add a new gateway or obligatory workflow for simple read-only questions.

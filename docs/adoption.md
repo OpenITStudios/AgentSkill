@@ -8,7 +8,9 @@ The portable root must explicitly direct each adopted host to read `.agent-stand
 
 ## Shared methods in adoption
 
-Move historical Karpathy, Ponytail, Pstack/Poteto, Harness², DeepSeek Harness, REA, UI UX Pro Max, and Matt Pocock **general working principles** to the single byte-identical `.agent-standard/methods.json` and shared engineering procedure. Preserve local project skill taxonomy, source owner, workstream holds and actual tool permissions. Remove duplicated generic method blocks from older AGENTS only **after** their restrictions are mapped and adoption is explicitly authorized. Do not change existing project repositories as a side effect of maintaining AgentSkill.
+The consolidated candidate uses three active methods in the single byte-identical `.agent-standard/methods.json`, with eight historical source pins mapped to their method, Design or tool policy owner. Existing adopted repositories remain at their pinned standard until separately authorized migration. Preserve local project skill taxonomy, source owner, workstream holds and actual tool permissions. Remove duplicated generic method blocks from older AGENTS only **after** their restrictions are mapped and adoption is explicitly authorized. Do not change existing project repositories as a side effect of maintaining AgentSkill.
+
+For a future authorized migration, identify the six retired central IDs and their exact previously adopted hashes using the target's authenticated prior lock and source revision. Reconcile all references and narrower domain rules first. Prepare the new two-Skill bundle separately; only remove or relocate old central copies if explicitly authorized and proven to be the old shared bytes, never a project-owned/modified Skill. Do not leave old shared IDs active alongside the new bundle. Offline verification rejects retired IDs at known host paths; it does not remove them or prove host discovery. Historical locks remain valid only against their original standard; the current schema/manifest is intentionally not a compatibility loader. No rollout is authorized by this source change.
 
 ## Original upstream Skill acceptance (not automatic adoption)
 

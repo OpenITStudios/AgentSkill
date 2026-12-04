@@ -1,13 +1,12 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "oits-engineering-method-registry",
   "version": "0.1.0-draft",
   "status": "SOURCE_REVIEWED_NOT_HOST_TESTED",
   "canonicalOwner": ".agent-standard/core/engineering-and-review-methods.md",
-  "usage": "Method names are conditional decision guides, not installed executors, plugin grants, or competing skill routers.",
+  "usage": "Three adapted decision methods; use one baseline for material solutions and at most one conditional lens per unresolved acceptance decision. Source references are not active methods or installed Skills.",
   "defaultEngineeringPass": [
-    "karpathy-guidelines",
-    "ponytail"
+    "minimal-complete-solution"
   ],
   "defaultPassMode": "single-compact-review",
   "commonConstraints": {
@@ -20,280 +19,162 @@
   },
   "methods": [
     {
-      "id": "karpathy-guidelines",
-      "name": "Karpathy Guidelines (community adaptation)",
+      "id": "minimal-complete-solution",
+      "name": "Minimal Complete Solution",
       "group": "baseline",
       "state": "POLICY_ADAPTED_SOURCE_ONLY",
       "triggers": [
-        "Material code design, implementation, maintenance or source review within the combined baseline"
+        "Material Developing or Design solution requiring a correctness, completeness and simplicity check"
       ],
       "negativeTriggers": [
-        "Simple factual questions or ordinary non-code work without an engineering decision"
+        "Simple questions, routine read-only observations or non-material work needing no engineering/design decision"
       ],
       "procedure": [
-        "Identify the accepted result, material assumptions and first responsible source owner",
-        "Choose the simplest complete approach grounded in actual contracts; check affected consumers with Ponytail in the same pass",
-        "Define falsifiable acceptance and stop at the available proof ceiling"
+        "Identify accepted result, material assumptions and responsible owner",
+        "Choose the simplest complete admissible solution; preserve required design, behavior, consumers, security, accessibility and compatibility",
+        "Verify both Specification and Standards once using relevant evidence; avoid speculative changes or redundant passes"
       ],
       "sourceOnlyEvidence": [
-        "Exact source review; authored tests and deferred local checks are not executed proof"
+        "Exact source/artifact review is not executed, rendered or native acceptance"
       ],
       "prohibitions": [
-        "Do not represent community adaptation as official Karpathy endorsement",
-        "No unnecessary clarification or demanded localtest"
+        "No simplification by weakening required checks or reducing requested design quality",
+        "No second baseline review, automatic installation or demanded localtest"
       ],
       "caseIds": {
-        "positive": "GOV-085",
-        "negative": "GOV-086"
-      },
-      "provenance": {
-        "repository": "multica-ai/andrej-karpathy-skills",
-        "revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
-        "reviewedPath": "skills/karpathy-guidelines/SKILL.md",
-        "url": "https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
+        "positive": "GOV-338",
+        "negative": "GOV-339"
       }
+    },
+    {
+      "id": "evidence-led-analysis",
+      "name": "Evidence-led Analysis",
+      "group": "conditional",
+      "state": "POLICY_ADAPTED_SOURCE_ONLY",
+      "triggers": [
+        "Unresolved cause, domain meaning, contract, or substantive evidence question not settled by ordinary inspection"
+      ],
+      "negativeTriggers": [
+        "Known deterministic correction, routine lookup, or a resolved diagnosis where only candidate comparison remains"
+      ],
+      "procedure": [
+        "State expected versus observed, competing causal or semantic explanations and smallest discriminating evidence",
+        "Use actual contracts, original sources and relevant observations; for opaque targets require necessity, confirmed rights, target identity and permitted provider access",
+        "Correct only an authorized supported issue or deliver requested analysis; report inference, uncertainty and proof ceiling; reuse existing retry/STOP rules"
+      ],
+      "sourceOnlyEvidence": [
+        "Source findings and hypotheses do not establish runtime reproduction, opaque provider use or measured gains"
+      ],
+      "prohibitions": [
+        "No opaque investigation without confirmed rights and real access; no unapproved installation, credential extraction, host switch or fabricated proof",
+        "No repeated guessing, unnecessary agents or worktrees"
+      ],
+      "caseIds": {
+        "positive": "GOV-340",
+        "negative": "GOV-341"
+      }
+    },
+    {
+      "id": "adaptive-optimization",
+      "name": "Adaptive Optimization",
+      "group": "conditional",
+      "state": "POLICY_ADAPTED_SOURCE_ONLY",
+      "triggers": [
+        "Material comparison of distinct admissible solutions or recurring failures with feasible deciding evidence"
+      ],
+      "negativeTriggers": [
+        "Routine work, deterministic correction, or no remaining decision-changing check; never iterate just to meet a quota"
+      ],
+      "procedure": [
+        "Pin original baseline, acceptance, affected consumers and preservation controls",
+        "Explore/refine alternatives including no change; probe matched cases and retain best admissible candidate",
+        "Challenge blind spots, compose and recheck supported changes; use adaptive round/evidence/cost STOP in evaluation-and-improvement.md"
+      ],
+      "sourceOnlyEvidence": [
+        "Source candidates and authored tests cannot establish measured behavior or runtime performance"
+      ],
+      "prohibitions": [
+        "No uncontrolled experiments, automatic promotion, cloud substitutes or fabricated PASS",
+        "Preserve frozen acceptance, evaluator-only labels, user permissions and domain holds"
+      ],
+      "caseIds": {
+        "positive": "GOV-342",
+        "negative": "GOV-343"
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "id": "karpathy-guidelines",
+      "owner": "minimal-complete-solution",
+      "repository": "multica-ai/andrej-karpathy-skills",
+      "revision": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "reviewedPath": "skills/karpathy-guidelines/SKILL.md",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills/blob/2c606141936f1eeef17fa3043a72095b4765b9c2/skills/karpathy-guidelines/SKILL.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     },
     {
       "id": "ponytail",
-      "name": "Ponytail — smallest complete safe change",
-      "group": "baseline",
-      "state": "POLICY_ADAPTED_SOURCE_ONLY",
-      "triggers": [
-        "Material source design, change or review within the same combined Karpathy baseline"
-      ],
-      "negativeTriggers": [
-        "Ordinary non-code work without an engineering decision; no separate second review"
-      ],
-      "procedure": [
-        "Trace affected callers, interfaces, fixtures and configuration",
-        "Prefer the smallest complete compatible change; preserve security, validation, accessibility and data safety",
-        "Check acceptance, regressions and needless complexity in the combined pass; author focused regressions only as needed"
-      ],
-      "sourceOnlyEvidence": [
-        "Affected-consumer source review; distinguish authored tests from executed or native proof"
-      ],
-      "prohibitions": [
-        "No second redundant review agent and no reduced testing standards to save lines",
-        "Never install Ponytail or activate CI/cloud testing without explicit authorization"
-      ],
-      "caseIds": {
-        "positive": "GOV-087",
-        "negative": "GOV-088"
-      },
-      "provenance": {
-        "repository": "dietrichgebert/ponytail",
-        "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
-        "reviewedPath": "skills/ponytail/SKILL.md",
-        "url": "https://github.com/dietrichgebert/ponytail/blob/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846/skills/ponytail/SKILL.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-      }
+      "owner": "minimal-complete-solution",
+      "repository": "dietrichgebert/ponytail",
+      "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "reviewedPath": "skills/ponytail/SKILL.md",
+      "url": "https://github.com/dietrichgebert/ponytail/blob/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846/skills/ponytail/SKILL.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     },
     {
       "id": "pstack-poteto",
-      "name": "Pstack / Poteto — bounded engineering playbooks",
-      "group": "conditional",
-      "state": "POLICY_ADAPTED_SOURCE_ONLY",
-      "triggers": [
-        "Unresolved causal or structural diagnosis of a difficult incident, bug, architectural defect, performance issue or refactor"
-      ],
-      "negativeTriggers": [
-        "Known-owner deterministic correction, ordinary status or domain production; resolved diagnosis with only candidate selection remaining"
-      ],
-      "procedure": [
-        "Identify the observed mismatch, expected contract and materially competing causes",
-        "Use the smallest discriminating source or permitted observation to isolate the first mismatching owner; for performance distinguish measured bottlenecks from hypotheses",
-        "Correct only the supported scope when authorized; reuse the existing engineering diagnosis and retry/STOP rules"
-      ],
-      "sourceOnlyEvidence": [
-        "Traceable source diagnosis and hypotheses; no fabricated runtime reproduction or performance gain"
-      ],
-      "prohibitions": [
-        "No automatic subagents, new worktrees, CI, model changes or host switch"
-      ],
-      "caseIds": {
-        "positive": "GOV-089",
-        "negative": "GOV-090"
-      },
-      "provenance": {
-        "repository": "cursor/plugins",
-        "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
-        "reviewedPath": "pstack/docs/guide/02-poteto-mode.md",
-        "url": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/docs/guide/02-poteto-mode.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-      }
+      "owner": "evidence-led-analysis",
+      "repository": "cursor/plugins",
+      "revision": "2776ddd2355d6d6c8747d3964600f28daf62f049",
+      "reviewedPath": "pstack/docs/guide/02-poteto-mode.md",
+      "url": "https://github.com/cursor/plugins/blob/2776ddd2355d6d6c8747d3964600f28daf62f049/pstack/docs/guide/02-poteto-mode.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     },
     {
       "id": "harness2",
-      "name": "OITS Harness — evidence-driven recursive improvement (Harness² adapted)",
-      "group": "conditional",
-      "state": "POLICY_ADAPTED_SOURCE_ONLY",
-      "triggers": [
-        "Explicit improvement evaluation or material comparison of distinct admissible candidates or recurring failures, with a feasible deciding source check or separately authorized observation"
-      ],
-      "negativeTriggers": [
-        "Routine work, deterministic correction, or no remaining decision-changing comparison; no repeated rounds merely to meet a quota"
-      ],
-      "procedure": [
-        "Pin original baseline, acceptance, consumers and preservation controls; prioritize observed gaps",
-        "Explore/refine useful alternatives including no change, correction, deletion or reuse; retain the best admissible candidate",
-        "Probe and challenge with matched cases; follow the adaptive three/five/eight-round guidance and evidence/cost STOP in evaluation-and-improvement.md",
-        "Compose and recheck only supported changes; retain evidence-supported lessons at the existing owner"
-      ],
-      "sourceOnlyEvidence": [
-        "Source comparisons or authored candidate/cases only; behavioral gains and promotion remain pending matched authorized observations"
-      ],
-      "prohibitions": [
-        "No recursive autopromotion, cloud runners, uncontrolled model experiments or synthetic PASS",
-        "No new workflow, forced Skill loading or permission expansion; preserve project-local holds. Keep acceptance-only labels with the evaluator; never expose them to the evaluated agent"
-      ],
-      "caseIds": {
-        "positive": "GOV-093",
-        "negative": "GOV-094"
-      },
-      "provenance": {
-        "repository": "google-research/harness2",
-        "revision": "6868817518876de8fd170c6a8354daca273b6191",
-        "reviewedPath": "README.md",
-        "url": "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/README.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-      }
+      "owner": "adaptive-optimization",
+      "repository": "google-research/harness2",
+      "revision": "6868817518876de8fd170c6a8354daca273b6191",
+      "reviewedPath": "README.md",
+      "url": "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/README.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     },
     {
       "id": "deepseek-harness",
-      "name": "DeepSeek Harness — session and tool lifecycle patterns",
-      "group": "conditional",
-      "state": "POLICY_ADAPTED_SOURCE_ONLY",
-      "triggers": [
-        "A material unresolved tool/session lifecycle design question beyond ordinary tool use and mandatory recovery"
-      ],
-      "negativeTriggers": [
-        "Ordinary tool calls or uncertain individual effects already handled by mandatory recovery; unrelated product changes"
-      ],
-      "procedure": [
-        "Identify actual host, tool origin, target and capability/permission lifecycle",
-        "Design typed result states and effect boundaries, including accepted versus persisted versus user-observed success; cover cancellation, partial and unknown outcomes where material",
-        "Apply existing tool-contracts-and-reliability.md reconciliation before any non-idempotent retry; assess the lifecycle design without creating a second runtime"
-      ],
-      "sourceOnlyEvidence": [
-        "Reviewed tool/session contract and failure paths; no claim of installed middleware or observed execution"
-      ],
-      "prohibitions": [
-        "Do not replace agent runtime, install preview plugins or start daemons automatically"
-      ],
-      "caseIds": {
-        "positive": "GOV-097",
-        "negative": "GOV-098"
-      },
-      "provenance": {
-        "repository": "deepseek-ai/deepseek-harness",
-        "revision": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
-        "reviewedPath": "README.md",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/README.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-      }
+      "owner": ".agent-standard/core/tool-contracts-and-reliability.md",
+      "repository": "deepseek-ai/deepseek-harness",
+      "revision": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159",
+      "reviewedPath": "README.md",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159/README.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     },
     {
       "id": "rea",
-      "name": "REA — lawful opaque-artifact investigation",
-      "group": "conditional",
-      "state": "POLICY_ADAPTED_SOURCE_ONLY",
-      "triggers": [
-        "A decision needs lawful opaque-artifact evidence that available source or ordinary inspection cannot supply, with confirmed rights and actual permitted provider access"
-      ],
-      "negativeTriggers": [
-        "Source or ordinary inspection already answers the question; unknown rights, inaccessible target or missing permitted provider"
-      ],
-      "procedure": [
-        "Verify necessity, rights, target identity, data boundaries and actual tool capability before investigation",
-        "Bound the smallest lawful read-only evidence question and inspect only permitted observations",
-        "Separate observed opaque-artifact facts, hypotheses and unknowns; if required capability is absent, skip REA execution and report a bounded source-only plan or blocker"
-      ],
-      "sourceOnlyEvidence": [
-        "Source-only plan is not binary/runtime investigation; claim provider use only with actual matching observation"
-      ],
-      "prohibitions": [
-        "No unapproved installation, credential extraction, native PASS invention or forced localtest"
-      ],
-      "caseIds": {
-        "positive": "GOV-101",
-        "negative": "GOV-100"
-      },
-      "provenance": {
-        "repository": "morluto/rea",
-        "revision": "54906fdb1fc735b507961b2954f6968775cae4f6",
-        "reviewedPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
-        "url": "https://github.com/morluto/rea/blob/54906fdb1fc735b507961b2954f6968775cae4f6/.agents/skills/reverse-engineer-anything/SKILL.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-      }
+      "owner": "evidence-led-analysis",
+      "repository": "morluto/rea",
+      "revision": "54906fdb1fc735b507961b2954f6968775cae4f6",
+      "reviewedPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
+      "url": "https://github.com/morluto/rea/blob/54906fdb1fc735b507961b2954f6968775cae4f6/.agents/skills/reverse-engineer-anything/SKILL.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     },
     {
       "id": "ui-ux-pro-max",
-      "name": "UI UX Pro Max — accessible interaction and layout review",
-      "group": "conditional",
-      "state": "POLICY_ADAPTED_SOURCE_ONLY",
-      "triggers": [
-        "Material unresolved visual hierarchy, navigation, interaction, responsive or accessibility design decision requiring an additional design lens"
-      ],
-      "negativeTriggers": [
-        "Backend-only work, deterministic visual correction or routine UI production already covered by a sufficient domain design/QA procedure"
-      ],
-      "procedure": [
-        "Use accepted user tasks, visual identity and current components/design tokens; identify the material interaction or accessibility risk",
-        "Compare relevant layout, states, input/keyboard behavior and responsive constraints against the approved domain acceptance; preserve design consistency",
-        "Choose the smallest supported UI correction or design recommendation; distinguish source-level findings, actual rendered frontend and native acceptance"
-      ],
-      "sourceOnlyEvidence": [
-        "Source markup and design-contract review; visual or native PASS requires matching observed evidence"
-      ],
-      "prohibitions": [
-        "Do not override approved product styles or claim visual PASS from source"
-      ],
-      "caseIds": {
-        "positive": "GOV-103",
-        "negative": "GOV-104"
-      },
-      "provenance": {
-        "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "revision": "6ae86f61f520d6ca229d2f40e070410638c908c5",
-        "reviewedPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-        "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/6ae86f61f520d6ca229d2f40e070410638c908c5/.claude/skills/ui-ux-pro-max/SKILL.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-      }
+      "owner": ".agents/skills/oits-design/SKILL.md",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "6ae86f61f520d6ca229d2f40e070410638c908c5",
+      "reviewedPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/6ae86f61f520d6ca229d2f40e070410638c908c5/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     },
     {
       "id": "matt-pocock",
-      "name": "Matt Pocock — precise domains and two-axis review",
-      "group": "conditional",
-      "state": "POLICY_ADAPTED_SOURCE_ONLY",
-      "triggers": [
-        "Unresolved domain meaning, conflicting terminology or module/interface semantics that materially affect the requested design, implementation or review"
-      ],
-      "negativeTriggers": [
-        "Known domain contract, ordinary two-axis review, difficult causal debugging with no semantic ambiguity, or bounded known-owner correction"
-      ],
-      "procedure": [
-        "Resolve terminology from current domain contracts and concrete edge cases, naming the responsible owner",
-        "Compare affected module boundaries and interface semantics; choose the smallest coherent meaning/contract without inventing requirements",
-        "Check the result against both Standards and Spec through the existing acceptance policy; no duplicate review pass"
-      ],
-      "sourceOnlyEvidence": [
-        "Source-grounded domain/contract findings; runtime behavior remains unverified without matched execution"
-      ],
-      "prohibitions": [
-        "No new issue tracker, mandatory TDD runner, forced parallel subagents or cloud testing"
-      ],
-      "caseIds": {
-        "positive": "GOV-106",
-        "negative": "GOV-108"
-      },
-      "provenance": {
-        "repository": "mattpocock/skills",
-        "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-        "reviewedPath": "skills/engineering/code-review/SKILL.md",
-        "url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/code-review/SKILL.md",
-        "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-      }
+      "owner": "evidence-led-analysis",
+      "repository": "mattpocock/skills",
+      "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+      "reviewedPath": "skills/engineering/code-review/SKILL.md",
+      "url": "https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/code-review/SKILL.md",
+      "copyPolicy": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
     }
   ]
 }

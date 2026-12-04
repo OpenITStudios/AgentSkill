@@ -166,14 +166,10 @@ async function validateActivationContracts(manifest) {
   ensure(lines.length >= 3 && lines[0] === '| Route ID | Positive trigger | Primary selection | Negative trigger / abstain |',
     'SKILL ROUTING: invalid activation table header');
   const expected = new Map([
-    ['repository-audit', 'oits-repository-audit'],
-    ['agent-quality', 'oits-agent-quality-review'],
-    ['complex-development', 'oits-development-brief'],
-    ['evidence-research', 'oits-evidence-research'],
-    ['deliverable-review', 'oits-deliverable-review'],
-    ['technical-documentation', 'oits-technical-documentation'],
-    ['bounded-change', 'NONE'],
+    ['developing', 'oits-developing'],
+    ['design', 'oits-design'],
     ['domain-production', 'DOMAIN_LOCAL'],
+    ['bounded-change', 'NONE'],
     ['validation-only', 'NONE'],
     ['release-intent', 'NONE']
   ]);
@@ -316,14 +312,14 @@ async function validateResearchReadinessContracts() {
     readFile(join(ROOT, '.agent-standard/core/decision-routing-and-ownership.md'), 'utf8'),
     readFile(join(ROOT, '.agent-standard/core/execution-sop.md'), 'utf8'),
     readFile(join(ROOT, '.agent-standard/core/evidence-and-recovery.md'), 'utf8'),
-    readFile(join(ROOT, 'skills/core/oits-development-brief/SKILL.md'), 'utf8'),
+    readFile(join(ROOT, 'skills/core/oits-developing/SKILL.md'), 'utf8'),
     readFile(join(ROOT, '.agent-standard/core/user-facing-communication.md'), 'utf8')
   ]);
   const rootRules = ownedMarkdownSection(root, 'Work discipline');
   const routeRules = ownedMarkdownSection(routing, 'Intent and research readiness — mandatory decision, conditional depth');
   const researchRules = ownedMarkdownSection(sop, 'Clarification and broad research — before material implementation');
   const evidenceRules = ownedMarkdownSection(evidence, 'Research coverage, source quality and sufficiency');
-  const briefRules = ownedMarkdownSection(brief, 'Readiness and source-grounded clarification');
+  const briefRules = ownedMarkdownSection(brief, 'Procedure');
   const communicationRules = ownedMarkdownSection(communication, 'Research-backed discussion before material implementation');
   ensure(rootRules.includes('**Research and clarify before material implementation:**') &&
     rootRules.includes('counterevidence'),
@@ -350,23 +346,23 @@ async function validateResearchReadinessContracts() {
 async function validateMethodRegistry(evals) {
   const data = await readJson('registry/methods.json');
   const schema = await readJson('schemas/method-registry.schema.json');
-  ensure(schema && schema.properties && schema.properties.methods && schema.properties.defaultEngineeringPass, 'METHOD REGISTRY: missing schema controls');
-  ensure(data.schemaVersion === 1 && data.id === 'oits-engineering-method-registry', 'METHOD REGISTRY: invalid registry identity');
+  ensure(schema?.properties?.schemaVersion?.const === 2 && schema.properties.methods?.minItems === 3 && schema.properties.methods?.maxItems === 3 && schema.properties.defaultEngineeringPass?.minItems === 1 && schema.properties.defaultEngineeringPass?.maxItems === 1 && schema.properties.provenance?.minItems === 8 && schema.properties.provenance?.maxItems === 8, 'METHOD REGISTRY: missing schema controls');
+  ensure(data.schemaVersion === 2 && data.id === 'oits-engineering-method-registry', 'METHOD REGISTRY: invalid registry identity');
   ensure(data.version === '0.1.0-draft' && data.status === 'SOURCE_REVIEWED_NOT_HOST_TESTED', 'METHOD REGISTRY: unproven status or version');
   const owner = '.agent-standard/core/engineering-and-review-methods.md';
   ensure(data.canonicalOwner === owner, 'METHOD REGISTRY: unexpected procedure owner');
-  ensure(Array.isArray(data.defaultEngineeringPass) && JSON.stringify(data.defaultEngineeringPass) === JSON.stringify(['karpathy-guidelines','ponytail']), 'METHOD REGISTRY: default Karpathy/Ponytail pass must stay combined');
+  ensure(Array.isArray(data.defaultEngineeringPass) && JSON.stringify(data.defaultEngineeringPass) === JSON.stringify(['minimal-complete-solution']), 'METHOD REGISTRY: default Minimal Complete Solution pass must stay single');
   ensure(data.defaultPassMode === 'single-compact-review', 'METHOD REGISTRY: duplicate baseline review not allowed');
   const constraintKeys = ['noAutoInstall','noAutoAgentOrHostSwitch','noCloudCiAsLocalTest','requireCurrentUserPermission','requireRealEvidenceForPass','leaveDomainSkillOwnershipLocal'];
   ensure(data.commonConstraints && Object.keys(data.commonConstraints).length === constraintKeys.length && constraintKeys.every(key => Object.hasOwn(data.commonConstraints, key) && data.commonConstraints[key] === true), 'METHOD REGISTRY: safety constraints cannot be weakened');
-  ensure(Array.isArray(data.methods) && data.methods.length === 8, 'METHOD REGISTRY: exact eight reviewed methods required');
-  const required = ['karpathy-guidelines','ponytail','pstack-poteto','harness2','deepseek-harness','rea','ui-ux-pro-max','matt-pocock'];
+  ensure(Array.isArray(data.methods) && data.methods.length === 3, 'METHOD REGISTRY: exact three consolidated methods required');
+  const required = ['minimal-complete-solution','evidence-led-analysis','adaptive-optimization'];
   const observed = data.methods.map(m => m.id);
   ensure(JSON.stringify(observed) === JSON.stringify(required), 'METHOD REGISTRY: missing, duplicated or reordered method');
   const cases = new Map(evals.cases.map(c => [c.id,c]));
   const linkedCaseIds = new Set();
   for (const [i, method] of data.methods.entries()) {
-    ensure(method.group === (i < 2 ? 'baseline' : 'conditional'), 'METHOD REGISTRY: invalid activation class ' + method.id);
+    ensure(method.group === (i === 0 ? 'baseline' : 'conditional'), 'METHOD REGISTRY: invalid activation class ' + method.id);
     ensure(method.state === 'POLICY_ADAPTED_SOURCE_ONLY', 'METHOD REGISTRY: unverified method claims ' + method.id);
     for (const field of ['triggers','negativeTriggers','procedure','sourceOnlyEvidence','prohibitions']) {
       const values = method[field];
@@ -379,16 +375,22 @@ async function validateMethodRegistry(evals) {
       const testCase = cases.get(id);
       ensure(['L1_ROUTING','L2_WORKFLOW','L3_ADVERSARIAL'].includes(testCase.level), 'METHOD REGISTRY: unsupported case level ' + id);
     }
-    const p = method.provenance;
-    ensure(p && typeof p.repository === 'string' && p.repository.includes('/') && typeof p.reviewedPath === 'string' && p.reviewedPath.length > 3, 'METHOD REGISTRY: invalid provenance path');
-    ensure(typeof p.revision === 'string' && /^[0-9a-f]{40}$/.test(p.revision), 'METHOD REGISTRY: unpinned source revision ' + method.id);
-    ensure(p.url === 'https://github.com/' + p.repository + '/blob/' + p.revision + '/' + p.reviewedPath, 'METHOD REGISTRY: source reference mismatch ' + method.id);
+  }
+  const provenanceOwners = {"karpathy-guidelines":"minimal-complete-solution","ponytail":"minimal-complete-solution","pstack-poteto":"evidence-led-analysis","matt-pocock":"evidence-led-analysis","rea":"evidence-led-analysis","harness2":"adaptive-optimization","deepseek-harness":".agent-standard/core/tool-contracts-and-reliability.md","ui-ux-pro-max":".agents/skills/oits-design/SKILL.md"};
+  ensure(Array.isArray(data.provenance) && data.provenance.length === 8, 'METHOD REGISTRY: eight original source pins required');
+  const seenSources = new Set();
+  for (const p of data.provenance) {
+    ensure(p && Object.hasOwn(provenanceOwners, p.id) && !seenSources.has(p.id) && p.owner === provenanceOwners[p.id], 'METHOD REGISTRY: missing, duplicate or incorrect source owner');
+    seenSources.add(p.id);
+    ensure(typeof p.repository === 'string' && p.repository.includes('/') && typeof p.reviewedPath === 'string' && p.reviewedPath.length > 3, 'METHOD REGISTRY: invalid provenance path');
+    ensure(typeof p.revision === 'string' && /^[0-9a-f]{40}$/.test(p.revision), 'METHOD REGISTRY: unpinned source revision ' + p.id);
+    ensure(p.url === 'https://github.com/' + p.repository + '/blob/' + p.revision + '/' + p.reviewedPath, 'METHOD REGISTRY: source reference mismatch ' + p.id);
     ensure(p.copyPolicy === 'REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY', 'METHOD REGISTRY: external code/prompt copying not authorized');
   }
   const root = await readFile(join(ROOT,'AGENTS.md'),'utf8');
-  ensure(root.includes('.agent-standard/methods.json') && root.includes('Karpathy + Ponytail'), 'METHOD REGISTRY: root is missing mandatory conditional routing');
+  ensure(root.includes('.agent-standard/methods.json') && root.includes('Minimal Complete Solution'), 'METHOD REGISTRY: root is missing mandatory conditional routing');
   const procedure = await readFile(join(ROOT,owner),'utf8');
-  ensure(procedure.includes('.agent-standard/methods.json') && procedure.includes('Karpathy + Ponytail'), 'METHOD REGISTRY: source owner not linked');
+  ensure(procedure.includes('.agent-standard/methods.json') && procedure.includes('Minimal Complete Solution'), 'METHOD REGISTRY: source owner not linked');
   const firstPass = ownedMarkdownSection(procedure, 'First-pass code fit — contracts before edit');
   const correction = ownedMarkdownSection(procedure, 'Evidence-led diagnosis without excessive process');
   ensure(firstPass.includes('**Verify the owning contract and affected consumers before writing code.**') &&
@@ -609,7 +611,7 @@ async function validateCanonical() {
     }
   }
   ensure(dstSeen.has('AGENTS.md') && dstSeen.has('GITHUB_RULES.md'), 'missing portable root rules');
-  ensure(skillCount >= 6, 'minimum core skills missing');
+  ensure(skillCount === 2, 'exact two consolidated core skills required');
   const continuityPath = '.agent-standard/core/commit-continuity-and-recovery.md';
   ensure(srcSeen.has(continuityPath) && dstSeen.has(continuityPath), 'COMMIT CONTINUITY: portable policy missing');
   const githubPolicy = await readFile(join(ROOT, 'GITHUB_RULES.md'), 'utf8');
@@ -799,6 +801,13 @@ async function verifyParity(rawTarget, validated) {
     ensure((await pathExists(join(target, '.agent-standard/profile.json'))) !== null, 'ADOPTION PROFILE REQUIRED');
     await ensureRegularPortableFile(target, '.agent-standard/profile.json');
     validateProfile(await readJson('.agent-standard/profile.json', target));
+  }
+  // Retired shared IDs must not coexist with the current bundle. Report conflicts; never delete target files.
+  for (const retired of ["oits-repository-audit","oits-development-brief","oits-agent-quality-review","oits-evidence-research","oits-deliverable-review","oits-technical-documentation"]) {
+    for (const dir of ['.agents/skills', '.opencode/skills', '.claude/skills', '.codex/skills']) {
+      const path = join(target, dir, retired, 'SKILL.md');
+      ensure((await pathExists(path)) === null, 'RETIRED SHARED SKILL CONFLICT: ' + path);
+    }
   }
   const expectedNames = validated.manifest.entries.map(e => e.target).sort();
   ensure(JSON.stringify(Object.keys(lock.files).sort()) === JSON.stringify(expectedNames), 'lock path list differs from canonical manifest');

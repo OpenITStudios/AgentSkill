@@ -13,11 +13,12 @@
     "defaultEngineeringPass",
     "defaultPassMode",
     "commonConstraints",
-    "methods"
+    "methods",
+    "provenance"
   ],
   "properties": {
     "schemaVersion": {
-      "const": 1
+      "const": 2
     },
     "id": {
       "const": "oits-engineering-method-registry"
@@ -38,13 +39,10 @@
     },
     "defaultEngineeringPass": {
       "type": "array",
-      "minItems": 2,
-      "maxItems": 2,
+      "minItems": 1,
+      "maxItems": 1,
       "items": {
-        "enum": [
-          "karpathy-guidelines",
-          "ponytail"
-        ]
+        "const": "minimal-complete-solution"
       }
     },
     "defaultPassMode": {
@@ -84,8 +82,8 @@
     },
     "methods": {
       "type": "array",
-      "minItems": 8,
-      "maxItems": 8,
+      "minItems": 3,
+      "maxItems": 3,
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -99,8 +97,7 @@
           "procedure",
           "sourceOnlyEvidence",
           "prohibitions",
-          "caseIds",
-          "provenance"
+          "caseIds"
         ],
         "properties": {
           "id": {
@@ -177,38 +174,66 @@
                 "pattern": "^GOV-[0-9]{3}$"
               }
             }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "owner",
+          "repository",
+          "revision",
+          "reviewedPath",
+          "url",
+          "copyPolicy"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "karpathy-guidelines",
+              "ponytail",
+              "pstack-poteto",
+              "harness2",
+              "deepseek-harness",
+              "rea",
+              "ui-ux-pro-max",
+              "matt-pocock"
+            ]
           },
-          "provenance": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "repository",
-              "revision",
-              "reviewedPath",
-              "url",
-              "copyPolicy"
-            ],
-            "properties": {
-              "repository": {
-                "type": "string",
-                "minLength": 4
-              },
-              "revision": {
-                "type": "string",
-                "pattern": "^[0-9a-f]{40}$"
-              },
-              "reviewedPath": {
-                "type": "string",
-                "minLength": 4
-              },
-              "url": {
-                "type": "string",
-                "pattern": "^https://github.com/"
-              },
-              "copyPolicy": {
-                "const": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
-              }
-            }
+          "owner": {
+            "enum": [
+              "minimal-complete-solution",
+              "evidence-led-analysis",
+              "adaptive-optimization",
+              ".agent-standard/core/tool-contracts-and-reliability.md",
+              ".agents/skills/oits-design/SKILL.md"
+            ]
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 4
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "reviewedPath": {
+            "type": "string",
+            "minLength": 4
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://github.com/"
+          },
+          "copyPolicy": {
+            "const": "REFERENCE_PATTERN_ONLY_REVIEW_LICENSE_BEFORE_COPY"
           }
         }
       }

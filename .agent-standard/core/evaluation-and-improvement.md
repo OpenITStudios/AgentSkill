@@ -38,7 +38,7 @@ The activation table in `decision-routing-and-ownership.md` defines expected dec
 
 ## Frozen activation measurement pilot
 
-For AgentSkill maintainers, `evals/skill-activation-pilot.json` reuses GOV-211–GOV-220 and `evals/skill-activation-pilot.md` defines host admission, comparable baseline/candidate conditions, required load receipts, false-negative and unnecessary shared-Skill rates, and non-negotiable security gates. These files belong to **central AgentSkill research**, not automatically to adopted project bundles.
+For AgentSkill maintainers, `evals/skill-activation-pilot.json` reuses GOV-211–GOV-220 and `evals/skill-activation-pilot.md` defines host admission, comparable baseline/candidate conditions, required load receipts, false-negative and unnecessary shared-Skill rates, and non-negotiable security gates. These files belong to **central AgentSkill research**, not automatically to adopted project bundles. The frozen ten-case pilot targets historical Skill identities; for the consolidated candidate use GOV-334–GOV-343 with the same observation and safety protocol, plus GOV-344–GOV-346 for capability and preservation. Do not score historical IDs as current routing expectations or claim a measured comparison.
 
 `BLOCKED` and `NOT_VERIFIED` are not a routing PASS or automatic false negatives. The evaluator must not confuse a method reference with an installed Skill, or a host self-report with proof of loading. The pilot and its numerical sample size are **unexecuted research designs**, not measured improvement.
 
@@ -66,7 +66,7 @@ A text transcript cannot itself prove a command ran; include runner/host or GitH
 
 ## Quality improvement loop — OITS Harness (Harness² adapted)
 
-Use the existing SOP, not an additional workflow. Invoke this conditional method for explicit improvement evaluation, recurring material failure, material trade-offs or competing solutions. Make clear deterministic corrections directly.
+Adaptive Optimization is the active method name for the existing OITS Harness loop. Use the existing SOP, not an additional workflow. Invoke this conditional method for explicit improvement evaluation, recurring material failure, material trade-offs or competing solutions. Make clear deterministic corrections directly.
 
 | Existing SOP | Harness decision |
 | --- | --- |

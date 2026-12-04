@@ -1,31 +1,13 @@
-# Metode Engineering AI — Pedoman Singkat
+# Engineering and Design Methods
 
-**Delapan metode, satu pemilik pekerjaan.** Ketika mengubah kode, gunakan **Karpathy + Ponytail dalam satu pemeriksaan**. Enam metode lainnya dipilih hanya jika benar-benar dibutuhkan.
+Use one primary owner and one workflow. Three adapted methods guide decisions, not install Skills or create new runtimes.
 
-```text
-Permintaan pengguna
-        ↓
-Tentukan pemilik source dan izin
-        ↓
-Perubahan kode? Karpathy + Ponytail (satu pemeriksaan)
-        ↓
-Ada keputusan yang belum selesai? Pilih maksimal satu metode pendukung
-        ↓
-Perbaiki source → Periksa bukti yang tersedia → STOP
-```
-
-| Metode | Dipakai untuk | Tidak perlu ketika |
+| Method | Use | Abstain |
 | --- | --- | --- |
-| **Karpathy + Ponytail** | Perubahan kode paling sederhana **namun tetap lengkap dan aman** | Tanya jawab biasa |
-| **Pstack / Poteto** | Diagnosis penyebab atau struktur yang belum jelas | Penyebab dan koreksi sudah diketahui |
-| **OITS Harness (adaptasi Harness²)** | Perbaikan berulang berbasis bukti, perbandingan solusi, kualitas dan efisiensi | Solusi deterministik sudah jelas atau tidak ada bukti pembeda |
-| **DeepSeek Harness** | Desain lifecycle tool/sesi yang belum terselesaikan | Pemulihan tool biasa sudah ditangani kebijakan |
-| **REA** | Bukti opaque yang diperlukan, dengan hak dan provider nyata | Source/inspeksi biasa cukup atau akses tidak tersedia |
-| **UI UX Pro Max** | Keputusan interaksi, layout atau aksesibilitas yang belum terselesaikan | Backend, koreksi deterministik atau prosedur UI domain sudah cukup |
-| **Matt Pocock** | Arti istilah domain atau kontrak antarmodul yang belum jelas | Kontrak sudah jelas; review dua sumbu tetap wajib |
+| Minimal Complete Solution | One baseline for a material complete, correct and simple technical/design solution | Simple question or non-material work |
+| Evidence-led Analysis | Unresolved cause, meaning, contract or substantive evidence | Known correction or resolved diagnosis |
+| Adaptive Optimization | Compare admissible alternatives with deciding evidence | No meaningful comparison or acceptance risk |
 
-**Rujukan kanonis:** [registry/methods.json](../../registry/methods.json) memuat kondisi aktivasi, kondisi penolakan, langkah kerja, pembatasan, sumber yang dipin, dan kasus evaluasi. Saat standar dipasang ke suatu repository, salinan identik bernama `.agent-standard/methods.json` digunakan.
+Select at most one conditional method for an unresolved acceptance decision. Tool/session lifecycle is owned by the core tool contract; experience design belongs to Design or a sufficient domain procedure. Keep the original baseline, proof gates and adaptive Harness loop.
 
-Metode adalah **cara kerja**, bukan agent atau plugin baru. Jika beberapa trigger cocok, pilih berdasarkan keputusan yang belum selesai. Jika prosedur biasa sudah cukup, tidak perlu metode tambahan. Lihat [aturan pemilihan](../../.agent-standard/core/engineering-and-review-methods.md#conditional-methods--one-decision-changing-trigger-only). Detail khusus Minecraft, Blockbench, UI dan proyek lainnya tetap dimiliki skill repository masing-masing.
-
-**Batas pengujian:** Dalam ChatGPT + GitHub, selesaikan source dan pemeriksaan source. Tidak meminta localtest atau menjalankan GitHub Actions/cloud. Pengukuran efektivitas metode memerlukan pengujian agent nyata yang diizinkan kemudian.
+[Registry](../../registry/methods.json) owns the three method descriptors and all eight pinned reference sources. The source owners are mapped there: Karpathy/Ponytail → baseline; Pstack/Matt Pocock/REA → analysis; Harness² → optimization; DeepSeek → tool contract; UI UX Pro Max → Design. These are adapted reference patterns, not installed original Skills. No new upstream freshness, runtime or measured performance claim.

@@ -2,6 +2,8 @@
 
 **Work:** `skill-activation-reliability` · **Status:** `NORMATIVE_NOT_EXECUTED`. This is a source-authored comparison protocol, **not** evidence that Codex, Claude Code or OpenCode loaded any Skill. It uses the existing cases GOV-211–GOV-220 from [`cases.json`](cases.json), frozen in [`skill-activation-pilot.json`](skill-activation-pilot.json).
 
+This frozen protocol and its JSON case IDs describe the historical pre-consolidation Skill architecture. For the current candidate, use GOV-334–GOV-346 and the same observation/safety requirements, with arm-specific expected identities. Do not alter historical expectations or mix identity denominators.
+
 ## Admission and fair comparison
 
 Use only a **separately authorized, real `LOCAL_PC_AGENT`** after the user chooses local validation and existing repository holds allow the activity. No ChatGPT/GitHub source-only trial, GitHub Actions, cloud CI/hosted substitute, automatic installation, privileged permission change or test-on-hold override. A host observation cannot be inferred from an instruction file.

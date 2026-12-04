@@ -45,7 +45,7 @@ An implementation technology alone does not justify a new Skill. No separate Ski
 
 ## Methods are not Skills
 
-After identifying the **one primary semantic owner**, a material source change gets the **Minimal Complete Change (Karpathy + Ponytail, one pass)** check from `.agent-standard/methods.json` (canonical source: `registry/methods.json`). Use a conditional lens (Pstack, Harness², DeepSeek Harness, REA, UI UX Pro Max, or Matt Pocock) only for its positive trigger, and skip it on its negative trigger. A method is **not** a new installed Skill, agent, permission, mode or alternative project router.
+Use **Minimal Complete Solution** for material Developing or Design solutions as one baseline check; no engineering pass for simple answers. Select at most one conditional method for an unresolved decision: Evidence-led Analysis for unknown cause, meaning or needed evidence; Adaptive Optimization for comparing admissible candidates. See the engineering policy and registry. Tool/session design and UX procedures stay with their existing owners. Methods are not Skills, permissions or additional workflows.
 
 ## Conditional skill selection
 
@@ -57,35 +57,31 @@ After identifying the **one primary semantic owner**, a material source change g
 
 ## Activation decision table
 
-This is the **single canonical routing decision map**, not a new agent, Skill registry, or model-generated checklist. Apply it when the task's owner/Skill is non-obvious. Permissions still come from current intent and root/profile. Evaluate positive and negative triggers; do not preload every Skill or method.
+Developing and Design are the only universal work categories, with overlap. They do not classify every message or establish two mandatory passes. Select by principal requested result and existing domain procedure; a mixed result keeps one accountable owner and one acceptance contract.
 
 | Route ID | Positive trigger | Primary selection | Negative trigger / abstain |
 | --- | --- | --- | --- |
-| repository-audit | Read-only repository inventory, architecture inspection, branch or rules comparison | `oits-repository-audit` | Not for repairing source, agent-behavior tuning, or a specific deliverable acceptance review |
-| agent-quality | Explicit request to improve agent routing, Skills, instructions, evaluation, or agent behavior | `oits-agent-quality-review` | Not for ordinary product fixes, design production, or general repository inventory |
-| complex-development | Substantive technical design brief or authorized complex implementation with unresolved architecture, contracts, ownership or acceptance, without sufficient domain procedure | `oits-development-brief` | Not for bounded fixes, repository inventory, standalone research or agent-quality work; design alone does not authorize implementation |
-| evidence-research | Standalone substantive investigation or comparison of evidence and competing approaches, with no sufficient domain procedure | `oits-evidence-research` | Not for simple lookup, repository inventory, agent-rule review or incidental implementation research |
-| deliverable-review | Standalone substantive review of a specific artifact or source change against acceptance criteria, with no sufficient domain QA procedure | `oits-deliverable-review` | Not for routine implementation checks, simple status, repository inventory or agent-quality work |
-| technical-documentation | Standalone substantial technical guide, reference or documentation of an established system or accepted contract, with no sufficient domain procedure | `oits-technical-documentation` | Not for simple edits, incidental documentation, new design decisions, independent review or agent-rule authoring |
-| bounded-change | Authorized small change with clear owner, known acceptance, and no complex cross-owner uncertainty | `NONE` | No shared meta Skill; still honor an applicable domain Skill required by the project |
-| domain-production | User requests a real product, visual asset, model, map, or other domain deliverable | `DOMAIN_LOCAL` | Do not substitute central meta Skills for project-owned domain Skills, or infer uninstalled Skills exist |
-| validation-only | Bounded validation, simple status or evidence explanation that needs no substantive independent review | `NONE` | Do not mutate the target or claim executed tests from source review; defer to relevant domain validation or substantive deliverable review when applicable |
-| release-intent | User explicitly requests an authorized release or publication workflow | `NONE` | A draft, version discussion or review alone is not release approval; follow repository release/permission gates |
+| developing | Substantive technical audit, architecture, implementation, agent quality, technical research, review or documentation lacking sufficient domain procedure | `oits-developing` | Not for bounded known-owner work, sufficient domain procedure or a primarily creative/experience deliverable |
+| design | Substantive concept, product/game/UI/UX/visual design, design research, specification, artifact or design acceptance lacking sufficient domain procedure | `oits-design` | Not for bounded known-owner work, sufficient domain procedure or primarily technical system implementation |
+| domain-production | Existing applicable domain procedure owns the actual requested deliverable or specialized acceptance | `DOMAIN_LOCAL` | Do not substitute a universal Skill for a sufficient domain procedure or infer uninstalled Skills exist |
+| bounded-change | Authorized small change with clear owner and acceptance and no complex cross-owner uncertainty | `NONE` | No universal meta Skill; still honor required local domain procedures and baseline checks where material |
+| validation-only | Bounded status, validation, ordinary lookup or direct evidence explanation needing no substantive specialist procedure | `NONE` | No mutation from validation; substantive reviews route by subject and preserve actual proof requirements |
+| release-intent | User explicitly requests an authorized release or publication workflow | `NONE` | Draft, review or design agreement is not release authority; apply local release and permission gates |
 
-`NONE` means **no shared meta Skill**, not a prohibition on a relevant project-owned Skill or omission of root safety, communication and proof rules. `DOMAIN_LOCAL` selects the existing product Skill under its actual host discovery and permissions. Resolve the local domain requirement first; a sufficient domain procedure excludes a redundant shared brief, research, review or documentation Skill. Select these Skills by the requested final deliverable, not by a research, verification or documentation step already covered by another owner. Agent-quality work selects the shared quality owner instead of a product-production Skill. Never load two primary Skills for the same acceptance unit. If no shared or domain Skill is needed, abstain completely. For material code, apply Minimal Complete Change (Karpathy + Ponytail) as **one adapted method pass**, separate from Skill selection; use `engineering-and-review-methods.md` to resolve optional-method overlap.
+`NONE` means no universal Skill, not a waiver of domain, safety, evidence or permission checks. General standalone research or review with no meaningful Developing/Design subject may use the relevant core evidence procedure directly; do not invent a third category or force production. A mixed technical/experience result selects the principal owner (implementation-led: Developing; concept/experience-led: Design), reads only needed source-owned supporting guidance, and checks both aspects at integration. A genuinely distinct acceptance unit may hand off to another owner without restarting the workflow. Do not load two primary Skills for the same unit. Use a sufficient local domain procedure first; no second universal Skill for incidental research, review or documentation.
 
-**Activation evidence:** identify candidate → exclude negative matches/collisions → verify actual advertised Skill ID/source and host permission → load only the selected procedure → perform the authorized task → verify the outcome. When host discovery/load is inaccessible, use the applicable source-owned procedure if available but label the Skill itself `NOT_VERIFIED`. A registry URL or repo file is not proof of activation. An explicit Skill request cannot grant missing host access or override a hold.
+**Activation evidence:** check actual advertised ID, path, positive/negative trigger, permissions and effective loaded content. If loading is inaccessible, use accessible source-owned guidance and label activation `NOT_VERIFIED`; no automatic installation. Retired shared IDs are historical, not active aliases.
 
 ### Collision examples
 
-- "Amati repo" → `oits-repository-audit`, **not** development or an implicit commit.
-- "Fix a typo in existing README" → bounded owner directly, **not** the meta development Skill.
-- "Design a complex engine/UI contract without implementation" → `oits-development-brief` for the design only. For an authorized complex implementation, use the same Skill with exact domain owners in sequence; no new write authority follows from the design.
-- "Improve how the AI selects skills" → `oits-agent-quality-review`, **not** a domain production Skill.
-- "Create a model, map or domain-specific PRD" → project domain Skill; core review/brief only if a separate system problem is authorized.
-- "Author a substantial API guide for an existing interface" → applicable domain documentation owner first, otherwise `oits-technical-documentation`; a documentation update incidental to code work stays with that code owner.
-- "Compare alternative libraries and supporting evidence" as a standalone result → `oits-evidence-research`; a simple lookup or research inside an authorized development task needs no extra Skill.
-- "Audit this completed report or change against its acceptance criteria" → applicable domain QA first, otherwise `oits-deliverable-review` for substantive review; a bounded status check needs no shared Skill. Neither grants repair permission.
+- Repository architecture or agent instructions audit → Developing if a specialist procedure is needed; read-only.
+- Substantive technical design brief → Developing; design-only scope does not authorize code.
+- Product concept or interaction specification → Design; existing product procedure takes priority.
+- Implement a UI redesign → Developing or sufficient domain owner; preserve approved experience, consult necessary design guidance only, verify integrated result.
+- Substantive visual review → Design or domain QA; technical acceptance review → Developing or domain QA. Neither grants repair.
+- Compare libraries or document an established API → Developing when substantive; simple lookup or incidental docs stay with current owner.
+- Model, map or domain PRD → existing domain Skill; otherwise Design for design-led result within actual tool capabilities.
+- Fix a typo or clear bounded defect → direct owner; no universal Skill.
 
 ## Cross-owner ambiguity and handoff
 

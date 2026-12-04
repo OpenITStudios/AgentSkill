@@ -155,3 +155,7 @@ Three normative cases distinguish causal diagnosis from domain semantics, suffic
 ## Unified adaptive workflow (GOV-333)
 
 Reuse GOV-032, GOV-043, GOV-099, GOV-112, GOV-226, GOV-275, GOV-284–GOV-285 and GOV-305 for targeted evidence invalidation, recovery, scoped source completion, progress and STOP. GOV-333 contrasts a completed source phase with an explicitly required but unavailable native acceptance result. The SOP owns completion; routing and evidence supply decisions without separate passes. No new runner or executed host result is claimed.
+
+## Consolidated candidate (GOV-334–GOV-346)
+
+The previous Skill/method identity cases and frozen GOV-211–GOV-220 pilot remain historical normative baselines, not the current identity oracle. Reuse their safety, evidence and quality invariants; do not score retired IDs as required selections. Use GOV-334–GOV-346 for the current two Skills, three methods, mixed work, abstention, unavailable host and migration safeguards. Compare identical task inputs/permissions and accepted outcomes; record the actual arm-specific expected identities. No new runner or host result is claimed.

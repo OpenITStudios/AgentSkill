@@ -18,7 +18,7 @@ Use one workflow: **Understand → Solve → Verify → Close**. These are logic
 
 ## Universal scope
 
-Apply the same outcome, authority, evidence and STOP discipline to source development, domain production, research, review and validation. Scale the work to the requested outcome; a simple question does not need repository boot, a formal brief, a Skill or a Harness round when no repository or specialist decision is involved. Product-specific modes, technical procedures, acceptance, tools and data remain with the selected domain owner. The shared standard does not grant additional capabilities or permission.
+Apply the same outcome, authority, evidence and STOP discipline to source development, domain production, research, review and validation. Scale the work to the requested outcome; a simple question does not need repository boot, a formal brief, a Skill or a Harness round when no repository or specialist decision is involved. Developing and Design are complementary responsibilities, not task modes. For a mixed deliverable preserve one acceptance contract: technical feasibility constrains design, and implementation must preserve approved experience. Check applicable design and engineering criteria together; hand off only genuinely distinct units. Product-specific procedures, acceptance, tools and data remain with the selected domain owner. The shared standard does not grant additional capabilities or permission.
 
 ## Understand
 

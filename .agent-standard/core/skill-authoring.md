@@ -44,7 +44,7 @@ Baseline a real failure or missing capability → identify first owner → write
 
 ## Context economy and modular Skill structure
 
-Root instructions are an index. A primary `SKILL.md` owns one deliverable, activation, common procedure, permission/evidence boundaries, acceptance and STOP. Select the primary once; load its metadata/body and only the supporting material that changes the current decision. A reference is not another registered Skill, agent, router or authorization.
+Root instructions are an index. A primary `SKILL.md` owns a coherent deliverable family, activation, common procedure, permission/evidence boundaries, acceptance and STOP. The central candidate has only Developing and Design; do not make research, review or documentation separate Skills. Preserve domain Skills and use existing core procedures for common work. Select the primary once; load its metadata/body and only the supporting material that changes the current decision. A reference is not another registered Skill, agent, router or authorization.
 
 - Reuse existing core and domain owners first. Extract a substantial specialized procedure into `references/<name>.md` only when it has a distinct trigger and useful independent detail. Do not split a short procedure merely to create a hierarchy.
 - Use a direct relative Markdown link `[Label](references/name.md)` in the owning `SKILL.md` with an explicit when-to-read condition. Keep shared reference files flat, Markdown-only, with lowercase kebab-case names and no nested `SKILL.md`, reference-to-reference loading chain or recursive preload. Mandatory safety, acceptance and STOP stay in the primary/core contract.

@@ -110,38 +110,18 @@
       "kind": "adapter"
     },
     {
-      "source": "skills/core/oits-repository-audit/SKILL.md",
-      "target": ".agents/skills/oits-repository-audit/SKILL.md",
+      "source": "skills/core/oits-developing/SKILL.md",
+      "target": ".agents/skills/oits-developing/SKILL.md",
       "kind": "skill"
     },
     {
-      "source": "skills/core/oits-development-brief/SKILL.md",
-      "target": ".agents/skills/oits-development-brief/SKILL.md",
+      "source": "skills/core/oits-design/SKILL.md",
+      "target": ".agents/skills/oits-design/SKILL.md",
       "kind": "skill"
     },
     {
-      "source": "skills/core/oits-agent-quality-review/SKILL.md",
-      "target": ".agents/skills/oits-agent-quality-review/SKILL.md",
-      "kind": "skill"
-    },
-    {
-      "source": "skills/core/oits-evidence-research/SKILL.md",
-      "target": ".agents/skills/oits-evidence-research/SKILL.md",
-      "kind": "skill"
-    },
-    {
-      "source": "skills/core/oits-deliverable-review/SKILL.md",
-      "target": ".agents/skills/oits-deliverable-review/SKILL.md",
-      "kind": "skill"
-    },
-    {
-      "source": "skills/core/oits-technical-documentation/SKILL.md",
-      "target": ".agents/skills/oits-technical-documentation/SKILL.md",
-      "kind": "skill"
-    },
-    {
-      "source": "skills/core/oits-technical-documentation/references/api-reference.md",
-      "target": ".agents/skills/oits-technical-documentation/references/api-reference.md",
+      "source": "skills/core/oits-developing/references/api-reference.md",
+      "target": ".agents/skills/oits-developing/references/api-reference.md",
       "kind": "skill_reference"
     }
   ],

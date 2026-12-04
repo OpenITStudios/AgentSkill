@@ -54,6 +54,14 @@ For a material research-backed recommendation, capture the smallest useful cover
 
 Source quantity alone is not a quality metric. Distinguish `OBSERVED`, `INFERRED`, `UNKNOWN` and `RESEARCH_INCOMPLETE`. State exact publisher/path/commit when relevant and accessible, privacy and licensing limits, and missing evidence without invented confidence. No original Skill installation, PC runtime behavior, full repository coverage or user acceptance can be inferred from source research.
 
+## Standalone review and documentation
+
+For substantive research, use the source coverage rules above; recommendations must follow stated criteria and unresolved decisive evidence may require a conditional or withheld conclusion.
+
+For a requested standalone review, inspect the actual artifact/revision and authoritative requirements, intended consumers and applicable domain acceptance. Record each material finding once with location, expected/observed behavior, consequence, evidence and likely owner. Separate confirmed defect, hypothesis, missing evidence and optional polish. Report satisfied, failed and unverified criteria; a review can finish without accepting the artifact. Do not repair without authorization.
+
+For technical guides, design specifications or other documentation, establish reader task, authoritative facts/accepted decisions, exact identifiers/units/versions, expected outcomes, prerequisites, failure behavior and authorized format/destination. Keep established, observed and proposed behavior distinct. Check actual document navigation, consistency, durable source links/anchors, commands/options, examples and requested format/export; session-only citations are not durable. Use existing owner and domain templates; do not change implementation to make a document true. Report missing facts and unobserved execution, not invented proof.
+
 ## Goal acceptance before STOP
 
 Check **two independent axes** against the user's scoped result: **Specification** (the requested behavior/output and affected consumers are complete) and **Standards** (branch/permissions, safety, compatibility, absence of material regressions and truthful proof). A clean diff, passing formatting check, large number of files changed, or apparent progress cannot substitute for the actual requested result.

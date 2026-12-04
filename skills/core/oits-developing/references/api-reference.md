@@ -1,6 +1,6 @@
 # API and Interface Reference
 
-Read only for substantial documentation of an established API, CLI, tool interface, data exchange or module contract. Use the primary Technical Documentation Skill for common procedure, permission, evidence and acceptance. This reference does not design an unapproved API or authorize implementation.
+Read only for substantial documentation of an established API, CLI, tool interface, data exchange or module contract. Use the primary Developing Skill for common procedure, permission, evidence and acceptance. This reference does not design an unapproved API or authorize implementation.
 
 ## Establish the contract
 
