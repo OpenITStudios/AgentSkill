@@ -123,6 +123,11 @@
       "source": "skills/core/oits-developing/references/api-reference.md",
       "target": ".agents/skills/oits-developing/references/api-reference.md",
       "kind": "skill_reference"
+    },
+    {
+      "source": "skills/core/oits-design/references/ui-ux-design.md",
+      "target": ".agents/skills/oits-design/references/ui-ux-design.md",
+      "kind": "skill_reference"
     }
   ],
   "profilePath": ".agent-standard/profile.json",
