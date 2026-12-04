@@ -42,8 +42,16 @@ For material changes to activation rules, author relevant **positive, negative, 
 ## Skill development loop
 Baseline a real failure or missing capability → identify first owner → write the smallest skill update → prepare positive, negative, collision, hold and pressure cases → run permitted deterministic checks and host-level repeated evaluations when available → compare to baseline → publish with version/provenance. If model testing is unavailable, mark the change `SOURCE_REVIEWED` and behavioral efficacy `NOT_EXECUTED`.
 
-## Context economy
-Root instructions are an index. Skill metadata enables selection; the full procedure is loaded only after selection. Avoid enormous `SKILL.md` files and deep reference chains; do not require every project to read every specialist skill.
+## Context economy and modular Skill structure
+
+Root instructions are an index. A primary `SKILL.md` owns one deliverable, activation, common procedure, permission/evidence boundaries, acceptance and STOP. Select the primary once; load its metadata/body and only the supporting material that changes the current decision. A reference is not another registered Skill, agent, router or authorization.
+
+- Reuse existing core and domain owners first. Extract a substantial specialized procedure into `references/<name>.md` only when it has a distinct trigger and useful independent detail. Do not split a short procedure merely to create a hierarchy.
+- Use a direct relative Markdown link `[Label](references/name.md)` in the owning `SKILL.md` with an explicit when-to-read condition. Keep shared reference files flat, Markdown-only, with lowercase kebab-case names and no nested `SKILL.md`, reference-to-reference loading chain or recursive preload. Mandatory safety, acceptance and STOP stay in the primary/core contract.
+- Register each shared reference in the existing manifest as `skill_reference`, with the same relative path in the adopted Skill folder. The package and lock must include its exact bytes. Missing required reference content blocks the affected decision; continue independent supported work and disclose the gap. A link alone is not loaded evidence.
+- `assets/` and `scripts/` are optional Agent Skills conventions, not current shared bundle features. Add them only for a demonstrated need after reviewing packaging, provenance, security and actual consumers; do not create empty folders or add an executor now. Existing project-local structures remain untouched.
+
+Compare accepted results and measured context/tool cost before claiming efficiency. File splitting alone proves no token saving or improved activation.
 
 ## External methods
 Research from Superpowers, Spec Kit, OpenSpec and public prompt corpora is **method evidence**, not automatically installed skill authority. Do not vendor copyrighted/proprietary content or execute untrusted scripts by default. Track source, commit SHA, license and adaptations when material.

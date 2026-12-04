@@ -368,6 +368,41 @@ test('validator rejects a misplaced portable Skill despite a matching Skill ID',
   }
 });
 
+test('shared reference inventory rejects omitted, unlinked and misplaced files', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'oits-skill-references-'));
+  const snapshot = join(parent, 'snapshot');
+  try {
+    await cp(ROOT, snapshot, { recursive: true, filter: file => !file.includes('node_modules') && !file.includes('.git') });
+    const file = join(snapshot, 'registry/standard.manifest.json');
+    const original = await readFile(file, 'utf8');
+    const manifest = JSON.parse(original);
+    const ref = manifest.entries.find(e => e.kind === 'skill_reference');
+    assert.ok(ref);
+    const validate = () => spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
+    await writeFile(file, JSON.stringify({ ...manifest, entries: manifest.entries.filter(e => e !== ref) }));
+    let bad = validate();
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /SKILL REFERENCES: unlisted or missing reference/);
+    await writeFile(file, original);
+    const primary = join(snapshot, dirname(dirname(ref.source)), 'SKILL.md');
+    const skillText = await readFile(primary, 'utf8');
+    const relativeRef = ref.source.split('/').slice(-2).join('/');
+    assert.ok(skillText.includes('](' + relativeRef + ')'));
+    await writeFile(primary, skillText.replace('](' + relativeRef + ')', '](references/undeclared.md)'));
+    bad = validate();
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /SKILL REFERENCES: missing or undeclared primary link/);
+    await writeFile(primary, skillText);
+    ref.target = ref.target.replace('/references/', '/extra/references/');
+    await writeFile(file, JSON.stringify(manifest));
+    bad = validate();
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /skill reference destination mismatch/);
+  } finally {
+    await rm(parent, { recursive: true, force: true });
+  }
+});
+
 test('validator rejects vague Skill discovery metadata', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'oits-skill-discovery-'));
   const snapshot = join(parent, 'snapshot');
@@ -541,6 +576,20 @@ test('offline package creates verifiable byte-identical bundle, and drift fails'
     const good = run('verify', target);
     assert.equal(good.status, 0, good.stderr);
     assert.match(good.stdout, /PARITY PASS/);
+    const manifest = JSON.parse(await readFile(join(ROOT, 'registry/standard.manifest.json'), 'utf8'));
+    const refs = manifest.entries.filter(e => e.kind === 'skill_reference');
+    assert.ok(refs.length > 0);
+    const lock = JSON.parse(await readFile(join(target, '.agent-standard/standard.lock.json'), 'utf8'));
+    for (const ref of refs) {
+      assert.deepEqual(await readFile(join(target, ref.target)), await readFile(join(ROOT, ref.source)));
+      assert.match(lock.files[ref.target], /^[0-9a-f]{64}$/);
+    }
+    const ref = refs[0];
+    await appendFile(join(target, ref.target), '\nUNAUTHORIZED EDIT\n');
+    const referenceDrift = run('verify', target);
+    assert.notEqual(referenceDrift.status, 0);
+    assert.ok(referenceDrift.stderr.includes('PARITY DRIFT: ' + ref.target));
+    await writeFile(join(target, ref.target), await readFile(join(ROOT, ref.source)));
     await appendFile(join(target, 'AGENTS.md'), '\nUNAUTHORIZED EDIT\n');
     const bad = run('verify', target);
     assert.notEqual(bad.status, 0);

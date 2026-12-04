@@ -139,3 +139,7 @@ Six normative cases cover the new independent deliverables, abstention on incide
 ## Standalone technical documentation (GOV-320–GOV-324)
 
 Five normative cases distinguish substantial documentation authoring from incidental edits, domain-owned specifications, unsupported proof claims and unavailable host loading. Reuse existing evidence, permission and routing checks. Evaluate actual document acceptance and unnecessary activation separately; no new runner or executed host result is claimed.
+
+## Modular Skill references (GOV-325–GOV-326)
+
+Normative cases cover task-specific reference loading and missing required material. The existing deterministic suite also checks canonical reference inventory, direct links, exact destination, packaged bytes and parity drift. These are authored checks, not executed observations. Compare accepted output and measured context cost only in an authorized matching host evaluation.

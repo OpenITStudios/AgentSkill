@@ -138,6 +138,11 @@
       "source": "skills/core/oits-technical-documentation/SKILL.md",
       "target": ".agents/skills/oits-technical-documentation/SKILL.md",
       "kind": "skill"
+    },
+    {
+      "source": "skills/core/oits-technical-documentation/references/api-reference.md",
+      "target": ".agents/skills/oits-technical-documentation/references/api-reference.md",
+      "kind": "skill_reference"
     }
   ],
   "profilePath": ".agent-standard/profile.json",

@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = 'registry/standard.manifest.json';
 const PROFILE_PATH = '.agent-standard/profile.json';
-const ALLOWED_KINDS = new Set(['root', 'core', 'skill', 'adapter', 'method_registry']);
+const ALLOWED_KINDS = new Set(['root', 'core', 'skill', 'skill_reference', 'adapter', 'method_registry']);
 const ALLOWED_LEVELS = new Set([
   'L0_STATIC', 'L1_ROUTING', 'L2_WORKFLOW', 'L3_ADVERSARIAL'
 ]);
@@ -73,6 +73,22 @@ async function ensureCompletePortableInventory(manifest) {
   const skillDirs = await readdir(join(ROOT, 'skills/core'), { withFileTypes: true });
   ensure(skillDirs.every(e => e.isDirectory()), 'SKILL INVENTORY: unexpected top-level file');
   ensure(JSON.stringify(skillDirs.map(e => e.name).sort()) === JSON.stringify(skills), 'SKILL INVENTORY: unlisted shared skill');
+  for (const name of skills) {
+    const folder = 'skills/core/' + name;
+    const files = await readdir(join(ROOT, folder), { withFileTypes: true });
+    ensure(files.some(e => e.name === 'SKILL.md' && e.isFile()) && files.every(e => (e.name === 'SKILL.md' && e.isFile()) || (e.name === 'references' && e.isDirectory())), 'SKILL INVENTORY: unexpected shared Skill file or directory: ' + name);
+    const hasReferences = files.some(e => e.name === 'references');
+    const refs = hasReferences ? await readdir(join(ROOT, folder, 'references'), { withFileTypes: true }) : [];
+    ensure(!hasReferences || refs.length > 0, 'SKILL REFERENCES: empty references directory: ' + name);
+    ensure(refs.every(e => e.isFile() && /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(e.name)), 'SKILL REFERENCES: unsupported reference file or nested directory: ' + name);
+    const presentRefs = refs.map(e => 'references/' + e.name).sort();
+    const declaredRefs = manifest.entries.filter(e => e.kind === 'skill_reference' && e.source.startsWith(folder + '/')).map(e => e.source.slice(folder.length + 1)).sort();
+    ensure(JSON.stringify(presentRefs) === JSON.stringify(declaredRefs), 'SKILL REFERENCES: unlisted or missing reference: ' + name);
+    // Shared references use direct inline relative Markdown links, not a full Markdown parser.
+    const primary = await readFile(join(ROOT, folder, 'SKILL.md'), 'utf8');
+    const linkedRefs = [...new Set([...primary.matchAll(/\]\((references\/[^)\s]+)\)/g)].map(m => m[1]))].sort();
+    ensure(JSON.stringify(linkedRefs) === JSON.stringify(declaredRefs), 'SKILL REFERENCES: missing or undeclared primary link: ' + name);
+  }
 }
 
 function requireKnownKeys(value, keys, label) {
@@ -579,6 +595,9 @@ async function validateCanonical() {
       ensure(target === source.replace('skills/core/', '.agents/skills/'), 'skill destination mismatch');
       validateSkill(bytes.toString('utf8'), entry, skills);
       skillCount++;
+    } else if (entry.kind === 'skill_reference') {
+      ensure(/^skills\/core\/[a-z0-9]+(?:-[a-z0-9]+)*\/references\/[a-z0-9]+(?:-[a-z0-9]+)*\.md$/.test(source), 'invalid skill reference source path');
+      ensure(target === source.replace('skills/core/', '.agents/skills/'), 'skill reference destination mismatch');
     } else if (entry.kind === 'core') {
       ensure(source.startsWith('.agent-standard/core/') && target === source, 'invalid core policy target');
     } else if (entry.kind === 'adapter') {

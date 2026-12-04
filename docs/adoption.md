@@ -59,7 +59,7 @@ Use the existing target lock and its pinned canonical revision as the prior base
 - Target differs from both, or prior baseline is unavailable: inspect the difference and preserve local restrictions; resolve ownership before replacement. Do not assume local edits are obsolete.
 - Missing target: distinguish a newly introduced portable file from an intentional local removal or incomplete adoption before restoring it.
 
-Read actual local policy, profile, nested instructions and affected domain Skills; reconcile references and stricter restrictions without duplicating shared rules. Keep project-owned paths outside the portable update. Report the delta and any unresolved conflicts; a read-only comparison grants no write authority.
+Read actual local policy, profile, nested instructions and affected domain Skills; reconcile references and stricter restrictions without duplicating shared rules. A portable `skill_reference` is an ordinary file within its owning Skill's bundle, not another Skill ID. Compare and preserve the complete declared Skill plus reference set and its lock digests; do not assume a matching `SKILL.md` proves its dependencies match. Keep project-owned paths outside the portable update. Report the delta and any unresolved conflicts; a read-only comparison grants no write authority.
 
 For an authorized upgrade, prepare one coherent portable change with the existing lock updated to the exact canonical revision and digests. Guard target HEAD, verify actual changed paths and final manifest parity, and confirm protected local files remain unchanged. If a conflict prevents coherent adoption, block the affected upgrade rather than publish a mixed standard. No automatic rollout, new installer, or test activation.
 
