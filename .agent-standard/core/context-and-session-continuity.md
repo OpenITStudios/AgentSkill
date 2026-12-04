@@ -4,7 +4,7 @@
 
 ## Load progressively
 
-Load the current mandatory rules/profile, goal, authority, responsible source and decisive evidence. Open additional policy or Skill sections only when they can change the next decision. Reuse current source actually present in context; a URL, hash or summary alone is not loaded content. Exclude unrelated Skills, history, vendor dumps, unauthorized private data and unsupported runtime assumptions. Stop loading when evidence is sufficient or the next action is blocked. Never trim safety or acceptance to meet a size target.
+For repository-dependent work, load the current mandatory rules/profile and applicable local/nested policy, goal, authority, responsible source and decisive evidence. For a non-repository question, use only context relevant to the answer; do not boot a repository just because shared rules are available. Open additional policy or Skill sections only when they can change the next decision. Reuse current source actually present in context; a URL, hash or summary alone is not loaded content. Exclude unrelated Skills, history, vendor dumps, unauthorized private data and unsupported runtime assumptions. Stop loading when evidence is sufficient or the next action is blocked. Never trim safety or acceptance to meet a size target.
 
 ## Stable instruction prefix / volatile task tail
 

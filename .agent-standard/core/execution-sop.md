@@ -24,7 +24,7 @@ Match tool access, the target and repository policy to the requested action. Use
 When the user says "lanjutkan" or starts a new conversation, use `commit-continuity-and-recovery.md`: derive the **same topic** from the user, pin the selected ref/HEAD and read current source/holds first. Read historical commit continuity fields only when current source, status or accepted decisions leave a material gap. Resume the smallest permitted work; the newest Git commit may belong to a different topic and is never a task instruction.
 
 ### Current authority
-Capture `repo`, `selectedRef`, `currentHead`, `userGoal`, `userScope`, `authorizedEffects`, `profileVersion`, available tools and active holds. A read-only request needs no mutation pipeline. Resolve the present owner from actual source, not recency of commits.
+For repository work, establish the selected repository/ref/HEAD, goal, scope, authorized effects, current profile, available tools and holds. Retain only facts needed for the next decision; no new record or form is required. A read-only request needs no mutation pipeline. Resolve the present owner from actual source, not recency of commits.
 
 ### Determine authorized effects
 
@@ -54,7 +54,7 @@ Use the `decision-routing-and-ownership.md` readiness decision after examining *
 
 ### Bounded reasoning with the selected model
 
-Use the user's selected model and effort; do not require escalation to a higher reasoning mode.
+Use the user's selected model and effort; do not require escalation to a higher reasoning mode. Make the next decision explicit in working context: what must be decided, which evidence could change it, and which check settles it. Reuse the existing acceptance contract instead of producing a separate reasoning artifact.
 
 For a clear known-owner task, use one compact pass. If context, dependencies or tool capacity require decomposition, establish shared contracts and order coherent acceptance units by dependency. Keep mutually dependent changes (including cycles) together; combine adjacent units when separation adds no verification value. Retain evidence and unresolved assumptions; integrate against original acceptance and affected consumers. Never publish a broken intermediate state or lower a gate to fit model capacity. Resolve material uncertainty with the smallest discriminating evidence or one decision-changing question; otherwise block the affected action.
 
