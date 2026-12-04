@@ -259,7 +259,7 @@ test('categorized policy keeps method and shared Skill identities and pins upstr
   const methods = JSON.parse(registryText);
   const manifest = JSON.parse(manifestText);
   assert.deepEqual(methods.methods.map(x => x.id), ['karpathy-guidelines', 'ponytail', 'pstack-poteto', 'harness2', 'deepseek-harness', 'rea', 'ui-ux-pro-max', 'matt-pocock']);
-  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 3);
+  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 5);
   assert.equal(manifest.version, '0.1.0-draft');
 });
 
@@ -307,7 +307,7 @@ test('original upstream REA and UI UX references remain source-only and pinned',
   assert.match(skillPolicy, /host filesystem or instruction traces are inaccessible/);
   assert.match(report, /original repository/i);
   assert.equal(manifest.version, '0.1.0-draft');
-  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 3);
+  assert.equal(manifest.entries.filter(x => x.kind === 'skill').length, 5);
 });
 
 test('activation routing keeps each shared Skill discoverable under one owner', async () => {
@@ -316,7 +316,10 @@ test('activation routing keeps each shared Skill discoverable under one owner', 
     readFile(join(ROOT, 'registry/standard.manifest.json'), 'utf8')
   ]);
   const entries = JSON.parse(manifestText).entries.filter(e => e.kind === 'skill');
-  assert.equal(entries.length, 3);
+  assert.deepEqual(entries.map(e => e.source.split('/')[2]).sort(), [
+    'oits-agent-quality-review', 'oits-deliverable-review', 'oits-development-brief',
+    'oits-evidence-research', 'oits-repository-audit'
+  ]);
   for (const entry of entries) {
     const name = entry.source.split('/')[2];
     const content = await readFile(join(ROOT, entry.source), 'utf8');
@@ -325,6 +328,8 @@ test('activation routing keeps each shared Skill discoverable under one owner', 
   }
   assert.match(routing, /\| bounded-change \|/);
   assert.match(routing, /\| domain-production \|/);
+  assert.match(routing, /\| evidence-research \|[^\n]*`oits-evidence-research`/);
+  assert.match(routing, /\| deliverable-review \|[^\n]*`oits-deliverable-review`/);
 });
 
 test('validator rejects a missing activation route owner', async () => {

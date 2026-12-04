@@ -123,6 +123,16 @@
       "source": "skills/core/oits-agent-quality-review/SKILL.md",
       "target": ".agents/skills/oits-agent-quality-review/SKILL.md",
       "kind": "skill"
+    },
+    {
+      "source": "skills/core/oits-evidence-research/SKILL.md",
+      "target": ".agents/skills/oits-evidence-research/SKILL.md",
+      "kind": "skill"
+    },
+    {
+      "source": "skills/core/oits-deliverable-review/SKILL.md",
+      "target": ".agents/skills/oits-deliverable-review/SKILL.md",
+      "kind": "skill"
     }
   ],
   "profilePath": ".agent-standard/profile.json",

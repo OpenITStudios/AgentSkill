@@ -153,6 +153,8 @@ async function validateActivationContracts(manifest) {
     ['repository-audit', 'oits-repository-audit'],
     ['agent-quality', 'oits-agent-quality-review'],
     ['complex-development', 'oits-development-brief'],
+    ['evidence-research', 'oits-evidence-research'],
+    ['deliverable-review', 'oits-deliverable-review'],
     ['bounded-change', 'NONE'],
     ['domain-production', 'DOMAIN_LOCAL'],
     ['validation-only', 'NONE'],
@@ -587,7 +589,7 @@ async function validateCanonical() {
     }
   }
   ensure(dstSeen.has('AGENTS.md') && dstSeen.has('GITHUB_RULES.md'), 'missing portable root rules');
-  ensure(skillCount >= 3, 'minimum core skills missing');
+  ensure(skillCount >= 5, 'minimum core skills missing');
   const continuityPath = '.agent-standard/core/commit-continuity-and-recovery.md';
   ensure(srcSeen.has(continuityPath) && dstSeen.has(continuityPath), 'COMMIT CONTINUITY: portable policy missing');
   const githubPolicy = await readFile(join(ROOT, 'GITHUB_RULES.md'), 'utf8');

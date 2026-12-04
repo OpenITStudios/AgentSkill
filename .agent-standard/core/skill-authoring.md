@@ -24,7 +24,7 @@ If host filesystem or instruction traces are inaccessible in the current environ
 
 ## Discoverability and activation reliability
 
-The **frontmatter description is the first-stage routing contract**. State one concrete user goal and activation condition early; add a concise negative condition to prevent collisions. Distinguish `oits-repository-audit`, `oits-agent-quality-review` and `oits-development-brief` by their requested **deliverable**, not vague words like “review”. Full procedures and references belong in the body; descriptions must not promise unavailable tools.
+The **frontmatter description is the first-stage routing contract**. State one concrete user goal and activation condition early; add a concise negative condition to prevent collisions. Distinguish shared Skills by their requested **deliverable** in the existing activation table, not vague words like “review”. Add a Skill only for a recurring standalone responsibility with useful procedural guidance not already supplied by the active owner. Full procedures and references belong in the body; descriptions must not promise unavailable tools.
 
 Use the existing `decision-routing-and-ownership.md` table. A target repository's domain production Skill stays its owner; central methods support rather than replace it. **Do not force a Skill for a bounded known-owner fix.** Discovered files, host-advertised Skills and actually loaded Skills are different evidence levels.
 
