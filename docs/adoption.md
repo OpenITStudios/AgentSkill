@@ -18,7 +18,7 @@ Do not copy a single original `SKILL.md` and call the full bundle installed when
 
 ## GitHub continuity and context recovery adoption
 
-Distribute `.agent-standard/core/commit-continuity-and-recovery.md` byte-identically. New material commits use **NORMAL (Surface + five continuity fields)** or **CRITICAL (Surface + seven continuity fields)**; a **TRIVIAL** subject-only exception is allowed only after an actual safe single-word docs diff has been reviewed. Do not rewrite old history or delete its valid decisions.
+Distribute `.agent-standard/core/commit-continuity-and-recovery.md` byte-identically. Use its current NORMAL/CRITICAL field requirements and preserve any stricter current project or user requirement to record `Surface`. The portable format accepts unrecorded execution identity but must never infer it. A TRIVIAL subject-only exception requires an actual reviewed safe single-word documentation diff without material metadata changes. Do not rewrite old history.
 
 Each repository retains its own branch, active status owner, holds, domain skills, privacy controls and native test policy. For ChatGPT recovery, start with **user topic → exact branch/HEAD → current owner/status/source → targeted history only when decisions or continuity remain uncertain → reconcile proof and permission**. When needed, expand branch-wide metadata through 30 → 50/100 and targeted older Work/path/decision evidence without cutoff. Prior Next is never a grant. No CI/cloud/localtest workaround, automatic rollout or new status database is part of adoption.
 

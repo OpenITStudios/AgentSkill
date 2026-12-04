@@ -572,10 +572,9 @@ async function validateCanonical() {
     const bytes = await readFile(join(ROOT, source));
     ensure(bytes.length > 0, 'empty source: ' + source);
     if (entry.kind === 'skill') {
-      ensure(source.startsWith('skills/core/') && source.endsWith('/SKILL.md'), 'invalid skill source path');
-      ensure(target.startsWith('.agents/skills/') && target.endsWith('/SKILL.md'), 'invalid skill target path');
+      ensure(/^skills\/core\/[a-z0-9]+(?:-[a-z0-9]+)*\/SKILL\.md$/.test(source), 'invalid skill source path');
+      ensure(target === source.replace('skills/core/', '.agents/skills/'), 'skill destination mismatch');
       validateSkill(bytes.toString('utf8'), entry, skills);
-      ensure(target.split('/').at(-2) === source.split('/').at(-2), 'skill destination mismatch');
       skillCount++;
     } else if (entry.kind === 'core') {
       ensure(source.startsWith('.agent-standard/core/') && target === source, 'invalid core policy target');

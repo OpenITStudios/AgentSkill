@@ -49,7 +49,7 @@ function diffInfo(text) {
       entry = { path:m[1], added:[], removed:[], hunks:0, metadata:[] };
       items.push(entry);
     } else if (entry) {
-      if (/^(?:new file mode|deleted file mode|rename (?:from|to)|copy (?:from|to)|Binary files|GIT binary patch)/.test(line)) entry.metadata.push(line);
+      if (/^(?:old mode|new mode|new file mode|deleted file mode|rename (?:from|to)|copy (?:from|to)|Binary files|GIT binary patch)/.test(line)) entry.metadata.push(line);
       else if (line.startsWith('@@ ')) entry.hunks++;
       else if (line.startsWith('+') && !line.startsWith('+++')) entry.added.push(line.slice(1));
       else if (line.startsWith('-') && !line.startsWith('---')) entry.removed.push(line.slice(1));
@@ -59,7 +59,7 @@ function diffInfo(text) {
   if (items.some(x => x.added.length===0 && x.removed.length===0 && x.metadata.length===0)) {
     return { error:'Diff file has no changed hunks or material metadata' };
   }
-  return { files:items, requiresCritical:hasRiskyChangedFiles(items.map(x => ({path:x.path,status:x.metadata.some(m => /^(?:deleted file mode|rename |copy |Binary files|GIT binary patch)/.test(m)) ? 'removed' : 'modified'}))) };
+  return { files:items, requiresCritical:hasRiskyChangedFiles(items.map(x => ({path:x.path,status:x.metadata.some(m => /^(?:old mode|new mode|deleted file mode|rename |copy |Binary files|GIT binary patch)/.test(m)) ? 'removed' : 'modified'}))) };
 }
 
 function distanceAtMostTwo(a, b) {

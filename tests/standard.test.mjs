@@ -344,6 +344,24 @@ test('validator rejects a missing activation route owner', async () => {
   }
 });
 
+test('validator rejects a misplaced portable Skill despite a matching Skill ID', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'oits-skill-destination-'));
+  const snapshot = join(parent, 'snapshot');
+  try {
+    await cp(ROOT, snapshot, { recursive: true, filter: file => !file.includes('node_modules') && !file.includes('.git') });
+    const file = join(snapshot, 'registry/standard.manifest.json');
+    const manifest = JSON.parse(await readFile(file, 'utf8'));
+    const skill = manifest.entries.find(e => e.kind === 'skill');
+    skill.target = skill.target.replace('.agents/skills/', '.agents/skills/extra/');
+    await writeFile(file, JSON.stringify(manifest));
+    const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
+    assert.notEqual(bad.status, 0);
+    assert.match(bad.stderr, /skill destination mismatch/);
+  } finally {
+    await rm(parent, { recursive: true, force: true });
+  }
+});
+
 test('validator rejects vague Skill discovery metadata', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'oits-skill-discovery-'));
   const snapshot = join(parent, 'snapshot');
@@ -1109,6 +1127,27 @@ test('v2 trivial blocks code source, multi-line changes and policy wording', asy
   } finally {await rm(parent,{recursive:true,force:true});}
 });
 
+
+test('a documentation typo with a file mode change is not trivial', () => {
+  const subject = 'docs(readme): correct misspelled heading';
+  const patch = [
+    'diff --git a/README.md b/README.md',
+    'old mode 100644','new mode 100755','index 1111111..2222222',
+    '--- a/README.md','+++ b/README.md','@@ -1 +1 @@',
+    '-# Headng','+# Heading'
+  ].join('\n');
+  assert.match(assessCommitMessage(subject, { tier: 'trivial', diffText: patch }).errors.join(' '), /TRIVIAL REQUIRES DIFF/);
+  const normal = [
+    'docs(readme): correct misspelled heading','',
+    'Surface: CHATGPT_GITHUB',
+    'Goal: Correct the spelling without changing file permissions.',
+    'Work: readme-typo — review the provided patch.',
+    'State: ACTIVE; SOURCE_INTEGRATION.','Proof: SOURCE_REVIEWED.','Next: Review file mode change.'
+  ].join('\n');
+  const modeFreePatch = patch.replace('old mode 100644\nnew mode 100755\n', '');
+  assert.deepEqual(assessCommitMessage(normal, { tier: 'normal', diffText: modeFreePatch }).errors, []);
+  assert.match(assessCommitMessage(normal, { tier: 'normal', diffText: patch }).errors.join(' '), /DIFF RISK/);
+});
 
 test('v2 rejects an empty diff header rather than treating it as verified scope', async () => {
   const parent=await mkdtemp(join(tmpdir(),'oits-empty-patch-v2-'));
