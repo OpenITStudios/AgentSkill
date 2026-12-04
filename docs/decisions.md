@@ -147,3 +147,26 @@ The following publisher repositories and files were inspected at pinned revision
 | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/6bebbb93e759b849b259e86804f1b281aacd3ddc/.claude/skills/ui-ux-pro-max/SKILL.md) | MIT, root LICENSE | Design knowledge and stack fit as optional research; no Python/search/database installation or mandatory design-system generation. Existing registry pin unchanged. |
 
 Additional conceptual references from the preceding research: [NN/g usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [complex applications](https://www.nngroup.com/articles/usability-heuristics-complex-applications/), [Apple macOS HIG](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), [Microsoft design basics](https://learn.microsoft.com/en-us/windows/apps/design/basics/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [ARIA patterns](https://www.w3.org/WAI/ARIA/apg/patterns/), [Google People + AI Guidebook](https://pair.withgoogle.com/guidebook-v2/). Use platform conventions, usability and applicable accessibility criteria without treating links as installed capabilities or implying conformance. No exhaustive source/license audit, copied assets, benchmark or fresh host observation is claimed.
+
+## ADR-034: Operational UI judgment — adaptive source refinement
+
+Baseline: `cbad32fadd7625c4378624755d44c99f55efce2c`, Design-owned UI reference. Goal: turn broad quality advice into concrete decisions without more Skills, duplicated rules or mandatory artifacts. Preserve all ADR-033 acceptance, local ownership, conditional loading, proof/permission gates and existing cases. No actual UI generation or host trial.
+
+| Source review round | Finding and candidate decision |
+| --- | --- |
+| Explore | Existing task-fit advice lacks a decision aid for command scope, record comparison and constrained work regions. Consider a comprehensive pattern catalog, external Skill stacking and compact task-to-pattern guidance. Retain compact guidance: the other options add loading/maintenance cost without evidence of additional benefit. |
+| Refine | Review desktop/editor, data browser, form and AI automation scenarios against official platform/component guidance. Add scoped actions, stable responsive regions, actionable recovery and real asynchronous effect identity; retain existing typography, color, motion and identity controls. |
+| Challenge | Examine keyboard selection/focus, competing visual directions, held native checks and mismatched comparison fixtures. Add explicit evidence mapping and matched task/state comparison; no generic score, forced redesign or extra review. Preserve existing proof ceiling. |
+
+Reviewed additional original conceptual sources (public pages/abstracts, accessed 2026-12-05; no copied text, images, code, datasets or installed dependency):
+- [GNOME adaptive design](https://developer.gnome.org/hig/guidelines/adaptive.html) and [navigation](https://developer.gnome.org/hig/guidelines/navigation.html): constrained-first layout, preserve task through resizing.
+- [VS Code UX overview](https://code.visualstudio.com/api/ux-guidelines/overview) and [sidebars](https://code.visualstudio.com/api/ux-guidelines/sidebars): context-scoped controls and avoid redundant views, not an imposed IDE shell.
+- [Adobe Spectrum spacing](https://spectrum.adobe.com/page/spacing) and [NN/g visual principles](https://www.nngroup.com/articles/principles-visual-design/): relational spacing and whole-view hierarchy.
+- [Carbon data table guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines): comparison, selection-scoped actions and overflow.
+- [GOV.UK error summary](https://design-system.service.gov.uk/components/error-summary/) and [W3C keyboard interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/): actionable recovery and focus/selection distinction; adapt to actual patterns, not prescribed framework.
+- [Microsoft HAX guidelines](https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/) and [Google PAIR mental models](https://pair.withgoogle.com/guidebook-v2/chapter/mental-models/): capability expectations, feedback, correction and control.
+- [Svelte compiler warnings](https://svelte.dev/docs/svelte/compiler-warnings): semantic and reactive correctness, conditional on actual stack.
+- [Design Council framework](https://www.designcouncil.org.uk/resources/framework-for-innovation/): divergent/convergent design decisions, within existing Harness only.
+- [DesignBench](https://arxiv.org/abs/2506.06251) and [Design Theater](https://arxiv.org/abs/2607.22928): separate generation/edit/repair and verify actual implementation instead of rationale. Research abstracts are not validation of this Skill or desktop UX.
+
+Decision: use one refined reference, no new files, workflow, mandatory artifact or dependency; add only five distinct normative contrasts. Stop further speculative instruction expansion when remaining comparisons require actual host/output evidence. Source review and scenario analysis are not independent experiments; token savings, aesthetic quality and usability gains remain NOT_MEASURED. Behavioral adoption and consumer rollout remain separate.

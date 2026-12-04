@@ -165,3 +165,7 @@ When reusing older cases, retain the task, acceptance, safety and proof requirem
 ## UI/UX judgment and visual craft (GOV-351–GOV-356)
 
 Reuse GOV-105, GOV-256, GOV-325–GOV-326, GOV-331, GOV-335–GOV-336 and GOV-342 for existing visual evidence, permission, conditional reference, owner collision and comparison boundaries. The six additional cases contrast desktop product UI with marketing, mixed implementation, abstention, unavailable reference/native proof and context-sensitive critique. Compare matched actual artifacts/tasks and affected states, required access/preservation, human corrections and measured cost using the existing evaluator. Do not score a source-only mockup as native acceptance or invent a visual-quality improvement percentage. Normative cases and package regressions are authored, not executed.
+
+## UI/UX operational judgment (GOV-357–GOV-361)
+
+Compare the pinned prior UI reference against the candidate using the existing UI cases plus five new contrasts: constrained workspace/overflow, component and command scope, asynchronous effect truth, keyboard focus versus selection, and matched implementation evidence. Use comparable tasks, content, viewport, host/model and permissions; keep development cases separate from held-out observations. Record concrete required-check regressions, accepted outcomes, human corrections and observed cost. A rationale or source-level scenario review is not executed design or usability evidence. No new runner or model results.
