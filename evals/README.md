@@ -205,3 +205,7 @@ Use the existing preview cases with a cold chat and an authorized stored source 
 ## Repository-specific source of truth (GOV-387)
 
 Challenge cross-application substitution when two projects share an architecture or similar preview filenames. Resolve the active repository/ref and its UI owner, obtain source through the authorized connection, and reuse only matching inputs. A package is a transport copy, not an independent authority. Normative case only; host trials remain unexecuted.
+
+## UI/UX preservation during implementation (GOV-388–GOV-392)
+
+Evaluate established UI as a default preservation requirement across owners, not a prohibition on necessary frontend wiring. Cover backend-only work, approval for indispensable unapproved visible changes, existing control integration, indirect visual effects, and bounded authorized UI repair. Inspect actual affected diff; no independent model trials are claimed.

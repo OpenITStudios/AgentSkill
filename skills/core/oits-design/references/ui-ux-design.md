@@ -1,6 +1,6 @@
 # UI/UX — Product Judgment and Visual Craft
 
-Read for substantial UI design, implementation or critique when local procedures are insufficient. Use the same acceptance contract and methods; this is Design-owned guidance, not a second Skill, prescribed style, installer or workflow. Do not load it for backend work, unrelated game/asset design or a settled bounded change. Consult relevant sections; no separate artifact or repeated full critique for small corrections.
+Read for substantial UI design, implementation or critique when local procedures are insufficient. Apply the SOP's UI/UX preservation gate first: this guidance does not authorize unrequested additions, restyling or changes to an established interface, including during technical implementation. Work only within authorized UI scope; propose any necessary unapproved visible change rather than implementing it. Use the same acceptance contract and methods; this is Design-owned guidance, not a second Skill, prescribed style, installer or workflow. Do not load it for backend work, unrelated game/asset design or a settled bounded change. Consult relevant sections; no separate artifact or repeated full critique for small corrections.
 
 ## Choose the appropriate interface
 
