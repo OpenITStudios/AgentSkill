@@ -212,3 +212,21 @@ Artifact identities from the conversation's synthetic review (SHA-256; not bundl
 | Challenge | Bounds do not prove operability; content can be scrollable, clipped, covered or disabled. A held native renderer cannot be replaced by a mockup. | Preserve distinct visual/interaction evidence, equivalent conditions, prior admissible candidate and SOP completion; no forced renderer or extra review pass. |
 
 Decision: reuse the existing reference path and scope, preserve all prior normative cases and add three distinct contrasts. No copied external assets, new dependencies, CI, version change or rollout. Source integration is not evidence of Skill activation, user usability, native application quality or measured cost-to-accepted-result. A later separately authorized host comparison must hold inputs, starting source, model/config, permissions and evaluator fixed and measure outcomes and full costs; do not label the synthetic concepts as baseline/candidate agent runs.
+
+## ADR-037: Efficient engineering — simpler engines and Rust decisions
+
+Baseline: `abc359f4cfd26420643f3cd840dbf47057bf3867`. Goal: improve product quality and resource efficiency without expanding mandatory development procedure. The current Developing and engineering owners already cover simplicity and preservation but lack workload-specific implementation choices.
+
+| Source review | Decision |
+| --- | --- |
+| Explore | Compare a generic rule expansion, a separate Rust Skill and one conditional Developing reference. Retain the last: shared guidance stays short, supports non-Rust stacks and avoids a second workflow. |
+| Refine | Prioritize eliminating work, direct execution, suitable data structures, bounded resource lifetimes and idiomatic Rust. Reuse the existing Adaptive Optimization rounds and contract-derived checks. |
+| Challenge | A cache or index can cost more than a small scan; async can add overhead; retained capacity can increase memory; compiler tuning can trade size for speed or compatibility. Preserve correctness, freshness, UI and safety, compare matched workload evidence, and stop without extra iteration when no material decision remains. |
+
+Reviewed public publisher sources (2026-12-05; conceptual adaptations, not copied code or installed Skills):
+- [Rust Performance Book: allocations](https://nnethercote.github.io/perf-book/heap-allocations.html) and [benchmarking](https://nnethercote.github.io/perf-book/benchmarking.html): allocation-aware design and representative equivalent workloads.
+- [Rust standard collections](https://doc.rust-lang.org/std/collections/index.html), [Cargo profiles](https://doc.rust-lang.org/cargo/reference/profiles.html), [Tokio tutorial](https://tokio.rs/tokio/tutorial) and [channels](https://tokio.rs/tokio/tutorial/channels): workload-appropriate types, build trade-offs, sync/async selection and queue limits.
+- [rust-analyzer architecture](https://rust-analyzer.github.io/book/contributing/architecture.html), [ripgrep author benchmark](https://burntsushi.net/ripgrep/) and [TigerBeetle architecture](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/ARCHITECTURE.md): derived-state processing, workload-specific comparisons and predictable resource ownership. Do not mandate Salsa, memory mapping, static allocation or single-threaded design across projects.
+- [SQLite testing](https://www.sqlite.org/testing.html), [Google engineering review](https://google.github.io/eng-practices/review/reviewer/looking-for.html), [Abseil performance hints](https://abseil.io/fast/hints.html) and [Brendan Gregg methodology](https://www.brendangregg.com/methodology.html): failure coverage, avoid needless complexity, reduce work and diagnose measurable costs.
+
+Keep two primary Skills, three methods, existing root rules, local domain precedence, proof gates and release version. Register one flat reference and extend the existing exact-inventory regression. Preserve all 392 prior normative cases and add GOV-393–GOV-397 for distinct trade-offs. Source review is not a product benchmark, repository test execution, independent model trial or proof of downstream adoption. No automatic rollout or new executor.

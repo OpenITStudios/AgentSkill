@@ -377,7 +377,8 @@ test('shared reference inventory rejects omitted, unlinked and misplaced files',
     assert.deepEqual(refs.map(e => e.source).sort(), [
       'skills/core/oits-design/references/ui-ux-design.md',
       'skills/core/oits-design/references/ui-ux-preview.md',
-      'skills/core/oits-developing/references/api-reference.md'
+      'skills/core/oits-developing/references/api-reference.md',
+      'skills/core/oits-developing/references/efficient-engineering.md'
     ]);
     const validate = () => spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
     for (const ref of refs) {
