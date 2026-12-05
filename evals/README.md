@@ -189,3 +189,7 @@ Reuse the existing communication and workflow cases, especially GOV-067–GOV-08
 ## Source-grounded UI preview (GOV-373–GOV-380)
 
 Reuse GOV-308, GOV-355 and GOV-366–GOV-368. Eight additional normative contrasts cover explicit preview routing, concept/domain abstention, implementation ownership, artifact-first reuse, mismatched state and coverage, compiler-host isolation and private transfer, offline delivery versus observed fidelity, and bounded recovery with required control preservation. Compare equal requested coverage, state, viewport, theme, scale and relevant render environment; record actual source/exporter/fixture identities, observed artifact and presentation separately. Reuse the existing Adaptive Optimization and evaluation procedure for repeated independent host trials when authorized. These cases are authored, not executed; no preview, runner or behavioral gain is claimed.
+
+## Historical preview availability (GOV-381–GOV-384)
+
+Extend GOV-376–GOV-379 with four normative contrasts: accepted historical artifact fallback, verified equivalent inputs across revisions with origin preserved, coherent prior source rendering, and strict latest/full acceptance that cannot be relabeled. Compare actual requested and origin identities and accepted coverage; unavailable source or toolchain does not automatically block a useful permitted historical preview. Keep source transfer, actual rendering, observed fidelity and measured costs separate. No model trials executed.
