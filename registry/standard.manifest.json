@@ -95,6 +95,11 @@
       "kind": "core"
     },
     {
+      "source": ".agent-standard/core/google-docs-formatting.md",
+      "target": ".agent-standard/core/google-docs-formatting.md",
+      "kind": "core"
+    },
+    {
       "source": "registry/methods.json",
       "target": ".agent-standard/methods.json",
       "kind": "method_registry"
