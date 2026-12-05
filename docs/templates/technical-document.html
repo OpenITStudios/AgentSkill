@@ -37,10 +37,11 @@ a:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3
 .kicker { color: var(--muted); font-size: .8125rem; font-weight: 550; }
 .hero { padding: 32px 0 24px; }
 .eyebrow { color: var(--accent); font-size: .8125rem; font-weight: 700; letter-spacing: .065em; text-transform: uppercase; margin: 0 0 8px; }
-h1, h2, h3 { color: var(--heading); line-height: 1.24; font-weight: 700; overflow-wrap: anywhere; }
+h1, h2, h3, h4 { color: var(--heading); line-height: 1.24; font-weight: 700; overflow-wrap: anywhere; }
 h1 { font-size: clamp(1.9rem, 4vw, 2.625rem); letter-spacing: -.045em; margin: 0 0 12px; }
 h2 { font-size: 1.45rem; letter-spacing: -.025em; margin: 0 0 16px; }
 h3 { font-size: 1.125rem; margin: 0 0 8px; }
+h4 { font-size: 1rem; margin: 16px 0 8px; }
 p { max-width: 73ch; margin: 0 0 12px; }
 p:last-child { margin-bottom: 0; }
 .lead { color: var(--muted); font-size: 1.0625rem; max-width: 68ch; }
@@ -75,6 +76,7 @@ p:last-child { margin-bottom: 0; }
 .fact-pair dt { color: var(--heading); font-weight: 700; margin-bottom: 4px; }
 .fact-pair dd { margin: 0; }
 figure { margin: 20px 0; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
 figcaption { font-size: .875rem; color: var(--muted); margin-top: 8px; }
 pre { background: var(--soft); color: var(--heading); border: 1px solid var(--line); padding: 12px 16px; margin: 0; font: .875rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font-family: var(--mono); font-size: .88em; }
@@ -83,7 +85,9 @@ details { border-top: 1px solid var(--line); margin: 16px 0 0; padding-top: 12px
 summary { color: var(--accent); font-weight: 650; cursor: pointer; }
 .details-content { margin-top: 12px; }
 .table-scroll { overflow-x: auto; margin-top: 16px; }
-table { border-collapse: collapse; width: 100%; min-width: 450px; text-align: left; font-size: .9375rem; }
+table { border-collapse: collapse; width: 100%; text-align: left; font-size: .9375rem; }
+/* Opt in only for a table that needs two-dimensional scrolling. */
+.wide-table table { min-width: 450px; }
 caption { text-align: left; color: var(--muted); font-size: .875rem; margin-bottom: 8px; }
 th, td { border-bottom: 1px solid var(--line); padding: 12px; vertical-align: top; }
 th { background: var(--soft); color: var(--heading); font-weight: 700; }
@@ -101,6 +105,8 @@ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
   .flow li + li { border-left: 0; border-top: 1px solid var(--line); }
   .fact-pair { grid-template-columns: 1fr; gap: 12px; }
   .finding-head, .finding-body { padding: 16px; }
+  th, td { padding: 8px; }
+  th:first-child, td:first-child { padding-left: 8px; }
   .doc-section { margin-top: 24px; }
   .doc-section + .doc-section { padding-top: 24px; }
 }
@@ -114,7 +120,7 @@ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
   .doc-section { margin-top: 18px; }
   .doc-section + .doc-section { padding-top: 18px; }
   h1 { font-size: 23pt; }
-  h2, h3, caption, .finding-head { break-after: avoid; }
+  h2, h3, h4, caption, .finding-head { break-after: avoid; }
   p, li { orphans: 3; widows: 3; }
   .note, .meta, .flow li, .fact-pair > div, figure, tr { break-inside: avoid; }
   .flow { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -122,7 +128,7 @@ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
   .meta { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .fact-pair { grid-template-columns: 1fr 1fr; }
   .table-scroll { overflow: visible; }
-  table { min-width: 0; }
+  table, .wide-table table { min-width: 0; }
   thead { display: table-header-group; }
   details:not([open]) > .details-content { display: block !important; content-visibility: visible !important; }
   details::details-content { content-visibility: visible; display: block; }
@@ -136,7 +142,7 @@ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
 <a class="skip" href="#content">Skip to content</a>
 <main class="document" id="content">
   <header>
-    <div class="masthead"><span class="brand">OpenITStudios</span><span class="kicker">Technical documentation · Reference draft</span></div>
+    <div class="masthead"><span class="brand">OpenITStudios</span><span class="kicker">Technical documentation · Visual reference</span></div>
     <div class="hero">
       <p class="eyebrow">Technical review</p>
       <h1>Capture Point — Technical Review</h1>
@@ -176,26 +182,26 @@ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
           <div><dt>Example failure</dt><dd>Progress remains at its previous value after the reset.</dd></div>
         </dl>
         <figure aria-labelledby="evidence-caption">
-          <pre><code>Before retry     progress = 40%
-After retry      progress = 40%   (example failure)
-Required state   progress =  0%</code></pre>
-          <figcaption id="evidence-caption">Figure 1. Synthetic state trace, not recorded runtime evidence.</figcaption>
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22210%22%20viewBox%3D%220%200%20720%20210%22%3E%3Crect%20width%3D%22720%22%20height%3D%22210%22%20fill%3D%22%23f5f8fa%22%2F%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20fill%3D%22%2317334d%22%3E%3Ctext%20x%3D%2224%22%20y%3D%2234%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%3EILLUSTRATIVE%20INTERFACE%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%2265%22%20font-size%3D%2218%22%20font-weight%3D%22bold%22%3EBefore%20retry%3C%2Ftext%3E%3Crect%20x%3D%2224%22%20y%3D%2280%22%20width%3D%22672%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%23dce3ea%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2280%22%20width%3D%22268.8%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%23245e89%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22123%22%20font-size%3D%2216%22%3E40%25%20capture%20progress%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22153%22%20font-size%3D%2218%22%20font-weight%3D%22bold%22%3EAfter%20retry%20%E2%80%94%20hypothetical%20failure%3C%2Ftext%3E%3Crect%20x%3D%2224%22%20y%3D%22166%22%20width%3D%22672%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%23dce3ea%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%22166%22%20width%3D%22268.8%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22%23805016%22%2F%3E%3Ctext%20x%3D%22310%22%20y%3D%22183%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%3E40%25%20(expected%200%25)%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="720" height="210" alt="Illustration: capture progress remains at 40% after retry; the expected value is zero.">
+          <figcaption id="evidence-caption">Figure 1. Synthetic interface illustration, not a captured screenshot or runtime evidence.</figcaption>
         </figure>
         <p><strong>Impact:</strong> Inconsistent progression between attempts.</p>
-        <details><summary>Technical detail — example investigation</summary><div class="details-content"><p>Inspect the reset owner and the lifecycle of the progress state. A retained value is one possible cause; the actual cause would require source or runtime evidence.</p></div></details>
+        <h4>Retest procedure</h4>
+        <ol class="steps"><li>Start a new attempt and complete the prerequisite objective.</li><li>Begin capturing, then trigger the normal retry condition before capture completes.</li><li>Confirm that the new attempt starts at zero capture progress.</li></ol>
+        <details><summary>Technical detail — example investigation</summary><div class="details-content"><p>Inspect the reset owner and the lifecycle of the progress state. A retained value is one possible cause; the actual cause would require source or runtime evidence.</p><pre><code>progress = 40%  (before retry)
+progress =  0%  (required reset state)</code></pre></div></details>
       </div>
     </article>
   </section>
   <section class="doc-section" id="verification" aria-labelledby="verification-title">
     <h2 id="verification-title"><span class="section-number">04</span>Verification</h2>
-    <h3>Retest procedure</h3>
-    <ol class="steps"><li>Start a new attempt and complete the prerequisite objective.</li><li>Begin capturing, then trigger the normal retry condition before capture completes.</li><li>Confirm that the new attempt starts at zero capture progress.</li></ol>
-    <div class="table-scroll" role="region" aria-label="Verification criteria" tabindex="0">
+    <p>Use the <a href="#example-01">finding's retest procedure</a> for retry behavior. Check the other acceptance conditions as applicable.</p>
+    <div class="table-scroll">
       <table><caption>Acceptance criteria for the illustrative scenario</caption><thead><tr><th scope="col">Check</th><th scope="col">Required result</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Initial lock</th><td>Capture is unavailable before objective completion.</td><td class="status">Not executed</td></tr><tr><th scope="row">Retry reset</th><td>Capture progress starts at zero.</td><td class="status">Not executed</td></tr><tr><th scope="row">Completion</th><td>The next stage opens after a valid capture.</td><td class="status">Not executed</td></tr></tbody></table>
     </div>
     <aside class="note warning" aria-label="Verification limit"><p><strong>Acceptance limit.</strong> No gameplay or source validation is claimed. The example remains illustrative until tested against a real artifact.</p></aside>
   </section>
-  <footer><span>OpenITStudios · Technical Document Reference</span><span>Prototype · Not an approved project template</span></footer>
+  <footer><span>OpenITStudios · Technical Document Reference</span><span>Illustrative example · Not a project template</span></footer>
 </main>
 </body>
 </html>

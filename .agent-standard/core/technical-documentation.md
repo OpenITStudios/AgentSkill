@@ -10,11 +10,26 @@ Preserve applicable project-owned content schemas, approved templates, renderers
 
 Before drafting, identify the reader, the task or decision they must complete, the required format/language, authoritative inputs, material unknowns and the expected outcome. Put purpose and decision-critical information first, then the explanation needed to act, then supporting technical detail. Do not force a cover, dashboard, summary, table of contents, appendix or empty section onto a short document.
 
-- Use concise active sentences, one main idea per paragraph and consistent terms. Define unfamiliar terms at first use; preserve exact identifiers, versions, units and commands. Use English for new repository technical artifacts unless the approved audience or artifact language requires otherwise; set the actual document language.
+- Follow the existing [communication standard](user-facing-communication.md) and the central Technical English Convention (`docs/standards/technical-english-convention.md`). Use ASD-STE100 clarity principles (adapted, not certified) and ISO 24495-1 plain language: readers must find, understand and use relevant information. Use English for new repository technical artifacts unless the authorized audience or artifact language requires otherwise; set the actual document language. Preserve existing localized content, quotations, exact identifiers, versions, units and commands.
 - Make headings informative, use ordered steps for sequential actions, tables for comparable structured values, and diagrams only when they clarify relationships. Keep paragraphs comfortably narrow; do not shrink text to fit a fixed page or card.
 - Define each rule or fact once at its semantic owner; refer back where necessary. A short overview may summarize a detail without repeating its full content. Preserve every material requirement, condition, exception and evidence limitation under the existing evidence policy.
 - Keep evidence adjacent to the finding, requirement or explanation it supports. Use descriptive captions, stable identifiers and durable source references. Distinguish observed, inferred, proposed, illustrative and unverified content. Never turn missing execution into PASS or a hypothesis into a confirmed cause.
 - Separate reader actions and outcomes from internal implementation details. Disclose optional detail when helpful, but never hide required actions, risks, proof limits or acceptance criteria behind a disclosure.
+
+## Technical writing
+
+- Use familiar, concrete words and active voice when the actor matters. Prefer one main idea per sentence or paragraph; split long chains of conditions without losing their meaning. Use the same term for the same concept. Define unfamiliar terms once; do not replace established technical names with vague synonyms.
+- State what happens, under which condition, and what the reader must do or verify. Use an imperative for instructions, `must` for obligations, `should` for recommendations, and `may` for permitted options. Do not change the force of an approved requirement or turn a possibility into a fact.
+- Prefer specific headings and explicit quantities, units, conditions and actors. Avoid vague references such as "this issue" when several issues are possible. Use a clear antecedent, or repeat the exact term where necessary for understanding.
+- Remove filler, duplicated explanations, unnecessary introductions and unsupported adjectives. Preserve exceptions, uncertainty and failure behavior. Do not impose an arbitrary sentence length or word count.
+
+| Avoid | Prefer (illustrative only) |
+| --- | --- |
+| The system should function properly. | Reset capture progress to zero when a retry begins. |
+| An issue was identified in the mechanism. | Capture progress does not reset after retry. |
+| Further investigation may be necessary. | The root cause is not confirmed. |
+
+Use the shorter wording only when it preserves the established evidence and requirement strength. The second example assumes an observed failure; use conditional wording for a hypothesis.
 
 ## Adaptive information structure
 
@@ -30,11 +45,13 @@ Choose only the sections needed by the reader; the sequence is a default, not a 
 | Progress report | Current status → completed → remaining/blockers → next action |
 | Research report | Question → findings → comparison/trade-offs → conclusion → sources/limits |
 
-For repeated findings, keep each finding self-contained. Do not separate screenshots or reproduction evidence from its finding merely to produce a visually uniform report. For complex documents, use internal navigation and stable section anchors rather than duplicating content. Group content by reader task, not by the order in which the agent collected it.
+Group content by reader task, not by the order in which the agent collected it: context → main information → supporting detail → action or decision, where applicable. The document must be understandable without prior chat. Include only applicable identity, scope, revision, status and source facts; do not invent missing metadata.
+
+For repeated findings, keep each finding self-contained: identity, problem and impact, expected versus observed behavior or explicit proof limit, nearby evidence, and the applicable action or retest. Include prerequisites and outcomes in a procedure. A reader may follow a clear reference to a shared rule; do not copy the full rule into each finding. Do not separate screenshots or reproduction evidence merely for visual uniformity. Use internal navigation and stable section anchors when length warrants it. Order peer findings by decision relevance or verified severity, not arbitrary discovery order.
 
 ## Visual baseline — Modern Technical Editorial
 
-Use a document-first layout: calm, neutral, legible and restrained. The central visual example is `docs/templates/technical-document.html` in [M-AgentSkill](https://github.com/OpenITStudios/M-AgentSkill). It is an illustrative reference, not a project schema or renderer. The following baseline is usable even when that example is inaccessible. Follow the example's character; adapt layout to real content and approved local contracts.
+Use a document-first layout: calm, neutral, legible and restrained. The central visual example is `docs/templates/technical-document.html` in [M-AgentSkill](https://github.com/OpenITStudios/M-AgentSkill). Use the exact canonical source revision for the current standard (the pinned repository HEAD, or the source commit in a verified adoption lock). Fetch that path at the commit rather than using an unrelated project template or unpinned screenshot. It is an illustrative reference, not a project schema or renderer. Reuse its CSS tokens and relevant component patterns; preserve the approved local contract when one exists. If the exact reference is inaccessible, use the portable baseline below and mark reference parity unverified. Do not claim that the example was loaded or matched.
 
 | Element | Baseline for new standalone HTML |
 | --- | --- |
@@ -43,14 +60,30 @@ Use a document-first layout: calm, neutral, legible and restrained. The central 
 | Accent and borders | `#245e89`; subtle borders `#dce3ea`; quiet surface `#f5f8fa` |
 | Typography | Native system sans-serif; monospace only for code, paths and logs |
 | Body | 16px / 1.6 as default; 15–16px / 1.5–1.65 for practical adaptations |
-| Hierarchy | Clearly distinct title, section and subsection levels; no decorative oversized headings |
+| Hierarchy | Title 1.9–2.625rem (responsive); section 1.45rem; subsection 1.125rem; caption 0.875rem; secondary metadata 0.8125–0.9375rem. Use relative sizes and clear weight/spacing; no decorative oversized headings. |
 | Reading measure | Aim for 65–80 characters per line in prose; allow wider tables and diagrams |
 | Spacing | 4/8px base; use consistent 4, 8, 12, 16, 24, 32, 48, 64px steps where appropriate |
 | Layout | Natural vertical flow; responsive columns only when they help comparison |
 | Status | Restrained semantic color with visible text; no color-only distinction |
-| Components | Heading, paragraph, list, table, figure, code, note, finding group, optional disclosure and navigation |
+| Components | Use the component selection below; keep typography, semantic color and spacing consistent. |
 
 Use the smallest useful component. Avoid gratuitous gradients, emoji decoration, animations, repeated cards, decorative icon sets, nested containers and dashboard widgets. Do not add interactivity, dark mode, fixed page heights or persistent navigation unless it serves the reader or an approved contract. Avoid fixed-width layouts that clip data or require horizontal scrolling for normal prose.
+
+## Component selection
+
+| Component | Use when it makes the reader's task easier |
+| --- | --- |
+| Heading and paragraph | Explain context or a relationship; use ordinary text by default. |
+| List / ordered steps | Present parallel facts / an actual sequence with expected outcomes. |
+| Table | Compare structured values using distinct headers and explicit units; mark unknown values, not zero. |
+| Flow diagram | Explain a real process or dependency; label decisions and provide a text equivalent. |
+| Figure / caption | Show relevant evidence or an informative illustration next to the related text. |
+| Code / log | Preserve exact commands, paths, syntax or diagnostic evidence in selectable text. |
+| Note / warning | Add a material clarification / risk, limit or required precaution; do not use color alone. |
+| Finding group | Keep a repeated issue and its evidence, impact and action together. |
+| Disclosure / navigation | Reveal optional technical detail / navigate a long document; neither may hide required information. |
+
+Use the fewest components that communicate the meaning. Prefer a sentence to a card or table when comparison is not needed. Do not place the same fact in several visual forms unless a useful summary or accessible equivalent requires it. Keep figures proportional to their relevance; provide a readable caption, informative alt text or nearby equivalent. For real screenshots, identify the affected artifact/revision, relevant state and evidence source when known; label annotations, redactions, synthetic examples and uncertainty. Do not crop away decisive context, fabricate evidence or expose private content. Preserve the original evidence and durable reference when an annotated copy is used.
 
 ## HTML output contract
 
@@ -58,7 +91,7 @@ For a new standalone HTML deliverable without a stronger local format contract:
 
 - Use a single self-contained `.html` file with UTF-8, document title, appropriate `lang`, viewport, inline CSS and embedded required local media. Avoid CDN, remote fonts, tracking, remote scripts and runtime framework dependencies. Ordinary outbound source hyperlinks may remain links; the core document must be readable offline. Do not unnecessarily embed private, oversized or redundant assets.
 - Use semantic HTML: `main`, meaningful heading hierarchy, `section`/`article` where appropriate, ordered/unordered lists, `figure`/`figcaption`, table headers/captions and unique stable IDs. Keep material text in the DOM and logical reading order; no image-only text or canvas-only document. Preserve domain-owned IDs and machine data when required; do not introduce an extra canonical JSON schema solely for HTML.
-- Use meaningful links, appropriate alt text for informative images, keyboard-operable controls and visible focus. Target WCAG 2.2 AA contrast for text (4.5:1 normal, 3:1 large), and relevant non-text contrast/reflow requirements; do not claim conformance without sufficient review. Permit local scrolling of genuine wide tables/code where necessary, not entire-page overflow. Respect user zoom and reduced-motion preferences where relevant.
+- Use meaningful links, appropriate alt text for informative images, keyboard-operable controls and visible focus. Target WCAG 2.2 AA contrast for text (4.5:1 normal, 3:1 large), and relevant non-text contrast/reflow requirements; do not claim conformance without sufficient review. Use responsive images with preserved aspect ratio and a readable alternative for meaningful details. Let ordinary tables wrap; use a labeled, keyboard-accessible local scroll region only for a genuinely wide table or code block. Do not force the whole page to scroll horizontally. Respect user zoom and reduced-motion preferences where relevant; check narrow layouts at 320 CSS px or equivalent zoom for applicable reflow. Allow the WCAG two-dimensional content exception only for content that requires it.
 - Use native HTML disclosures for optional detail where sufficient. No JavaScript by default; approved interactive reports may use the smallest necessary offline script. Preserve canonical facts separately from mutable tester/user state when the local contract requires it.
 - Escape untrusted text and attribute values; restrict untrusted URLs, sanitize any allowed rich markup and avoid executable input. Do not embed secrets or private evidence outside the authorized audience. Do not permit active remote content merely because it appears in a source document.
 - Include print styles when print is a relevant consumer; default to print-friendly A4 for standalone documents. Keep headings with following text, repeat table headers when supported, avoid clipped figures and expose material collapsed details in the print path. Do not force physical page breaks or fixed heights at the expense of meaning. Print-media emulation is not verified pagination.
@@ -66,17 +99,12 @@ For a new standalone HTML deliverable without a stronger local format contract:
 
 ## Quality and completion
 
-Use the existing Understand → Solve → Verify → Close acceptance contract. Apply the following checks proportionately, not as a separate mandatory report or test suite.
+Use the existing Understand → Solve → Verify → Close acceptance contract. Mandatory outcomes are accurate and complete meaning, reader comprehension, consistent terminology and visual identity, accessible and safe delivery, and truthful proof. Adapt the number of sections, layout, components, density, navigation and interaction to the reader and authorized project contract. Review the following checks through three perspectives within Verify, not as separate workflow stages or a new test suite.
 
-| Check | Acceptance |
+| Perspective | Acceptance |
 | --- | --- |
-| Reader task | Purpose and next action/decision are identifiable; material information is not hidden. |
-| Material conservation | Facts, requirements, IDs, units, exceptions and evidence survive the projection; legitimate exclusions are explainable. |
-| Consistency | Terms, hierarchy, component use and visual baseline are consistent with approved local contracts. |
-| Structure | Meaningful heading order, unique IDs, working internal navigation, readable semantic content and useful evidence captions. |
-| Portability/security | Required content is available offline; no unintended network dependency, unsafe interpolation or data disclosure. |
-| Visual/readability | Representative normal and long/dense content remains legible at desktop and narrow widths; no clipping, overlap or broken wrapping. |
-| Print/interaction | Applicable print pagination, disclosures, keyboard controls and local state work as requested. |
-| Proof | Distinguish static review, actual rendered inspection, executed checks, unverified behavior and approved acceptance. |
+| Content review | Facts, requirements, IDs, units, exceptions and evidence survive the projection; exclusions are justified, proof limits are visible, and no unverified claim becomes a fact. |
+| Reader review | The intended reader can find the main answer, understand terms and dependencies, and identify or perform the next action without prior chat; remove filler and needless duplication, not material information. |
+| Output review | Meaningful heading order, unique IDs, working navigation, semantic content, consistent tokens/components and approved local contracts; offline content, safe interpolation and authorized media; normal and long/dense examples at relevant widths (including 320 CSS px), zoom and keyboard; no clipping, overlap or broken wrapping; applicable actual print pagination, disclosures and local state. |
 
-Use the smallest representative artifact and relevant checks that can falsify the claim. Actual visual, browser, print and interaction acceptance require matching observations when claimed; do not infer them from CSS, markup, mockups or unexecuted tests. Follow local holds and do not dispatch CI or demand an unauthorized execution surface. Report missing proof, and stop once the requested artifact is complete at the available evidence level.
+Use the smallest representative artifact and relevant checks that can falsify the claim. Attempt the reader task using the document alone; for material defects, correct the responsible content or presentation owner and repeat affected checks. Stop when acceptance is met or the available proof boundary is reached; no fixed number of passes or cosmetic loop. Actual visual, browser, print and interaction acceptance require matching observations when claimed; do not infer them from CSS, markup, mockups or unexecuted tests. A source-only reader walkthrough is not measured reader comprehension. Follow local holds and do not dispatch CI or demand an unauthorized execution surface. Report missing proof near the affected claim.
