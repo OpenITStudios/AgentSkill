@@ -135,6 +135,11 @@ test('chat-limit recovery preserves checkpoint, origin and permission boundaries
   }
   assert.match(context, /Never describe a chat as safe to delete/);
   assert.match(recovery, /Assume the old chat was deleted and no Project or Memory is available/);
+  assert.match(context, /Known owner: read the relevant original source directly/);
+  assert.match(context, /A new chat without those bytes must read required source again/);
+  for (let i = 402; i <= 406; i++) {
+    assert.ok(cases.some(c => c.id === 'GOV-' + i), 'missing selective-context case GOV-' + i);
+  }
 });
 
 test('chat-limit source guard rejects false persisted checkpoints', async () => {

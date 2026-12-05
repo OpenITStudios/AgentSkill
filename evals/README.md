@@ -213,3 +213,7 @@ Evaluate established UI as a default preservation requirement across owners, not
 ## Standalone ChatGPT repository-only continuity (GOV-398–GOV-401)
 
 Cold start with no prior chat, decision-only checkpoint, no-op when existing source is sufficient, and truthful deletion-risk reporting. Reuse the existing ChatGPT evaluation method with prior-chat context absent in both fixtures. These are normative cases, not executed model results.
+
+## Selective repository context (GOV-402–GOV-406)
+
+Known-owner direct reads, incomplete or wrong-ref discovery, Rust indirect consumers, missing source bytes after chat deletion, and private lossy-digest pressure. Compare against the same pinned source and acceptance using existing host evaluation; measure retrieved context and total cost only with observed counters. These contrasts are normative, not executed results.

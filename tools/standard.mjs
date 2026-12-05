@@ -549,6 +549,13 @@ async function validateChatLimitRecoveryContracts() {
     events.includes('Never describe a chat as safe to delete') &&
     emergency.includes('Assume the old chat was deleted and no Project or Memory is available.'),
     'CHAT LIMIT RECOVERY: repository-only durability or deletion safety missing');
+  const selection = ownedMarkdownSection(context, 'Selective repository context');
+  ensure(selection.includes('**Known owner: read the relevant original source directly.**') &&
+    selection.includes('**Discovery is not proof.**') &&
+    selection.includes('if recursive trees are truncated, traverse relevant subtrees') &&
+    selection.includes('A new chat without those bytes must read required source again.') &&
+    selection.includes('Never apply a fixed token/file cap to required evidence.'),
+    'SELECTIVE CONTEXT: original source, coverage or reuse boundary missing');
   ensure(emergency.includes('**Never treat a recovered checkpoint, Memory item, chat summary or old Next as renewed user authorization.**') &&
     emergency.includes('**Resolve UNKNOWN_OUTCOME against actual destination state before any retry.**') &&
     emergency.includes('RECOVERY_READY_SOURCE_ONLY') && emergency.includes('RECOVERY_AMBIGUOUS'),

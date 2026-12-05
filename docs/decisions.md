@@ -230,3 +230,15 @@ Reviewed public publisher sources (2026-12-05; conceptual adaptations, not copie
 - [SQLite testing](https://www.sqlite.org/testing.html), [Google engineering review](https://google.github.io/eng-practices/review/reviewer/looking-for.html), [Abseil performance hints](https://abseil.io/fast/hints.html) and [Brendan Gregg methodology](https://www.brendangregg.com/methodology.html): failure coverage, avoid needless complexity, reduce work and diagnose measurable costs.
 
 Keep two primary Skills, three methods, existing root rules, local domain precedence, proof gates and release version. Register one flat reference and extend the existing exact-inventory regression. Preserve all 392 prior normative cases and add GOV-393–GOV-397 for distinct trade-offs. Source review is not a product benchmark, repository test execution, independent model trial or proof of downstream adoption. No automatic rollout or new executor.
+
+## ADR-038: Selective repository context without an indexing engine
+
+Baseline: `8dbfa1384631d333dca3aa2087a2c26c6dd13678`. Goal: reduce unnecessary source retrieval and context while preserving correct owner, contracts, consumers, acceptance and repository-only continuity. User approved selective source context, not installing external tools.
+
+Reviewed public original documentation (2026-12-05; reference patterns only):
+- [Aider repository map](https://aider.chat/docs/repomap.html): relevance-ranked structural discovery; reuse the bounded source map already in engineering, not a graph-ranking engine or fixed map budget.
+- [Repomix configuration](https://repomix.com/guide/configuration) and [Gitingest README](https://github.com/coderamp-labs/gitingest/blob/main/README.md): selective inclusion and digest/structure separation; compressed bodies are insufficient for implementation and private-source transfer requires authority. No external service or token exchange.
+- [rust-analyzer architecture](https://rust-analyzer.github.io/book/contributing/architecture.html): demand-driven, incremental derivation; adopt selective revalidation conceptually, not Salsa or a semantic analyzer dependency. Source-only GitHub inspection does not establish macro expansion, cfg resolution or compiler behavior.
+- [GitHub REST Git trees](https://docs.github.com/en/rest/git/trees): tree metadata and explicit truncation; use relevant subtrees rather than assume completeness.
+
+Decision: compare full dumps, persistent semantic indexes, and selective reads using existing tools. Retain direct reads for known owners and progressive discovery only on uncertainty; exact source, revision and affected consumer gates remain mandatory. Full scoped reads are preferable when repeated fragments cost more or omit control flow. Preserve useful context and checkpoint pointers; do not treat a digest, search result or hash as loaded source. Keep current workflows, two Skills, three methods, 27 manifest entries and version; add GOV-402–GOV-406. Source review only; actual context savings, tool costs, model behavior and downstream adoption remain NOT_MEASURED. No runtime, external service, new files or rollout.

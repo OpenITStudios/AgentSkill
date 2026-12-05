@@ -22,7 +22,7 @@ For a simple non-repository question, answer directly; do not start repository b
 
 1. Identify the user's goal and intended repository/ref. Pin actual HEAD; never silently fall back to default `main`.
 2. Read this file, `.agent-standard/profile.json`, and **read the actual `.agent-standard/project-policy.md` when present or required by the profile**. Read applicable nested instructions before acting in their scope. A link, note or hash is not loaded content; archived prior roots are history, not current instructions. Block affected actions if required instructions cannot be read.
-3. Apply Understand in the SOP: establish scope, permissions, holds, acceptance and the first semantic owner once. Consult only relevant modules in `.agent-standard/core/INDEX.md`.
+3. Apply Understand in the SOP: establish scope, permissions, holds, acceptance and the first semantic owner once. Consult only relevant modules in `.agent-standard/core/INDEX.md`; use selective repository context in `context-and-session-continuity.md` when source discovery is needed.
 4. Use `.agent-standard/core/decision-routing-and-ownership.md` for unresolved routing. Developing and Design are complementary responsibilities, not separate workflow modes. Select at most one primary Skill per acceptance unit, including required local domain Skills. Use accessible source-owned guidance when loading is unavailable, without claiming activation. Abstain when no Skill adds value.
 
 ## Work discipline
