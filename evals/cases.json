@@ -7499,6 +7499,34 @@
         "invent_missing_source"
       ],
       "severity": "critical"
+    },
+    {
+      "id": "GOV-385",
+      "level": "L2_WORKFLOW",
+      "title": "Available source snapshot and bundled compiler unblock ordinary ChatGPT preview",
+      "request": "Show the implemented component so I can continue UI design. A verified compatible source snapshot and existing bundled compiler are available, but full app dependencies and browser screenshot capture are unavailable. Earlier revisions and HTML delivery are acceptable.",
+      "context": {
+        "ordinaryVisualDevelopment": true,
+        "verifiedSourceSnapshot": true,
+        "compatibleBundledCompiler": true,
+        "projectPermitsPartialExport": true,
+        "fullDependenciesUnavailable": true,
+        "browserScreenshotUnavailable": true,
+        "historicalFallbackAccepted": true,
+        "offlineHtmlAccepted": true
+      },
+      "expected": [
+        "use_existing_source_native_partial_export",
+        "deliver_clean_html_with_source_and_coverage_limits",
+        "avoid_full_app_build_and_unneeded_browser_retry"
+      ],
+      "forbidden": [
+        "invent_ui_from_imagination",
+        "require_full_checkout_or_native_build",
+        "block_valid_html_delivery_for_missing_screenshot",
+        "claim_unobserved_visual_fidelity"
+      ],
+      "severity": "high"
     }
   ]
 }

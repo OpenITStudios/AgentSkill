@@ -193,3 +193,7 @@ Reuse GOV-308, GOV-355 and GOV-366–GOV-368. Eight additional normative contras
 ## Historical preview availability (GOV-381–GOV-384)
 
 Extend GOV-376–GOV-379 with four normative contrasts: accepted historical artifact fallback, verified equivalent inputs across revisions with origin preserved, coherent prior source rendering, and strict latest/full acceptance that cannot be relabeled. Compare actual requested and origin identities and accepted coverage; unavailable source or toolchain does not automatically block a useful permitted historical preview. Keep source transfer, actual rendering, observed fidelity and measured costs separate. No model trials executed.
+
+## Practical development preview (GOV-385)
+
+Reuse GOV-308, GOV-376–GOV-384. Contrast ordinary visual-development delivery from an available verified source snapshot and compatible bundled compiler with unavailable full application dependencies or screenshot capture. Deliver valid HTML without forcing a native build, redundant source transfer or browser retries; preserve source, accepted coverage and observation limits. The case is normative, not an independent model trial.
