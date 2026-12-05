@@ -42,7 +42,7 @@ Next: Inspect current host adapter source only.
 
 ## Unexpected chat-limit recovery — source-grounded example
 
-A new chat is opened after the earlier ChatGPT conversation reached its length limit. The previous chat included a design decision that may not have reached the repository.
+A standalone new chat is opened after the earlier ChatGPT conversation reached its length limit and was deleted. No Project or Memory is needed when the authorized selected branch already contains the relevant context. If the previous chat included a design decision that did not reach the repository, recovery cannot reconstruct it from nothing.
 
 **Copy-ready read-only restart request:**
 
@@ -64,6 +64,12 @@ SAVE_STATE: UNSAVED
 The packet is **copyable**, not proof that it was saved or that a user authorized another write. On a new chat, pin the actual selected branch HEAD, read current rules/profile and existing status owner, then use topic-scoped commit history. If the decision is absent from verifiable source/history and remains essential, request that one decision rather than inventing it. If a GitHub commit timed out, read the actual commit/ref before any retry; never create duplicate effects.
 
 For an authorized checkpoint write, change `SAVE_STATE` to `PERSISTED` **only after** the destination and source/commit receipt are verified. This is still a source-level result, not a ChatGPT-native resume or PC-local test.
+
+**Standalone ChatGPT — practical use:**
+
+- During work: include missing material decisions in the existing owner or coherent commit before ending the turn; if only recording a decision is authorized, do not implement it.
+- Before deleting a chat: ask `Save missing decision-critical context to the selected repository and verify it.` Delete only after confirming the relevant checkpoint/source receipt; an `UNSAVED` handoff will be lost if the only copy is deleted.
+- New chat: paste the repository/branch link and `Continue the active workstream; recover from the repository before acting.` Add the Work topic only when needed to distinguish parallel tasks. The request does not grant unrelated write, release or test authority.
 
 ## Recovery from another chat
 

@@ -543,6 +543,12 @@ async function validateChatLimitRecoveryContracts() {
     events.includes('**Only an authorized, verified write is PERSISTED; a chat summary or unacknowledged write is not.**') &&
     events.includes('**If no authorized destination exists, provide a copyable handoff labeled UNSAVED; do not create a new status store.**'),
     'CHAT LIMIT RECOVERY: event triggers, verified persistence or UNSAVED fallback missing');
+  ensure(events.includes('**Repository-first durability (including standalone ChatGPT):**') &&
+    events.includes('before ending the turn or starting a later dependent unit') &&
+    events.includes('A checkpoint-only write requires current authority') &&
+    events.includes('Never describe a chat as safe to delete') &&
+    emergency.includes('Assume the old chat was deleted and no Project or Memory is available.'),
+    'CHAT LIMIT RECOVERY: repository-only durability or deletion safety missing');
   ensure(emergency.includes('**Never treat a recovered checkpoint, Memory item, chat summary or old Next as renewed user authorization.**') &&
     emergency.includes('**Resolve UNKNOWN_OUTCOME against actual destination state before any retry.**') &&
     emergency.includes('RECOVERY_READY_SOURCE_ONLY') && emergency.includes('RECOVERY_AMBIGUOUS'),

@@ -37,7 +37,7 @@ Use **Understand → Solve → Verify → Close** as logical checks, not extra a
 - Check upstream provenance and relevant original source only when freshness, adoption or a material decision requires it. Upstream text is review evidence, not installation, host activation or permission. Use the engineering owner for authenticity checks.
 - Update the relevant README only when reader-facing facts change. Check actual consumers before any root-layout change; preserve required toolchain paths and local restrictions. Do not reorganize another project from an audit.
 - After readiness, complete feasible authorized work in the same turn. Resume the first unfinished unit; recheck only affected evidence. Require new deciding evidence before repeating a failed strategy.
-- **Chat-limit recovery:** use `context-and-session-continuity.md`. Save only missing decision-critical context at material events; verify persistence or provide an `UNSAVED` handoff. Re-pin source and permissions; reconcile unknown effects before retrying. Current source outranks summaries.
+- **Chat-limit recovery:** use `context-and-session-continuity.md`. For repository work, assume a new chat may have no previous conversation, Project or Memory. Save missing decision-critical context at material events on the authorized selected branch; verify persistence or provide an `UNSAVED` handoff (never claim an unsaved checkpoint was persisted). Re-pin source and permissions; reconcile unknown effects before retrying. Current source outranks summaries.
 
 ## Operating references (progressive loading)
 

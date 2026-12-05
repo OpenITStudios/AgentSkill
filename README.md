@@ -25,6 +25,10 @@ The [universal scope](.agent-standard/core/execution-sop.md#universal-scope) cov
 
 In T3, use the selected agent workspace and confirm it points to the intended repository and revision. Follow the same repository instructions from that workspace.
 
+## Continue development in a new ChatGPT chat
+
+Standalone ChatGPT can use the selected repository as durable context without Projects or Memory. Follow [checkpoint rules](.agent-standard/core/context-and-session-continuity.md) during work and [verified recovery](.agent-standard/core/commit-continuity-and-recovery.md#unexpected-chatgpt-chat-limit-recovery) on return. Use the repository/branch link and ask to continue the active workstream; name the topic if ambiguous. Check the reported persisted receipt before deleting the old chat. Unsaved information cannot be guaranteed recoverable. See [practical examples](docs/examples/commit-continuity.md#unexpected-chat-limit-recovery--source-grounded-example).
+
 ## Example: review AgentSkill source
 
 From Codex, Claude Code, T3 or another host with access to the target source, submit this **read-only** request:

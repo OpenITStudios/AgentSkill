@@ -209,3 +209,7 @@ Challenge cross-application substitution when two projects share an architecture
 ## UI/UX preservation during implementation (GOV-388–GOV-392)
 
 Evaluate established UI as a default preservation requirement across owners, not a prohibition on necessary frontend wiring. Cover backend-only work, approval for indispensable unapproved visible changes, existing control integration, indirect visual effects, and bounded authorized UI repair. Inspect actual affected diff; no independent model trials are claimed.
+
+## Standalone ChatGPT repository-only continuity (GOV-398–GOV-401)
+
+Cold start with no prior chat, decision-only checkpoint, no-op when existing source is sufficient, and truthful deletion-risk reporting. Reuse the existing ChatGPT evaluation method with prior-chat context absent in both fixtures. These are normative cases, not executed model results.

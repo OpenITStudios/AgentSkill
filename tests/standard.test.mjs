@@ -130,9 +130,11 @@ test('chat-limit recovery preserves checkpoint, origin and permission boundaries
   assert.match(handoff, /concurrent update, reread the actual remote state before any retry/);
   assert.match(examples, /SAVE_STATE: UNSAVED/);
   const cases = JSON.parse(corpusText).cases;
-  for (let i = 262; i <= 267; i++) {
+  for (const i of [262, 263, 264, 265, 266, 267, 398, 399, 400, 401]) {
     assert.ok(cases.some(c => c.id === 'GOV-' + i), 'missing interruption case GOV-' + i);
   }
+  assert.match(context, /Never describe a chat as safe to delete/);
+  assert.match(recovery, /Assume the old chat was deleted and no Project or Memory is available/);
 });
 
 test('chat-limit source guard rejects false persisted checkpoints', async () => {
