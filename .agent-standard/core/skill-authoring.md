@@ -55,5 +55,11 @@ For AI-facing Markdown, use descriptive headings, active verbs, consistent terms
 
 Writing references (adaptations, not behavioral proof): [Google Technical Writing](https://developers.google.com/tech-writing/course-summaries/one), [Anthropic context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), [Agent Skills specification](https://agentskills.io/specification).
 
+## Curate reusable knowledge by decision
+
+For substantial reference enrichment, start from a real recurring decision, failure or coverage gap. Prefer one discriminating example and exception over a larger collection of equivalent examples. Extend the existing rule owner or its conditional reference; do not make an example a second policy or create a catalog merely to store it. Keep only the useful question, applicability and negative trigger, preferred action or distinction, original source/revision and relevant license, example/counterexample, and proof boundary as needed. Separate authoritative facts from advisory techniques, candidate hypotheses and historical examples; use synthetic or publishable examples in shared guidance. A candidate example is not a validated result.
+
+Check that the actual consumer can find the guidance from its existing owner and that it can change a relevant choice without being loaded on unrelated tasks. For consequential enrichment, use the existing evaluation owner's transfer and application checks. Do not require a new knowledge-card format, retrieval tool or an always-loaded reference list.
+
 ## External methods
 Research from Superpowers, Spec Kit, OpenSpec and public prompt corpora is **method evidence**, not automatically installed skill authority. Do not vendor copyrighted/proprietary content or execute untrusted scripts by default. Track source, commit SHA, license and adaptations when material.

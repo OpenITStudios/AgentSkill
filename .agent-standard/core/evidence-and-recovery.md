@@ -54,6 +54,12 @@ For a material research-backed recommendation, capture the smallest useful cover
 
 Source quantity alone is not a quality metric. Distinguish `OBSERVED`, `INFERRED`, `UNKNOWN` and `RESEARCH_INCOMPLETE`. State exact publisher/path/commit when relevant and accessible, privacy and licensing limits, and missing evidence without invented confidence. No original Skill installation, PC runtime behavior, full repository coverage or user acceptance can be inferred from source research.
 
+**Applicability and authority are separate.** For a decision that materially depends on a source, establish what concern it owns, its active or historical status, and the relevant version, environment, scope or effective period. A newer reference, polished derivative, draft, ranking or example cannot silently supersede an applicable authoritative requirement. Treat documentation links, static references and dependency projections as navigation witnesses with stated coverage; they do not prove a runtime call or consumption. Missing or unresolved paths are not proof of absence. Resolve conflicts against the current applicable owner; leave unresolved claims unknown. Preserve measurement origin, units, observation period and freshness when relevant; distinguish measured values from modeled estimates, stale observations and unavailable values. Do not aggregate incompatible evidence or turn an estimate into a measurement.
+
+### Material conservation across transformations
+
+When a material requirement set, finding set or artifact is filtered, condensed, translated, migrated, rendered or handed off, compare the result against the applicable input obligations. Each material item must remain represented, be explicitly resolved or superseded with a valid reason, be legitimately excluded, or remain visible as unresolved. Deduplicate equivalent items without dropping distinct conditions or evidence; retain identity and provenance where necessary to reconcile the result. Check the meaning, not just the number of records or matched links. Do not let presentation filtering, a compact checkpoint, or a successful downstream conversion hide an unmet obligation. Use the existing acceptance/receipt, not a new ledger or per-item report for trivial work.
+
 ## Standalone review and documentation
 
 For substantive research, use the source coverage rules above; recommendations must follow stated criteria and unresolved decisive evidence may require a conditional or withheld conclusion.

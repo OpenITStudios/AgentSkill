@@ -221,3 +221,7 @@ Known-owner direct reads, incomplete or wrong-ref discovery, Rust indirect consu
 ## Context efficiency (GOV-407–GOV-409)
 
 Programmatic filtering with mixed outcomes, delta-only continuation with complete deliverables, and host-controlled context limits. Reuse the existing quality-first baseline/candidate evaluation; measure actual emitted context and token usage separately when observable. Normative cases, not executed results.
+
+## Reusable knowledge and material conservation (GOV-410–GOV-416)
+
+Use synthetic contrasts for selective curation, applicability and lifecycle, conservation across output transformations, decision-level knowledge use, independent evaluation, safe persistent recovery and measured-versus-estimated evidence. Reuse the existing host evaluation and acceptance criteria. These cases are normative source only; host behavior and generalization have not been measured.
