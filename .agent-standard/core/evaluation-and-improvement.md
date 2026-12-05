@@ -15,6 +15,8 @@ Static L0 cannot prove the host loaded instructions, nor that agent decisions ma
 
 ## Baseline/candidate measurement
 
+Select cases for the actual changed contract and current standard revision, not the entire corpus by default. For historical cases, use the current owner/identity mapping in the central `evals/README.md` before a current-behavior trial; if the fixture cannot be reconciled, keep it historical or unscored rather than treating its obsolete expectation as a current failure. Freeze the applicable oracles and matched inputs before comparing candidates. Keep evaluator-only labels separate from agent inputs. An authored case, static check or mapping is not a host observation.
+
 1. State the **specific observed failure** and desired behavior; select representative positive, negative, collision and adversarial cases.
 2. Freeze identical case fixtures, repo/branch/HEAD, tool permissions, host/model/version and observation rubric for both baseline and candidate where possible.
 3. Record **actual observed** host trace/receipts with provenance, repeated runs when model behavior is nondeterministic, and explicit unsupported/blocked cases.

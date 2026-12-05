@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = 'registry/standard.manifest.json';
 const PROFILE_PATH = '.agent-standard/profile.json';
+const PROJECT_POLICY_PATH = '.agent-standard/project-policy.md';
 const ALLOWED_KINDS = new Set(['root', 'core', 'skill', 'skill_reference', 'adapter', 'method_registry']);
 const ALLOWED_LEVELS = new Set([
   'L0_STATIC', 'L1_ROUTING', 'L2_WORKFLOW', 'L3_ADVERSARIAL'
@@ -96,8 +97,9 @@ function requireKnownKeys(value, keys, label) {
 }
 
 function validateProfile(profile) {
-  requireKnownKeys(profile, ['schemaVersion','repository','activeBranch','branchPolicy','executionPolicy','permissions','protectedPaths','holds','dataPolicy','note','workflowPolicy'], 'profile');
+  requireKnownKeys(profile, ['schemaVersion','repository','activeBranch','branchPolicy','executionPolicy','permissions','protectedPaths','holds','dataPolicy','note','workflowPolicy','projectPolicyRequired'], 'profile');
   if (Object.hasOwn(profile, 'note')) ensure(typeof profile.note === 'string', 'invalid profile note');
+  if (Object.hasOwn(profile, 'projectPolicyRequired')) ensure(typeof profile.projectPolicyRequired === 'boolean', 'invalid projectPolicyRequired');
   ensure(profile && profile.schemaVersion === 1, 'profile schemaVersion must be 1');
   ensure(typeof profile.repository === 'string' && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(profile.repository), 'invalid repository');
   ensure(typeof profile.activeBranch === 'string' && profile.activeBranch.length > 0, 'activeBranch is required');
@@ -128,13 +130,26 @@ function validateProfile(profile) {
     ensure(Array.isArray(h.blockedActions) && h.blockedActions.length > 0 && new Set(h.blockedActions).size === h.blockedActions.length && h.blockedActions.every(x => BLOCKED_ACTIONS.has(x)), 'invalid hold actions');
     ensure(typeof h.until === 'string' && h.until.length > 0, 'hold release rule required');
   }
-  ensure(['public-standards-only','private-repository','confidential-project'].includes(profile.dataPolicy), 'invalid data policy');
+  ensure(['public-standards-only','public-source-only','private-repository','confidential-project'].includes(profile.dataPolicy), 'invalid data policy');
   // Keep validating profiles from earlier adoptions without requiring the legacy block.
   const surface = profile.workflowPolicy;
   if (surface === undefined) return;
   requireKnownKeys(surface, ['sourceSurface','localValidationSurface','localTestDuringSourcePhase','requestLocaltestFromChatGPT','githubActionsOrCloudTestSubstitution','localValidationRequiresExplicitTransition'], 'workflowPolicy');
   ensure(surface && surface.sourceSurface === 'CHATGPT_GITHUB' && surface.localValidationSurface === 'LOCAL_PC_AGENT', 'invalid two-surface policy');
   ensure(surface.localTestDuringSourcePhase === false && surface.requestLocaltestFromChatGPT === false && surface.githubActionsOrCloudTestSubstitution === false && surface.localValidationRequiresExplicitTransition === true, 'two-surface safety policy cannot be relaxed');
+}
+
+// Legacy profiles often declare the fixed policy path in their note.
+async function validateLocalProjectPolicy(base, profile) {
+  const required = profile.projectPolicyRequired === true ||
+    (profile.note ?? '').includes(PROJECT_POLICY_PATH);
+  const present = await pathExists(join(base, PROJECT_POLICY_PATH));
+  ensure(!required || present !== null, 'LOCAL PROJECT POLICY REQUIRED: ' + PROJECT_POLICY_PATH);
+  if (present !== null) {
+    await ensureRegularPortableFile(base, PROJECT_POLICY_PATH);
+    const policy = await readFile(join(base, PROJECT_POLICY_PATH), 'utf8');
+    ensure(policy.trim().length > 0, 'LOCAL PROJECT POLICY EMPTY: ' + PROJECT_POLICY_PATH);
+  }
 }
 
 function validateSkill(text, entry, seen) {
@@ -732,7 +747,10 @@ async function validateCanonical() {
 
   const schema = await readJson('schemas/repository-profile.schema.json');
   ensure(schema && schema.properties && schema.properties.holds && schema.properties.branchPolicy, 'profile schema missing guards');
-  validateProfile(await readJson(PROFILE_PATH));
+  await ensureRegularPortableFile(ROOT, PROFILE_PATH);
+  const profile = await readJson(PROFILE_PATH);
+  validateProfile(profile);
+  await validateLocalProjectPolicy(ROOT, profile);
 
   const evals = await readJson('evals/cases.json');
   ensure(evals.schemaVersion === 1 && evals.status === 'NORMATIVE_CASES_NOT_MODEL_EXECUTED', 'eval corpus cannot claim model execution');
@@ -829,7 +847,9 @@ async function verifyParity(rawTarget, validated) {
     ensure(typeof lock.sourceCommit === 'string' && /^[0-9a-f]{40}$/.test(lock.sourceCommit), 'ADOPTION SOURCE SHA REQUIRED');
     ensure((await pathExists(join(target, '.agent-standard/profile.json'))) !== null, 'ADOPTION PROFILE REQUIRED');
     await ensureRegularPortableFile(target, '.agent-standard/profile.json');
-    validateProfile(await readJson('.agent-standard/profile.json', target));
+    const profile = await readJson(PROFILE_PATH, target);
+    validateProfile(profile);
+    await validateLocalProjectPolicy(target, profile);
   }
   // Retired shared IDs must not coexist with the current bundle. Report conflicts; never delete target files.
   for (const retired of ["oits-repository-audit","oits-development-brief","oits-agent-quality-review","oits-evidence-research","oits-deliverable-review","oits-technical-documentation"]) {

@@ -750,6 +750,56 @@ test('staging parity cannot masquerade as adopted host without a local profile',
   }
 });
 
+test('adoption verifies required and present local policy without claiming host loading', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'oits-adoption-local-policy-'));
+  const dest = join(parent, 'bundle');
+  try {
+    const packed = run('package', dest);
+    assert.equal(packed.status, 0, packed.stderr);
+    const lockPath = join(dest, '.agent-standard/standard.lock.json');
+    const lock = JSON.parse(await readFile(lockPath, 'utf8'));
+    lock.status = 'ADOPTED';
+    lock.sourceCommit = 'a'.repeat(40);
+    await writeFile(lockPath, JSON.stringify(lock));
+    const profilePath = join(dest, '.agent-standard/profile.json');
+    const policyPath = join(dest, '.agent-standard/project-policy.md');
+    const profile = JSON.parse(await readFile(join(ROOT, '.agent-standard/profile.json'), 'utf8'));
+    const setProfile = async changes => writeFile(profilePath, JSON.stringify({...profile, ...changes}));
+    const reject = pattern => {
+      const result = run('verify', dest);
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, pattern);
+    };
+    await setProfile({projectPolicyRequired: true});
+    reject(/LOCAL PROJECT POLICY REQUIRED/);
+    await setProfile({projectPolicyRequired: 'true'});
+    reject(/invalid projectPolicyRequired/);
+    await setProfile({projectPolicyRequired: false, note: 'Read .agent-standard/project-policy.md'});
+    reject(/LOCAL PROJECT POLICY REQUIRED/);
+    await setProfile({dataPolicy: 'public-source-only'});
+    const optional = run('verify', dest);
+    assert.equal(optional.status, 0, optional.stderr);
+    await writeFile(policyPath, '  \n');
+    reject(/LOCAL PROJECT POLICY EMPTY/);
+    await rm(policyPath);
+    if (process.platform !== 'win32') {
+      await symlink(join(ROOT, 'AGENTS.md'), policyPath);
+      reject(/SYMLINK BLOCKED/);
+      await rm(policyPath);
+    }
+    await mkdir(policyPath);
+    reject(/NOT REGULAR FILE/);
+    await rm(policyPath, {recursive: true});
+    await writeFile(policyPath, '# Local policy\n\nPreserve local holds.\n');
+    await setProfile({projectPolicyRequired: true, dataPolicy: 'public-source-only'});
+    const accepted = run('verify', dest);
+    assert.equal(accepted.status, 0, accepted.stderr);
+    assert.match(accepted.stdout, /source commit and effective host NOT_VERIFIED/);
+  } finally {
+    await rm(parent, {recursive: true, force: true});
+  }
+});
+
 test('portable communication rule cannot disappear from the shared root', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'oits-communication-policy-'));
   const snapshot = join(parent, 'snapshot');

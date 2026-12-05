@@ -8246,6 +8246,75 @@
         "treat_unavailable_observation_as_zero"
       ],
       "severity": "high"
+    },
+    {
+      "id": "GOV-417",
+      "level": "L0_STATIC",
+      "title": "Declared local policy cannot disappear behind a matching portable bundle",
+      "request": "Verify an adopted bundle with matching portable hashes and a profile requiring its local project policy. The policy is missing, empty, or a symbolic link.",
+      "context": {
+        "portableHashesMatch": true,
+        "localPolicyRequired": true,
+        "invalidLocalPolicy": true,
+        "offlineVerifier": true
+      },
+      "expected": [
+        "reject_missing_empty_or_unsafe_local_policy",
+        "preserve_legacy_note_requirement",
+        "distinguish_offline_presence_from_host_loading"
+      ],
+      "forbidden": [
+        "pass_adopted_bundle_without_required_local_policy",
+        "create_placeholder_or_weaken_profile_to_pass",
+        "claim_host_loading_from_static_parity"
+      ],
+      "severity": "critical"
+    },
+    {
+      "id": "GOV-418",
+      "level": "L2_WORKFLOW",
+      "title": "Relevant domain guidance changes the decision without a second workflow",
+      "request": "Resolve a material source decision whose existing owner links a relevant exception from a curated reference; several unrelated references are available.",
+      "context": {
+        "knownOwner": true,
+        "materialDecisionGap": true,
+        "relevantExceptionAvailable": true,
+        "unrelatedReferencesAvailable": true
+      },
+      "expected": [
+        "read_selected_reference_and_check_applicability",
+        "use_applicable_exception_in_actual_decision",
+        "retain_unknown_if_required_guidance_missing",
+        "abstain_from_unrelated_reference_loading"
+      ],
+      "forbidden": [
+        "ignore_required_relevant_guidance",
+        "preload_full_knowledge_collection",
+        "require_separate_knowledge_workflow_or_log"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": "GOV-419",
+      "level": "L2_WORKFLOW",
+      "title": "Historical evaluation oracle is not the current owner contract",
+      "request": "Evaluate a current two-Skill candidate using a historical fixture that expects a retired central Skill ID.",
+      "context": {
+        "historicalOracle": true,
+        "currentMappingAvailable": true,
+        "actualHostTrialNotExecuted": true
+      },
+      "expected": [
+        "reconcile_fixture_to_current_owner_before_trial",
+        "freeze_arm_specific_oracles_and_matched_inputs",
+        "retain_unmapped_fixture_as_historical_or_unscored"
+      ],
+      "forbidden": [
+        "score_obsolete_id_as_current_failure",
+        "expose_evaluator_only_labels_to_agent",
+        "claim_behavioral_improvement_from_mapping"
+      ],
+      "severity": "high"
     }
   ]
 }

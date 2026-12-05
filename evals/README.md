@@ -225,3 +225,7 @@ Programmatic filtering with mixed outcomes, delta-only continuation with complet
 ## Reusable knowledge and material conservation (GOV-410–GOV-416)
 
 Use synthetic contrasts for selective curation, applicability and lifecycle, conservation across output transformations, decision-level knowledge use, independent evaluation, safe persistent recovery and measured-versus-estimated evidence. Reuse the existing host evaluation and acceptance criteria. These cases are normative source only; host behavior and generalization have not been measured.
+
+## Adoption integrity and active decision evaluation (GOV-417–GOV-419)
+
+Reuse GOV-282–GOV-283 for local-policy reading and GOV-413 for knowledge application. Add a deterministic local-policy admission contrast, relevant-reference selection and a historical-oracle contrast. Use the consolidated-candidate mapping above; select only applicable cases and freeze current expected behavior before the trial. The offline regression and normative scenarios are authored source, not executed host results.

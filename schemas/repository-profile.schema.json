@@ -160,12 +160,17 @@
     "dataPolicy": {
       "enum": [
         "public-standards-only",
+        "public-source-only",
         "private-repository",
         "confidential-project"
       ]
     },
     "note": {
       "type": "string"
+    },
+    "projectPolicyRequired": {
+      "type": "boolean",
+      "description": "True requires the fixed local project-policy.md. False or absence does not override an existing policy or legacy note that names its path."
     },
     "workflowPolicy": {
       "type": "object",

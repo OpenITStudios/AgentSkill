@@ -56,6 +56,8 @@ Before committing or publishing, review the actual affected paths and diff for u
 
 Use `decision-routing-and-ownership.md`: select the first responsible owner and at most one primary Skill per acceptance unit; honor required local procedures. Check positive/negative triggers, host capability and effective loading; load only required source/direct references. If loading is unavailable, use accessible source guidance without claiming activation. Abstain when no Skill adds value. Revisit routing only when material evidence changes ownership.
 
+For a decision with a non-obvious domain constraint, prior failure or material knowledge gap, follow the selected owner's existing reference pointers and applicability conditions before choosing the action. Use the relevant guidance to resolve the actual decision or retain the specific unknown; do not load the entire knowledge collection, create a separate retrieval phase or require a knowledge-use log. In Verify, apply the evidence owner's material-conservation check when transforming a material set of requirements, findings or artifacts.
+
 ### Clarification and broad research — before material implementation
 
 Use the `decision-routing-and-ownership.md` readiness decision after inspecting **already available** user context, current source and relevant callers. Do not ask for known facts or introduce a generic questionnaire.
