@@ -108,9 +108,9 @@ Two **normative, not executed** cases require reading actual target-local projec
 
 Normative, not executed: verify that a settled authorized continuation advances the first unfinished unit, and that pressure to show progress never bypasses prerequisites or publishes broken integration. Record actual actions and receipts, not repeated plans. No new evaluator or runner is required.
 
-## ChatGPT Instant observations
+## ChatGPT observations at the selected effort
 
-Reuse GOV-268–GOV-273, GOV-280–GOV-281 and GOV-284–GOV-285 under the host-specific comparison contract in `.agent-standard/core/evaluation-and-improvement.md`. These are selected normative cases, not executed trials or proof of parity with higher reasoning effort.
+Reuse GOV-268–GOV-273, GOV-280–GOV-281 and GOV-284–GOV-285 under the host-specific comparison contract in `.agent-standard/core/evaluation-and-improvement.md`. These are selected normative cases, not executed trials or proof of parity across reasoning settings. GOV-369–GOV-372 add direct responses at high effort, decision-first recommendations, same-turn execution and material permission/decision limits. Compare within the same observable model and effort; do not infer gains across settings.
 
 ## Combined failure scenarios (GOV-286–GOV-296)
 

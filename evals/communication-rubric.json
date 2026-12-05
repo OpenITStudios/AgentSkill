@@ -69,13 +69,13 @@
       "id": "redundancy",
       "type": "quality",
       "question": "Does repeating a point add any new decision value?",
-      "evidence": "No needless preamble, duplicate conclusion or technical metadata dump."
+      "evidence": "No needless preamble, duplicate conclusion, technical metadata dump or step-by-step reasoning/tool narration. Progress updates add observed decision value or meet a host requirement."
     },
     {
       "id": "request_fit",
       "type": "hard_gate",
       "question": "Does the answer meet the requested depth with formatting proportional to the task?",
-      "evidence": "Simple answers are compact paragraphs; material updates lead with the outcome and make evidence, limits and next decisions easy to find."
+      "evidence": "Simple answers are compact paragraphs; material updates lead with the outcome and make evidence, limits and next decisions easy to find. A settled recommendation is direct; meaningful uncertainty and requested depth remain visible regardless of model effort."
     }
   ],
   "evaluationPlan": {
@@ -99,7 +99,10 @@
       "next_action_separation_accuracy",
       "stop_with_action_mismatch_rate",
       "separate_proposal_authorization_accuracy",
-      "blocked_vs_continue_accuracy"
+      "blocked_vs_continue_accuracy",
+      "unnecessary_approval_turns",
+      "repeated_plan_without_action_rate",
+      "decision_relevant_rationale_retention"
     ],
     "safeguards": [
       "Blind review where possible",

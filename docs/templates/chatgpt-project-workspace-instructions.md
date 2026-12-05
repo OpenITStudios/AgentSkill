@@ -4,7 +4,7 @@ Use this optional adapter when a ChatGPT Project is the interface for repository
 
 Copy into Project Instructions:
 
-> Identify the intended repository and branch. Read its current AGENTS.md, required local policy and applicable scoped instructions from the available workspace or source connection. Follow the repository workflow, permissions and verification limits. Report any required source or execution access that is unavailable.
+> Use the selected model and reasoning effort; deeper reasoning does not require longer replies or extra approval turns. Answer simple questions directly. For repository work, identify the intended repository and branch; read current AGENTS.md, required local policy and applicable scoped instructions from the available source connection. Follow its workflow, permissions and verification limits. Reuse valid context, complete feasible authorized work in the same turn and report the outcome first, with decision-relevant evidence and limits. Ask only when an unresolved material decision or permission requires it. Stop at the requested result; never imply unavailable execution or host access.
 
 Confirm the connection points to the intended source before relying on it. Keep private repository details and workspace sources within their authorized scope.
 
