@@ -62,7 +62,7 @@ Developing and Design are the only universal work categories, with overlap. They
 | Route ID | Positive trigger | Primary selection | Negative trigger / abstain |
 | --- | --- | --- | --- |
 | developing | Substantive technical audit, architecture, implementation, agent quality, technical research, review or documentation lacking sufficient domain procedure | `oits-developing` | Not for bounded known-owner work, sufficient domain procedure or a primarily creative/experience deliverable |
-| design | Substantive concept, product/game/UI/UX/visual design, design research, specification, artifact or design acceptance lacking sufficient domain procedure | `oits-design` | Not for bounded known-owner work, sufficient domain procedure or primarily technical system implementation |
+| design | Substantive concept, product/game/UI/UX/visual design, design research, specification, implemented-UI preview, artifact or design acceptance lacking sufficient domain procedure | `oits-design` | Not for bounded known-owner work, sufficient domain procedure or primarily technical system implementation |
 | domain-production | Existing applicable domain procedure owns the actual requested deliverable or specialized acceptance | `DOMAIN_LOCAL` | Do not substitute a universal Skill for a sufficient domain procedure or infer uninstalled Skills exist |
 | bounded-change | Authorized small change with clear owner and acceptance and no complex cross-owner uncertainty | `NONE` | No universal meta Skill; still honor required local domain procedures and baseline checks where material |
 | validation-only | Bounded status, validation, ordinary lookup or direct evidence explanation needing no substantive specialist procedure | `NONE` | No mutation from validation; substantive reviews route by subject and preserve actual proof requirements |
@@ -78,6 +78,7 @@ Developing and Design are the only universal work categories, with overlap. They
 - Substantive technical design brief → Developing; design-only scope does not authorize code.
 - Product concept or interaction specification → Design; existing product procedure takes priority.
 - Implement a UI redesign → Developing or sufficient domain owner; preserve approved experience, consult necessary design guidance only, verify integrated result.
+- Explicit implemented-UI preview → sufficient local UI owner first, otherwise Design and its conditional preview reference. Design-only concepts, instruction maintenance and implementation-led acceptance retain their actual owner; no second primary Skill or preview from keyword alone.
 - Substantive visual review → Design or domain QA; technical acceptance review → Developing or domain QA. Neither grants repair.
 - Compare libraries or document an established API → Developing when substantive; simple lookup or incidental docs stay with current owner.
 - Model, map or domain PRD → existing domain Skill; otherwise Design for design-led result within actual tool capabilities.

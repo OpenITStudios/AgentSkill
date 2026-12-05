@@ -376,6 +376,7 @@ test('shared reference inventory rejects omitted, unlinked and misplaced files',
     const refs = manifest.entries.filter(e => e.kind === 'skill_reference');
     assert.deepEqual(refs.map(e => e.source).sort(), [
       'skills/core/oits-design/references/ui-ux-design.md',
+      'skills/core/oits-design/references/ui-ux-preview.md',
       'skills/core/oits-developing/references/api-reference.md'
     ]);
     const validate = () => spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
@@ -598,6 +599,12 @@ test('offline package creates verifiable byte-identical bundle, and drift fails'
     assert.ok((await readFile(join(ROOT, developer.source), 'utf8')).includes('](' + siblingLink + ')'));
     assert.equal(resolve(ROOT, dirname(developer.source), siblingLink), resolve(ROOT, uiRef.source));
     assert.equal(resolve(target, dirname(developer.target), siblingLink), resolve(target, uiRef.target));
+    const previewRef = refs.find(e => e.source === 'skills/core/oits-design/references/ui-ux-preview.md');
+    const previewLink = '../oits-design/references/ui-ux-preview.md';
+    assert.ok(previewRef);
+    assert.ok((await readFile(join(ROOT, developer.source), 'utf8')).includes('](' + previewLink + ')'));
+    assert.equal(resolve(ROOT, dirname(developer.source), previewLink), resolve(ROOT, previewRef.source));
+    assert.equal(resolve(target, dirname(developer.target), previewLink), resolve(target, previewRef.target));
     for (const ref of refs) {
       await appendFile(join(target, ref.target), '\nUNAUTHORIZED EDIT\n');
       const referenceDrift = run('verify', target);

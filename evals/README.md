@@ -185,3 +185,7 @@ Reuse GOV-067–GOV-084, GOV-237–GOV-249 and GOV-369–GOV-372 for direct answ
 ## Markdown clarity and workspace-language alignment
 
 Reuse the existing communication and workflow cases, especially GOV-067–GOV-084, GOV-237–GOV-249 and GOV-369–GOV-372. Compare source instructions for retained authority, triggers, action, limits, exact identifiers and acceptance before considering length. Check that Indonesian technical conversation remains Indonesian while repository artifacts use their required language. Mandatory safety/evidence gates, requested technical detail and a real next decision outrank brevity. No fixed file or response length target, new runner or measured behavior claim.
+
+## Source-grounded UI preview (GOV-373–GOV-380)
+
+Reuse GOV-308, GOV-355 and GOV-366–GOV-368. Eight additional normative contrasts cover explicit preview routing, concept/domain abstention, implementation ownership, artifact-first reuse, mismatched state and coverage, compiler-host isolation and private transfer, offline delivery versus observed fidelity, and bounded recovery with required control preservation. Compare equal requested coverage, state, viewport, theme, scale and relevant render environment; record actual source/exporter/fixture identities, observed artifact and presentation separately. Reuse the existing Adaptive Optimization and evaluation procedure for repeated independent host trials when authorized. These cases are authored, not executed; no preview, runner or behavioral gain is claimed.
