@@ -173,3 +173,7 @@ Compare the pinned prior UI reference against the candidate using the existing U
 ## Visual craft calibration (GOV-362–GOV-365)
 
 Reuse GOV-351–GOV-361 for task fit, ownership, responsive workspaces, interaction and matched evidence. Four distinct cases add reference transfer, competing emphasis, semantic theme tokens/control geometry, and aesthetic preference versus required task acceptance. Compare identical content and viewport; judge whole-view composition and normal-size detail separately from interaction evidence. Keep approved identity, required behaviors and accessibility fixed; record observed visual differences, task outcomes and costs separately. These are normative scenarios, not executed model or user trials.
+
+## Visual feedback integration (GOV-366–GOV-368)
+
+Reuse GOV-351–GOV-365 and existing Adaptive Optimization cases. Three additional contrasts cover clipped critical actions and scroll access, usable workspace/approval priority, and renderer holds versus concept evidence. Evaluate actual render/interaction when authorized; check required behavior separately from appearance. Include failed candidate observations and affected rechecks; compare equivalent fixtures, viewport and task. The synthetic four-pair concept review in ADR-036 informed these cases, not an independent old/new Skill experiment. Normative cases remain unexecuted.

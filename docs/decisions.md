@@ -189,3 +189,26 @@ Additional conceptual sources inspected 2026-12-05 (public publisher pages; no c
 - [NN/g aesthetic-usability effect](https://www.nngroup.com/articles/aesthetic-usability-effect/): perceived appearance can mask functional problems; require actual task evidence for usability claims.
 
 Retain the diagnostic candidate at source proof only. No new reference, Skill, workflow, tool, dependency or required artifact. Four new normative cases cover previously distinct gaps; all existing cases preserved. This comparison is not an independent executed experiment; visual quality and cost gains remain NOT_MEASURED. No rollout.
+
+## ADR-036: Visual feedback integration and compact UI guidance
+
+Baseline: `778e95a5089d544e80f2b2439675a089c29bea0b`. Incorporate the preceding synthetic concept review into the existing Design reference and its Adaptive Optimization usage. No new Method, runner, mandatory capture loop or second Skill.
+
+### Observations and limits
+
+Four pairs of manually prepared HTML concepts were rendered at 1120 × 680 with matched synthetic content (editor, developer tool, settings, agent manager). The initial and revised contact sheets were re-inspected on 2026-12-05. Initial developer-tool A clips the running-task detail/Cancel and Open Log area; the revised A and B show the actions. Initial settings B clips its action area; revised B shows Reset and disabled Save with validation error, while lower content belongs in the scroll region. Editor B gives a visibly larger canvas; agent B places patch approval beside its context rather than after the activity feed. These support conditional layout decisions, not a universal preference for B. Visibility of a disabled Save is not permission to submit; a screenshot cannot prove scroll reachability or functional behavior. No independent user/host trial or causal Skill comparison was performed.
+
+Artifact identities from the conversation's synthetic review (SHA-256; not bundled or durable repository assets):
+- initial-contact-sheet.png: `21a19acad776560fc35a576eed070f60de2bea09ed280cad2db3c3b9ea9536ce`
+- final-comparison.png: `2a8f6c4868c20bfdd12b75d9ab5736142e18fc473a69550860ae0d8eb4c93489`
+- comparison.html: `644c1d51e5aa164b8d043ac9a325963a24e68d30da015fbba4c213097f8c3a45`
+
+### Candidate decisions
+
+| Round | Finding | Retain/reject |
+| --- | --- | --- |
+| Evidence integration | Geometry and action placement expose defects not evident in design rationale. | Retain targeted workspace/scroll/action checks; reject maximizing canvas or forcing fixed action bars everywhere. |
+| Consolidation | Visual diagnosis, implementation and critique repeat proof/iteration advice. | Consolidate matching render inspection and targeted correction into one conditional feedback section; preserve visual craft and interaction requirements. |
+| Challenge | Bounds do not prove operability; content can be scrollable, clipped, covered or disabled. A held native renderer cannot be replaced by a mockup. | Preserve distinct visual/interaction evidence, equivalent conditions, prior admissible candidate and SOP completion; no forced renderer or extra review pass. |
+
+Decision: reuse the existing reference path and scope, preserve all prior normative cases and add three distinct contrasts. No copied external assets, new dependencies, CI, version change or rollout. Source integration is not evidence of Skill activation, user usability, native application quality or measured cost-to-accepted-result. A later separately authorized host comparison must hold inputs, starting source, model/config, permissions and evaluator fixed and measure outcomes and full costs; do not label the synthetic concepts as baseline/candidate agent runs.
