@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadEvalCorpus } from '../tools/eval-corpus.mjs';
+import { checkHtmlReferenceStyles, checkGoogleDocsBaseline } from '../tools/document-format-check.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = join(ROOT, 'tools', 'standard.mjs');
@@ -831,3 +832,40 @@ test('profile and method safety reject malformed contract fields', async () => {
 });
 
 
+
+
+test('technical document comparator catches drift and missing observations', async () => {
+  const html = await readFile(join(ROOT, 'docs/templates/technical-document.html'), 'utf8');
+  assert.deepEqual(checkHtmlReferenceStyles(html, html), { mismatches: [], unknown: [], review: [] });
+  assert.ok(checkHtmlReferenceStyles(html.replace('--heading: #17334d', '--heading: #aa3333'), html).mismatches.length);
+  assert.ok(checkHtmlReferenceStyles(html.replace('<h1>', '<h1 style="font-size:12px">'), html).review.length);
+  assert.ok(checkHtmlReferenceStyles(html, '').unknown.length);
+  const pt = magnitude => ({ magnitude, unit: 'PT' });
+  const rgb = hex => ({ color: { rgbColor: Object.fromEntries(['red','green','blue'].map((k,i) => [k,parseInt(hex.slice(i*2,i*2+2),16)/255])) } });
+  const definitions = [['NORMAL_TEXT',11,'243142',false,0,6],['TITLE',28,'17334D',true,6,6],['SUBTITLE',12,'526375',false,0,10],['HEADING_1',18,'17334D',true,14,6],['HEADING_2',14,'17334D',true,10,6],['HEADING_3',12,'17334D',true,8,4]];
+  const tab = { documentStyle: { documentFormat: { documentMode: 'PAGES' }, pageSize: { width:pt(595.2756),height:pt(841.8898) }, ...Object.fromEntries(['marginTop','marginBottom','marginLeft','marginRight'].map(k=>[k,pt(56.6929)])) }, namedStyles: { styles: definitions.map(([namedStyleType,size,ink,bold,above,below]) => ({ namedStyleType, textStyle:{weightedFontFamily:{fontFamily:'Arial'},fontSize:pt(size),foregroundColor:rgb(ink),bold},paragraphStyle:{lineSpacing:130,spaceAbove:pt(above),spaceBelow:pt(below),alignment:'START',keepWithNext:namedStyleType!=='NORMAL_TEXT',avoidWidowAndOrphan:true} })) }, body:{content:[{startIndex:1,paragraph:{paragraphStyle:{namedStyleType:'TITLE'},elements:[{textRun:{content:'Example title',textStyle:{}}}]}}]} };
+  const document={tabs:[tab]};
+  assert.deepEqual(checkGoogleDocsBaseline(document),{mismatches:[],unknown:[],review:[]});
+  const copy=()=>JSON.parse(JSON.stringify(document));
+  const pageless=copy();pageless.tabs[0].documentStyle.documentFormat.documentMode='PAGELESS';
+  assert.ok(checkGoogleDocsBaseline(pageless).mismatches.some(x=>x.includes('mode')));
+  const size=copy();size.tabs[0].namedStyles.styles.find(x=>x.namedStyleType==='TITLE').textStyle.fontSize=pt(22);
+  assert.ok(checkGoogleDocsBaseline(size).mismatches.some(x=>x.includes('TITLE size')));
+  const direct=copy();direct.tabs[0].body.content[0].paragraph.elements[0].textRun.textStyle.fontSize=pt(22);
+  assert.ok(checkGoogleDocsBaseline(direct).mismatches.some(x=>x.includes('direct text-style')));
+  assert.ok(checkGoogleDocsBaseline({}).unknown.length);
+});
+
+test('mandatory technical document root gate cannot be removed', async () => {
+  const parent=await mkdtemp(join(tmpdir(),'oits-document-gate-'));
+  const snapshot=join(parent,'snapshot');
+  try {
+    await cp(ROOT,snapshot,{recursive:true,filter:src=>!src.split(/[\\/]/).some(p=>p==='.git'||p==='node_modules')});
+    const file=join(snapshot,'AGENTS.md');
+    const original=await readFile(file,'utf8');
+    await writeFile(file,original.replace('**Technical document gate — mandatory:**','**Technical document gate — optional:**'));
+    const result=spawnSync(process.execPath,[join(snapshot,'tools/standard.mjs'),'validate'],{encoding:'utf8'});
+    assert.notEqual(result.status,0);
+    assert.match(result.stderr,/TECHNICAL DOCUMENT GATE/);
+  } finally { await rm(parent,{recursive:true,force:true}); }
+});

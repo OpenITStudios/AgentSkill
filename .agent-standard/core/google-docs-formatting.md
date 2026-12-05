@@ -8,7 +8,7 @@ All Google Docs technical documents in this standard use **Pages mode**, never P
 
 Apply the Modern Technical Editorial character: white paper, navy headings, dark slate text and restrained accents. Preserve the shared language rules (ASD-STE100 principles adapted, not certified; ISO 24495-1 plain language). Do not reproduce web CSS or convert a document into a dashboard.
 
-Set native Named Styles before formatting content. Use these defaults for new documents without an approved format-specific contract:
+Set native Named Styles before formatting content. Use these defaults for new documents without an approved format-specific contract; do not use the editor's or connector's generic defaults in place of these values:
 
 | Role | Native style / formatting | Size | Color |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ No HTML-to-Docs conversion engine is required. The shared standard governs meani
 
 Use the shared Content Review, Reader Review and Output Review; do not add another harness or a mandatory iteration count.
 
-For Output Review, read back the actual document: Pages mode in applicable tabs, paper size, margins, named-style values, title and heading hierarchy, native lists/tables, figure/caption placement, source links and complete content. Check short and representative long/dense content, especially multi-page tables and large evidence images, when relevant. Inspect actual rendered pages or a matching PDF export to verify page breaks, widow/orphan behavior, table splits, clipping, image legibility and unnecessary whitespace. A connector readback verifies properties and structure, not rendered pagination. A PDF generated from another source does not prove Google Docs layout.
+For Output Review, read back the actual document: Pages mode in applicable tabs, paper size, margins, named-style values, title and heading hierarchy, native lists/tables, figure/caption placement, source links and complete content. Check short and representative long/dense content, especially multi-page tables and large evidence images, when relevant. Inspect actual rendered pages or a matching PDF export to verify page breaks, widow/orphan behavior, table splits, clipping, image legibility and unnecessary whitespace. Compare the actual returned named styles and page properties to the approved baseline, including effective direct formatting of headings and ordinary prose; inspect deliberate caption, code, metadata and table exceptions separately. Check every affected tab and section override. Use the shared deterministic comparison procedure rather than assuming a successful write preserved styles. A connector readback verifies properties and structure, not rendered pagination. A PDF generated from another source does not prove Google Docs layout.
 
 Correct only the material defects and repeat the affected checks. Do not claim visual, print or accessibility acceptance without matching observation. A native editable document is the requested deliverable; a PDF is optional verification or an explicitly requested export, not a replacement. Preserve local holds and the actual evidence boundary.
 

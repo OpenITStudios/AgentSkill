@@ -560,6 +560,11 @@ async function validateCanonical() {
   const githubPolicy = await readFile(join(ROOT, 'GITHUB_RULES.md'), 'utf8');
   const rootPolicy = await readFile(join(ROOT, 'AGENTS.md'), 'utf8');
   const continuity = await readFile(join(ROOT, continuityPath), 'utf8');
+  ensure(rootPolicy.includes('**Technical document gate — mandatory:** Before drafting, revising, rendering or reviewing a standalone technical document') &&
+    rootPolicy.includes('.agent-standard/core/technical-documentation.md') &&
+    rootPolicy.includes('compare the actual output before claiming it meets the standard') &&
+    dstSeen.has('.agent-standard/core/technical-documentation.md') && dstSeen.has('.agent-standard/core/google-docs-formatting.md'),
+    'TECHNICAL DOCUMENT GATE: mandatory root trigger or portable references missing');
   ensure(rootPolicy.includes('**read the actual `.agent-standard/project-policy.md` when present or required by the profile**') &&
     rootPolicy.includes('archived prior roots are history, not current instructions'),
     'LOCAL POLICY LOADING: missing mandatory project-specific policy read or archive boundary');
