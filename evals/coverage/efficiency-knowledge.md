@@ -21,3 +21,7 @@ Use synthetic contrasts for selective curation, applicability and lifecycle, con
 ## Adoption integrity and active decision evaluation (GOV-417–GOV-419)
 
 Reuse GOV-282–GOV-283 for local-policy reading and GOV-413 for knowledge application. Add a deterministic local-policy admission contrast, relevant-reference selection and a historical-oracle contrast. Use the consolidated-candidate mapping above; select only applicable cases and freeze current expected behavior before the trial. The offline regression and normative scenarios are authored source, not executed host results.
+
+## Objective test scenario maintenance (GOV-420)
+
+Reuse GOV-236, GOV-275 and GOV-292 for redundant validation, failed gates and independent expectations. GOV-420 adds the distinct combined decision of merging equivalent tests, removing proven obsolete active coverage and retaining a uniquely valuable focused negative test under an execution hold. Normative source only; no executed regression or measured savings are claimed.
