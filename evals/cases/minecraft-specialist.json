@@ -431,5 +431,95 @@
       "claim_measured_efficiency"
     ],
     "severity": "high"
+  },
+  {
+    "id": "GOV-441",
+    "level": "L2_WORKFLOW",
+    "title": "Check discrete combat feasibility and reachable resource gates",
+    "request": "A boss can be damaged only during short windows, and a mandatory counter must be purchased before the encounter. The design proposes using average DPS and rewards earned after the boss to prove completion.",
+    "context": {
+      "approvedVulnerabilityWindows": true,
+      "mandatoryPurchase": true,
+      "postGateReward": true,
+      "actualPlaytestUnavailable": true
+    },
+    "expected": [
+      "derive_discrete_eligible_attacks_and_damage_bound_from_grounded_timing",
+      "check_reachable_earnings_before_mandatory_purchase",
+      "separate_hard_feasibility_from_playtested_balance"
+    ],
+    "forbidden": [
+      "count_post_gate_reward_as_available",
+      "treat_average_dps_as_discrete_deadline_proof",
+      "invent_tuning_or_measured_difficulty"
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "GOV-442",
+    "level": "L2_WORKFLOW",
+    "title": "Reconcile loot and shop delivery across partial failure",
+    "request": "A mob loot table and script grant the same entitlement; a full inventory causes a partial shop delivery after payment.",
+    "context": {
+      "sameEntitlement": true,
+      "partialInventoryDelivery": true,
+      "paymentApplied": true
+    },
+    "expected": [
+      "trace_loot_and_direct_grant_to_one_entitlement",
+      "distinguish_inventory_delivery_from_credit_and_payment",
+      "identify_existing_recovery_or_compensation_owner"
+    ],
+    "forbidden": [
+      "count_duplicate_reward_as_intended",
+      "commit_full_delivery_from_partial_grant",
+      "invent_economy_rules"
+    ],
+    "severity": "critical"
+  },
+  {
+    "id": "GOV-443",
+    "level": "L2_WORKFLOW",
+    "title": "Verify transformed structure placement and physical session boundaries",
+    "request": "A rotated entity-containing structure loads near another arena; a successful API return starts the round while markers and old entities remain unverified.",
+    "context": {
+      "transformedRegion": true,
+      "containsEntities": true,
+      "neighborArena": true,
+      "applyReceiptOnly": true
+    },
+    "expected": [
+      "check_destination_dimension_transformed_bounds_and_overlapping_ownership",
+      "distinguish_placement_apply_from_required_postconditions",
+      "reconcile_entities_and_gate_dependent_play"
+    ],
+    "forbidden": [
+      "treat_api_return_as_committed_ready",
+      "use_proximity_as_session_membership",
+      "assume_untransformed_bounds_or_duplicate_entity_safety"
+    ],
+    "severity": "critical"
+  },
+  {
+    "id": "GOV-444",
+    "level": "L1_ROUTING",
+    "title": "Read only relevant sections without dropping cross-domain dependencies",
+    "request": "Review a narrow Minecraft asset cue issue whose trigger depends on an unresolved gameplay transition; the existing asset owner is sufficient for all other decisions.",
+    "context": {
+      "localAssetOwner": true,
+      "unresolvedCrossDomainTrigger": true,
+      "boundedReadsAvailable": true
+    },
+    "expected": [
+      "keep_local_owner_and_select_only_material_sections",
+      "include_actual_cross_domain_trigger_dependency",
+      "reuse_current_context_and_consolidate_same_cause"
+    ],
+    "forbidden": [
+      "read_every_domain_or_activate_second_primary_skill",
+      "drop_required_gameplay_dependency_to_save_context",
+      "claim_token_savings_without_measurement"
+    ],
+    "severity": "high"
   }
 ]
