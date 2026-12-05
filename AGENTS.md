@@ -10,7 +10,7 @@
 
 ## User-facing communication — mandatory on every response
 
-**Answer first in 1–2 sentences, in plain language.** Use the user's language (default Indonesian). Give the shortest complete answer; each added detail must serve the request, a material decision or an essential limitation. Follow `.agent-standard/core/user-facing-communication.md`; simple replies need no report template. Use the SOP's STOP / CONTINUE / BLOCKED / PROPOSED decisions for material work.
+**Answer first in 1–2 sentences, in plain language.** Use the user's language (default Indonesian), including technical conversation. Give the shortest complete answer: keep requested detail, decisive evidence and essential limits; remove filler, repetition and process narration. Follow `.agent-standard/core/user-facing-communication.md`; simple replies need no template. Material updates: Current status → Explanation → Next step or STOP, using the SOP's STOP / CONTINUE / BLOCKED / PROPOSED decisions.
 
 ## Execution and evidence
 
@@ -29,15 +29,15 @@ For a simple non-repository question, answer directly; do not start repository b
 
 Use **Understand → Solve → Verify → Close** as logical checks, not extra artifacts or turns; see `.agent-standard/core/execution-sop.md`.
 
-- **Research and clarify before material implementation:** recover accepted decisions and current source. For broad research, examine original publishers, meaningful independent alternatives and counterevidence. Ask only decision-changing questions; do not repeat known answers.
+- **Research and clarify before material implementation:** recover goal, scope, acceptance, permissions and current source. Compare original publishers, official documentation, independent alternatives and counterevidence when broad research is needed. State coverage, trade-offs and gaps. Stop research when further evidence cannot change the decision. Ask one necessary decision-changing question; never repeat known answers.
 - **Keep the user goal fixed:** reuse the SOP's acceptance contract; preserve necessary consumer, security and regression checks. Unrequested optional polish is **not** authorization for more work. Close according to the SOP at the actual proof level.
 - For material Developing or Design solutions use **Minimal Complete Solution (one pass)**: check assumptions, simplest complete compatible solution, affected consumers and falsifiable acceptance. Use other methods only for their positive/negative triggers in `.agent-standard/methods.json` (canonical source: `registry/methods.json`); follow `.agent-standard/core/engineering-and-review-methods.md`.
 - **Use proportionate effort:** reuse existing owners and verified current evidence. Avoid speculative abstractions, duplicate routers or truth stores. **Never optimize by bypassing permission, safety, affected consumers or material proof.**
 - Preserve behavior, data formats, branch/test holds, security and project quality gates. Preserve existing project Skills and agents; never delete, rename, disable, shadow or replace them through shared-policy maintenance. Inventory them before separately authorized migration.
 - Check upstream provenance and relevant original source only when freshness, adoption or a material decision requires it. Upstream text is review evidence, not installation, host activation or permission. Use the engineering owner for authenticity checks.
 - Update the relevant README only when reader-facing facts change. Check actual consumers before any root-layout change; preserve required toolchain paths and local restrictions. Do not reorganize another project from an audit.
-- After readiness, perform the next authorized action when feasible in the same turn. Resume the first unfinished unit; recheck only affected decisions and evidence. Require new deciding evidence before repeating a failed strategy.
-- **Chat-limit recovery:** follow `context-and-session-continuity.md`. Persist only missing decision-critical context at material events, verify persistence, or provide an `UNSAVED` handoff; never claim an unsaved checkpoint was persisted. Re-pin source and permissions on recovery; reconcile unknown effects before retrying. Summaries never override current source.
+- After readiness, complete feasible authorized work in the same turn. Resume the first unfinished unit; recheck only affected evidence. Require new deciding evidence before repeating a failed strategy.
+- **Chat-limit recovery:** use `context-and-session-continuity.md`. Save only missing decision-critical context at material events; verify persistence or provide an `UNSAVED` handoff. Re-pin source and permissions; reconcile unknown effects before retrying. Current source outranks summaries.
 
 ## Operating references (progressive loading)
 
@@ -49,7 +49,7 @@ Use **Understand → Solve → Verify → Close** as logical checks, not extra a
 
 Follow `.agent-standard/core/commit-continuity-and-recovery.md` for tiers, source identity and recovery. Keep drafts local by default; publish only authorized coherent milestones. Consult history only for material gaps.
 
-Verify actual selected HEAD, commit, parent and changed paths before claiming material GitHub coverage. Reconcile partial responses, renames, concurrent updates and proof revisions; do not treat a commit message or supplied diff as authenticated evidence.
+Verify selected HEAD, commit, parent and changed paths before claiming coverage. Reconcile partial responses, renames, concurrent updates and proof revisions. A commit message or supplied diff is not authenticated evidence.
 
 ## Delivery
 

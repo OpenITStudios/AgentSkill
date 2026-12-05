@@ -181,3 +181,7 @@ Reuse GOV-351–GOV-365 and existing Adaptive Optimization cases. Three addition
 ## Shortest complete answer — reuse existing cases
 
 Reuse GOV-067–GOV-084, GOV-237–GOV-249 and GOV-369–GOV-372 for direct answers, copyable deliverables, nonduplicated status, decision-first advice, requested technical depth and proof/permission preservation. In a matched comparison, check complete requested content and critical facts before unnecessary content and repeated claims; never equate a word-count reduction with comprehension or token savings. Authored response contrasts can challenge source guidance but are not independent model observations. No new case identities or runner are required.
+
+## Markdown clarity and workspace-language alignment
+
+Reuse the existing communication and workflow cases, especially GOV-067–GOV-084, GOV-237–GOV-249 and GOV-369–GOV-372. Compare source instructions for retained authority, triggers, action, limits, exact identifiers and acceptance before considering length. Check that Indonesian technical conversation remains Indonesian while repository artifacts use their required language. Mandatory safety/evidence gates, requested technical detail and a real next decision outrank brevity. No fixed file or response length target, new runner or measured behavior claim.

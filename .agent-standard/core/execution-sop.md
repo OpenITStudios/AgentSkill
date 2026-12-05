@@ -18,7 +18,7 @@ Use one workflow: **Understand → Solve → Verify → Close**. These are logic
 
 ## Universal scope
 
-Use the same workflow for source development, production, research, review and validation. Direct answers need no repository boot, formal brief, Skill or Harness when none adds value. Developing and Design share one acceptance contract: technical feasibility and approved experience must both fit. Domain owners retain product-specific procedures, tools, data and acceptance; the shared standard grants no extra authority.
+Apply this workflow to research, review, development, production and validation. Direct answers need no repository boot, brief, Skill or Harness when none adds value. Developing and Design share one acceptance contract covering feasibility and approved experience. Domain owners retain their procedures, tools, data and acceptance; this standard grants no authority.
 
 ## Understand
 
@@ -58,13 +58,13 @@ Use the `decision-routing-and-ownership.md` readiness decision after inspecting 
 
 ### Bounded reasoning with the selected model
 
-Use the user's selected model and effort; neither higher effort nor a model name changes scope, permission or proof requirements. Allocate reasoning to unresolved decisions, competing explanations and material risks, not routine narration or repeated checks. Make the next decision explicit in working context: what must be decided, which evidence could change it, and which check settles it. Reuse the existing acceptance contract instead of producing a separate reasoning artifact.
+Use the selected model and effort; neither changes scope, permission or proof. Spend reasoning on unresolved decisions, competing explanations and material risks. Identify the deciding evidence and smallest useful check in the existing acceptance contract. Avoid routine narration, repeated checks and separate reasoning artifacts.
 
 For a clear known-owner task, use one compact pass. If context, dependencies or tool capacity require decomposition, establish shared contracts and order coherent acceptance units by dependency. Keep mutually dependent changes (including cycles) together; combine adjacent units when separation adds no verification value. Retain evidence and unresolved assumptions; integrate against original acceptance and affected consumers. Never publish a broken intermediate state or lower a gate to fit model capacity. Resolve material uncertainty with the smallest discriminating evidence or one decision-changing question; otherwise block the affected action.
 
 ### Progress after readiness
 
-Once the existing acceptance contract is ready, execute the first unfinished authorized unit in the same turn when feasible. Inspect its immediate effects before advancing; commit coherent units locally when authorized and push only authorized milestones. Before ending the turn, reconcile requested result and actual receipts; perform any remaining feasible authorized action instead of reporting CONTINUE. A status-only reply without an attempted feasible action is an omission, not progress or a blocker. Do not split settled work into approval turns or expose each logical check as a separate milestone; a consequential unresolved choice or separately required approval still blocks the affected action. For actual interruptions, retain completed evidence and the next unfinished action in the existing checkpoint; report the observed limit, never invented tool unavailability or hidden budget predictions. Continue independent safe work and use `tool-contracts-and-reliability.md` for recovery.
+When ready, execute the first unfinished authorized unit. Inspect its effects before advancing; commit coherent units locally when authorized and push only authorized milestones. Before replying, reconcile requested result and actual receipts; complete remaining feasible authorized work in the same turn. Do not report progress without attempting feasible action or split settled work into approval turns. Block affected actions for consequential unresolved choices or required separate approval; continue independent permitted work. On actual interruption, retain evidence and the next unfinished action in the existing checkpoint, report the observed limit, and use `tool-contracts-and-reliability.md` for recovery. Never invent unavailable tools or hidden budget predictions.
 
 ### Source efficiency
 
@@ -120,5 +120,4 @@ Use `commit-continuity-and-recovery.md` for **NORMAL** (five continuity fields),
 When required verification needs another environment, consolidate the handoff around the exact revision, applicable checks and remaining evidence. Follow the repository policy and current authorization.
 
 ### Report and STOP
-**User-facing presentation must follow `user-facing-communication.md`:** answer first; write for the reader, not for the tool log; use a compact start-to-end diagram for complex flows when it is clearer; make technical details optional and never obscure uncertainty or source-only proof.
-Return concise: goal/result, repository/ref+SHA, changed owner/files, checks actually run and outcomes, pending proof, known risk, next authorized dependency. Use the reporting decision above. Stop the affected action when denied or retries add no evidence.
+Follow `user-facing-communication.md`. Report the result first, then repository/ref+SHA, changed owner/files, actual checks, material risk and pending proof. Use the reporting decision above; keep optional details out of the main answer. Stop denied actions and retries that add no evidence.
