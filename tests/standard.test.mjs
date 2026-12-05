@@ -137,7 +137,7 @@ test('chat-limit recovery preserves checkpoint, origin and permission boundaries
   assert.match(recovery, /Assume the old chat was deleted and no Project or Memory is available/);
   assert.match(context, /Known owner: read the relevant original source directly/);
   assert.match(context, /A new chat without those bytes must read required source again/);
-  for (let i = 402; i <= 406; i++) {
+  for (let i = 402; i <= 409; i++) {
     assert.ok(cases.some(c => c.id === 'GOV-' + i), 'missing selective-context case GOV-' + i);
   }
 });
@@ -206,6 +206,7 @@ test('Adaptive workflow preserves commit safety', async () => {
   assert.match(sop, /Understand → Solve → Verify → Close/);
   assert.match(toolPolicy, /A checked file blob SHA is not a branch-HEAD lease/);
   assert.match(toolPolicy, /One complete GitHub commit receipt can establish commit SHA, parent and changed paths/);
+  assert.match(toolPolicy, /never filter away a failure or uncertainty that changes the decision/);
   const cases = JSON.parse(casesText).cases;
   for (let i = 268; i <= 273; i++) assert.ok(cases.some(c => c.id === 'GOV-' + i));
 });

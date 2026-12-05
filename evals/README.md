@@ -217,3 +217,7 @@ Cold start with no prior chat, decision-only checkpoint, no-op when existing sou
 ## Selective repository context (GOV-402–GOV-406)
 
 Known-owner direct reads, incomplete or wrong-ref discovery, Rust indirect consumers, missing source bytes after chat deletion, and private lossy-digest pressure. Compare against the same pinned source and acceptance using existing host evaluation; measure retrieved context and total cost only with observed counters. These contrasts are normative, not executed results.
+
+## Context efficiency (GOV-407–GOV-409)
+
+Programmatic filtering with mixed outcomes, delta-only continuation with complete deliverables, and host-controlled context limits. Reuse the existing quality-first baseline/candidate evaluation; measure actual emitted context and token usage separately when observable. Normative cases, not executed results.

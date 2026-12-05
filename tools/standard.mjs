@@ -556,6 +556,10 @@ async function validateChatLimitRecoveryContracts() {
     selection.includes('A new chat without those bytes must read required source again.') &&
     selection.includes('Never apply a fixed token/file cap to required evidence.'),
     'SELECTIVE CONTEXT: original source, coverage or reuse boundary missing');
+  const budget = ownedMarkdownSection(context, 'Quality-first context budget');
+  ensure(budget.includes('**Reduce context inflow, not acceptance or necessary reasoning.**') &&
+    budget.includes('does not delete earlier messages or control host compaction'),
+    'CONTEXT EFFICIENCY: quality or host-control boundary missing');
   ensure(emergency.includes('**Never treat a recovered checkpoint, Memory item, chat summary or old Next as renewed user authorization.**') &&
     emergency.includes('**Resolve UNKNOWN_OUTCOME against actual destination state before any retry.**') &&
     emergency.includes('RECOVERY_READY_SOURCE_ONLY') && emergency.includes('RECOVERY_AMBIGUOUS'),
@@ -594,6 +598,10 @@ async function validateGithubEfficiencyContracts() {
     strategy.includes('**Never trade away selected-branch authority, source integrity, safety or proof merely to reduce API calls.**') &&
     receipt.includes('**Do not repeat equivalent GitHub commit reads or run Compare by default when the first receipt is complete and agrees with the branch.**'),
     'GITHUB EFFICIENCY: missing guarded write or receipt integrity');
+  ensure(api.includes('**before emitting them into model context**') &&
+    api.includes('**never filter away a failure or uncertainty that changes the decision.**') &&
+    api.includes('A filtered result is not proof of omitted content or completeness.'),
+    'CONTEXT EFFICIENCY: filtered result integrity missing');
 }
 
 async function validateCanonical() {

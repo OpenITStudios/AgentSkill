@@ -17,11 +17,13 @@ Use the current acceptance unit to select source, not the size of the repository
 
 ## Stable instruction prefix / volatile task tail
 
-Keep reusable instructions stable; keep current user delta, HEAD, selected model/asset, observations and pending checks in a **bounded dynamic tail**, not global `AGENTS.md` or shared Skills. Host caching is host-controlled; identical bytes prove neither cache hits nor token savings. Indexes and summaries are discovery aids, not authoritative current source.
+Keep reusable instructions stable; keep current user delta, HEAD, selected model/asset, observations and pending checks in a **bounded dynamic tail**, not global `AGENTS.md` or shared Skills. Reuse the existing acceptance contract and checkpoint; carry forward only changed decisions, relevant unresolved facts and required evidence. Do not repeat settled plans, policies, source, research or receipts in intermediate outputs when their required contents remain available and valid. Reopen them only on a material change, uncertainty or lost context; never assume a summary or pointer contains the original source. Honor requested complete artifacts and explanations. Indexes and summaries are discovery aids, not authoritative current source.
 
 ## Quality-first context budget
 
-Assess overlong instructions for genuinely repeated text and redundant authority, not merely character count. A required quality constraint or visual acceptance witness must not be discarded to meet an arbitrary size threshold. Measure **cost to accepted result** (time/tool work/retry/corrections and real token telemetry if actually available) after checking acceptance quality. Do not promise exact allowance reduction from file size alone.
+**Reduce context inflow, not acceptance or necessary reasoning.** Remove redundant instructions and avoid repeating already available material; use scoped, filtered tool results under `tool-contracts-and-reliability.md`. Spend reasoning on unresolved decisions, safety and failure cases; use deterministic checks for settled mechanical work. Preserve all required quality constraints, original source, visual witnesses and material unknowns. No fixed token/file quota, routine re-summary or automatic chat restart.
+
+In standalone ChatGPT, reducing newly added context does not delete earlier messages or control host compaction, caching, hidden reasoning or context limits. Do not claim an instruction or summary frees existing tokens, extends a chat by a specific amount or changes the selected model/effort. If required information is no longer available, recover from the verified repository checkpoint and source. Measure **cost to accepted result** with the existing evaluation policy; report unmeasured savings as such.
 
 ## Evidence invalidation
 
