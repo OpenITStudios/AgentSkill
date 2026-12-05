@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { cp, mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT } from '../tools/standard-common.mjs';
+import { loadEvalCorpus } from '../tools/eval-corpus.mjs';
+
+test('evaluation shards preserve index coverage and reject invalid storage', async () => {
+  const original = await loadEvalCorpus(ROOT);
+  const root = await mkdtemp(join(tmpdir(), 'oits-eval-corpus-'));
+  try {
+    await cp(join(ROOT, 'evals'), join(root, 'evals'), { recursive: true });
+    const indexPath = join(root, 'evals/cases.json');
+    const raw = await readFile(indexPath, 'utf8');
+    const index = JSON.parse(raw);
+    const first = join(root, 'evals', index.shards[0].path);
+    const firstRaw = await readFile(first, 'utf8');
+    assert.deepEqual(await loadEvalCorpus(root), original);
+    const mutateIndex = async (mutate, pattern) => {
+      const candidate = JSON.parse(raw);
+      mutate(candidate);
+      await writeFile(indexPath, JSON.stringify(candidate));
+      await assert.rejects(loadEvalCorpus(root), pattern);
+      await writeFile(indexPath, raw);
+    };
+    await mutateIndex(x => { x.status = 'EXECUTED'; }, /eval corpus cannot claim/);
+    await mutateIndex(x => { x.shards[0].path = '../escape.json'; }, /invalid evaluation shard path/);
+    await mutateIndex(x => { x.shards.push(x.shards[0]); }, /duplicate evaluation shard path/);
+    await mutateIndex(x => { x.shards[1].first = x.shards[0].last; }, /overlapping evaluation shard range/);
+    await mutateIndex(x => { x.shards[0].last = x.shards[0].first; }, /evaluation shard bounds mismatch/);
+    const records = JSON.parse(firstRaw);
+    records[1] = records[0];
+    await writeFile(first, JSON.stringify(records));
+    await assert.rejects(loadEvalCorpus(root), /unordered\/duplicate\/out-of-range/);
+    await writeFile(first, firstRaw);
+    const incomplete = JSON.parse(firstRaw);
+    incomplete.splice(1, 1);
+    await writeFile(first, JSON.stringify(incomplete));
+    await assert.rejects(loadEvalCorpus(root), /missing evaluation case in indexed range/);
+    await writeFile(first, firstRaw);
+    const orphan = join(root, 'evals/cases/orphan.json');
+    await writeFile(orphan, '[]');
+    await assert.rejects(loadEvalCorpus(root), /unlisted or missing evaluation shard/);
+    await rm(orphan);
+    await rm(first);
+    await assert.rejects(loadEvalCorpus(root), /ENOENT/);
+    await writeFile(first, firstRaw);
+    assert.deepEqual(await loadEvalCorpus(root), original);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

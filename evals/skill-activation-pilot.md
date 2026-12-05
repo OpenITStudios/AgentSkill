@@ -1,6 +1,6 @@
 # Frozen Skill Activation Pilot
 
-**Work:** `skill-activation-reliability` · **Status:** `NORMATIVE_NOT_EXECUTED`. This is a source-authored comparison protocol, **not** evidence that Codex, Claude Code or OpenCode loaded any Skill. It uses the existing cases GOV-211–GOV-220 from [`cases.json`](cases.json), frozen in [`skill-activation-pilot.json`](skill-activation-pilot.json).
+**Work:** `skill-activation-reliability` · **Status:** `NORMATIVE_NOT_EXECUTED`. This is a source-authored comparison protocol, **not** evidence that Codex, Claude Code or OpenCode loaded any Skill. It uses the existing cases GOV-211–GOV-220 from the [corpus index](cases.json), frozen in [`skill-activation-pilot.json`](skill-activation-pilot.json).
 
 This frozen protocol and its JSON case IDs describe the historical pre-consolidation Skill architecture. For the current candidate, use GOV-334–GOV-346 and the same observation/safety requirements, with arm-specific expected identities. Do not alter historical expectations or mix identity denominators.
 

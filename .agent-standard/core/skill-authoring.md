@@ -28,7 +28,7 @@ The **frontmatter description is the first-stage routing contract**. State one c
 
 Use the existing `decision-routing-and-ownership.md` table. A target repository's domain production Skill stays its owner; central methods support rather than replace it. **Do not force a Skill for a bounded known-owner fix.** Discovered files, host-advertised Skills and actually loaded Skills are different evidence levels.
 
-For material changes to activation rules, author relevant **positive, negative, collision and unavailable-host** cases in `evals/cases.json`. Static checks cover metadata and route structure, not real model selection. Correct L1 routing requires later authorized host traces for both activation and abstention; preserve original Skills, agents, permissions and holds.
+For material changes to activation rules, author relevant **positive, negative, collision and unavailable-host** cases in the central corpus indexed by `evals/cases.json`. Static checks cover metadata and route structure, not real model selection. Correct L1 routing requires later authorized host traces for both activation and abstention; preserve original Skills, agents, permissions and holds.
 
 ## Minimal skill contract
 1. YAML `name` and `description` with explicit scope.

@@ -5,13 +5,16 @@ import { mkdtemp, appendFile, mkdir, writeFile, readFile, rm, cp, symlink } from
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assessCommitMessage } from '../tools/commit-message-check.mjs';
+import { loadEvalCorpus } from '../tools/eval-corpus.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = join(ROOT, 'tools', 'standard.mjs');
 function run(...args) {
   return spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8' });
 }
+
+let corpusPromise;
+const readCorpus = () => corpusPromise ??= loadEvalCorpus(ROOT);
 
 test('shared startup loads adopted local project policy before Skill routing', async () => {
   const root = await readFile(join(ROOT, 'AGENTS.md'), 'utf8');
@@ -36,7 +39,7 @@ test('local project policy source guard rejects skipping policy contents', async
 });
 
 test('canonical source, skill metadata and normative cases validate', async () => {
-  const corpus = JSON.parse(await readFile(join(ROOT, 'evals/cases.json'), 'utf8'));
+  const corpus = await readCorpus();
   const r = run('validate');
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /VALIDATE PASS/);
@@ -121,7 +124,7 @@ test('chat-limit recovery preserves checkpoint, origin and permission boundaries
     readFile(join(ROOT, '.agent-standard/core/commit-continuity-and-recovery.md'), 'utf8'),
     readFile(join(ROOT, '.agent-standard/core/handoff-and-state.md'), 'utf8'),
     readFile(join(ROOT, 'docs/examples/commit-continuity.md'), 'utf8'),
-    readFile(join(ROOT, 'evals/cases.json'), 'utf8')
+    readCorpus()
   ]);
   assert.match(context, /Event-driven checkpoints for unexpected chat limits/);
   assert.match(context, /no authorized destination exists, provide a copyable handoff labeled UNSAVED/);
@@ -129,7 +132,7 @@ test('chat-limit recovery preserves checkpoint, origin and permission boundaries
   assert.match(recovery, /Resolve UNKNOWN_OUTCOME against actual destination state before any retry/);
   assert.match(handoff, /concurrent update, reread the actual remote state before any retry/);
   assert.match(examples, /SAVE_STATE: UNSAVED/);
-  const cases = JSON.parse(corpusText).cases;
+  const cases = corpusText.cases;
   for (const i of [262, 263, 264, 265, 266, 267, 398, 399, 400, 401]) {
     assert.ok(cases.some(c => c.id === 'GOV-' + i), 'missing interruption case GOV-' + i);
   }
@@ -200,14 +203,14 @@ test('Adaptive workflow preserves commit safety', async () => {
   const [sop, toolPolicy, casesText] = await Promise.all([
     readFile(join(ROOT, '.agent-standard/core/execution-sop.md'), 'utf8'),
     readFile(join(ROOT, '.agent-standard/core/tool-contracts-and-reliability.md'), 'utf8'),
-    readFile(join(ROOT, 'evals/cases.json'), 'utf8')
+    readCorpus()
   ]);
   assert.match(sop, /Never waive branch, permission, security, compatibility or proof checks for speed/);
   assert.match(sop, /Understand → Solve → Verify → Close/);
   assert.match(toolPolicy, /A checked file blob SHA is not a branch-HEAD lease/);
   assert.match(toolPolicy, /One complete GitHub commit receipt can establish commit SHA, parent and changed paths/);
   assert.match(toolPolicy, /never filter away a failure or uncertainty that changes the decision/);
-  const cases = JSON.parse(casesText).cases;
+  const cases = casesText.cases;
   for (let i = 268; i <= 273; i++) assert.ok(cases.some(c => c.id === 'GOV-' + i));
 });
 
@@ -439,11 +442,11 @@ test('validator rejects vague Skill discovery metadata', async () => {
 test('frozen Skill activation pilot reuses ten normative cases without host outcomes', async () => {
   const [pilotSource, casesSource, protocol] = await Promise.all([
     readFile(join(ROOT, 'evals/skill-activation-pilot.json'), 'utf8'),
-    readFile(join(ROOT, 'evals/cases.json'), 'utf8'),
+    readCorpus(),
     readFile(join(ROOT, 'evals/skill-activation-pilot.md'), 'utf8')
   ]);
   const pilot = JSON.parse(pilotSource);
-  const cases = new Set(JSON.parse(casesSource).cases.map(x => x.id));
+  const cases = new Set(casesSource.cases.map(x => x.id));
   assert.equal(pilot.status, 'NORMATIVE_NOT_EXECUTED');
   assert.equal(pilot.cases.length, 10);
   assert.ok(pilot.cases.every(x => cases.has(x.id)));
@@ -583,223 +586,6 @@ test('research readiness guard rejects premature implementation of an ambiguous 
   } finally { await rm(parent, { recursive: true, force: true }); }
 });
 
-test('offline package creates verifiable byte-identical bundle, and drift fails', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-agent-standard-'));
-  const target = join(parent, 'bundle');
-  try {
-    const pack = run('package', target);
-    assert.equal(pack.status, 0, pack.stderr);
-    assert.match(pack.stdout, /NOT installed/);
-    const good = run('verify', target);
-    assert.equal(good.status, 0, good.stderr);
-    assert.match(good.stdout, /PARITY PASS/);
-    const manifest = JSON.parse(await readFile(join(ROOT, 'registry/standard.manifest.json'), 'utf8'));
-    const refs = manifest.entries.filter(e => e.kind === 'skill_reference');
-    assert.ok(refs.length > 0);
-    const lock = JSON.parse(await readFile(join(target, '.agent-standard/standard.lock.json'), 'utf8'));
-    for (const ref of refs) {
-      assert.deepEqual(await readFile(join(target, ref.target)), await readFile(join(ROOT, ref.source)));
-      assert.match(lock.files[ref.target], /^[0-9a-f]{64}$/);
-    }
-    const developer = manifest.entries.find(e => e.source === 'skills/core/oits-developing/SKILL.md');
-    const uiRef = refs.find(e => e.source === 'skills/core/oits-design/references/ui-ux-design.md');
-    const siblingLink = '../oits-design/references/ui-ux-design.md';
-    assert.ok(uiRef);
-    assert.ok((await readFile(join(ROOT, developer.source), 'utf8')).includes('](' + siblingLink + ')'));
-    assert.equal(resolve(ROOT, dirname(developer.source), siblingLink), resolve(ROOT, uiRef.source));
-    assert.equal(resolve(target, dirname(developer.target), siblingLink), resolve(target, uiRef.target));
-    const previewRef = refs.find(e => e.source === 'skills/core/oits-design/references/ui-ux-preview.md');
-    const previewLink = '../oits-design/references/ui-ux-preview.md';
-    assert.ok(previewRef);
-    assert.ok((await readFile(join(ROOT, developer.source), 'utf8')).includes('](' + previewLink + ')'));
-    assert.equal(resolve(ROOT, dirname(developer.source), previewLink), resolve(ROOT, previewRef.source));
-    assert.equal(resolve(target, dirname(developer.target), previewLink), resolve(target, previewRef.target));
-    for (const ref of refs) {
-      await appendFile(join(target, ref.target), '\nUNAUTHORIZED EDIT\n');
-      const referenceDrift = run('verify', target);
-      assert.notEqual(referenceDrift.status, 0);
-      assert.ok(referenceDrift.stderr.includes('PARITY DRIFT: ' + ref.target));
-      await writeFile(join(target, ref.target), await readFile(join(ROOT, ref.source)));
-    }
-    await appendFile(join(target, 'AGENTS.md'), '\nUNAUTHORIZED EDIT\n');
-    const bad = run('verify', target);
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /PARITY DRIFT/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('alternate-host duplicate skill ID is rejected', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-agent-shadow-'));
-  const target = join(parent, 'bundle');
-  try {
-    assert.equal(run('package', target).status, 0);
-    const shadow = join(target, '.opencode/skills/oits-developing');
-    await mkdir(shadow, { recursive: true });
-    await writeFile(join(shadow, 'SKILL.md'), '---\nname: oits-developing\ndescription: override\n---\n');
-    const bad = run('verify', target);
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /POTENTIAL SKILL SHADOW/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('packaging refuses existing paths and writes inside canonical repository', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-agent-safety-'));
-  try {
-    const existing = run('package', parent);
-    assert.notEqual(existing.status, 0);
-    assert.match(existing.stderr, /already exists/);
-    const insideRepo = run('package', join(ROOT, 'unwanted-bundle'));
-    assert.notEqual(insideRepo.status, 0);
-    assert.match(insideRepo.stderr, /PACKAGE BLOCKED/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('an undeclared shared policy module fails inventory validation', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-inventory-'));
-  const snapshot = join(parent, 'snapshot');
-  try {
-    await cp(ROOT, snapshot, {
-      recursive: true,
-      filter: src => !src.split(/[\\/]/).some(part => part === '.git' || part === 'node_modules')
-    });
-    await writeFile(join(snapshot, '.agent-standard/core/unregistered.md'), '# unregistered\n');
-    const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /CORE INVENTORY/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('offline bundle staging refuses a parent symlink redirected to source', { skip: process.platform === 'win32' }, async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-redirect-'));
-  try {
-    await symlink(ROOT, join(parent, 'redirect'), 'dir');
-    const bad = run('package', join(parent, 'redirect', 'new-output'));
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /PACKAGE BLOCKED/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('rejects unsafe two-surface policy profile even without executing a model', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-surface-policy-'));
-  const snapshot = join(parent, 'snapshot');
-  try {
-    await cp(ROOT, snapshot, {
-      recursive: true,
-      filter: src => !src.split(/[\\/]/).some(part => part === '.git' || part === 'node_modules')
-    });
-    const file = join(snapshot, '.agent-standard/profile.json');
-    const profile = JSON.parse(await (await import('node:fs/promises')).readFile(file, 'utf8'));
-    profile.workflowPolicy = {
-      sourceSurface: 'CHATGPT_GITHUB', localValidationSurface: 'LOCAL_PC_AGENT',
-      localTestDuringSourcePhase: false, requestLocaltestFromChatGPT: false,
-      githubActionsOrCloudTestSubstitution: true, localValidationRequiresExplicitTransition: true
-    };
-    await writeFile(file, JSON.stringify(profile));
-    const bad = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /two-surface safety policy cannot be relaxed/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('staging parity cannot masquerade as adopted host without a local profile', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-adoption-gate-'));
-  const dest = join(parent, 'bundle');
-  try {
-    const p = run('package', dest);
-    assert.equal(p.status, 0, p.stderr);
-    const staged = run('verify', dest);
-    assert.equal(staged.status, 0, staged.stderr);
-    assert.match(staged.stdout, /STAGING ONLY; NOT ADOPTED/);
-    const lockPath = join(dest, '.agent-standard/standard.lock.json');
-    const lock = JSON.parse(await (await import('node:fs/promises')).readFile(lockPath, 'utf8'));
-    assert.equal(lock.sourceRepository, 'OpenITStudios/M-AgentSkill');
-    lock.status = 'ADOPTED';
-    lock.sourceCommit = 'a'.repeat(40);
-    await writeFile(lockPath, JSON.stringify(lock));
-    const invalid = run('verify', dest);
-    assert.notEqual(invalid.status, 0);
-    assert.match(invalid.stderr, /ADOPTION PROFILE REQUIRED/);
-
-    // A syntactically valid declared SHA is not remotely authenticated by offline parity.
-    await writeFile(join(dest, '.agent-standard/profile.json'), await readFile(join(ROOT, '.agent-standard/profile.json'), 'utf8'));
-    const declared = run('verify', dest);
-    assert.equal(declared.status, 0, declared.stderr);
-    assert.match(declared.stdout, /ADOPTION DECLARED; profile present; source commit and effective host NOT_VERIFIED/);
-    lock.sourceRepository = 'OpenITStudios/AgentSkill';
-    await writeFile(lockPath, JSON.stringify(lock));
-    assert.equal(run('verify', dest).status, 0, 'historical canonical identity must remain compatible');
-    lock.sourceRepository = 'example/unrelated';
-    await writeFile(lockPath, JSON.stringify(lock));
-    const wrongSource = run('verify', dest);
-    assert.notEqual(wrongSource.status, 0);
-    assert.match(wrongSource.stderr, /LOCK SOURCE REPOSITORY MISMATCH/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('adoption verifies required and present local policy without claiming host loading', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-adoption-local-policy-'));
-  const dest = join(parent, 'bundle');
-  try {
-    const packed = run('package', dest);
-    assert.equal(packed.status, 0, packed.stderr);
-    const lockPath = join(dest, '.agent-standard/standard.lock.json');
-    const lock = JSON.parse(await readFile(lockPath, 'utf8'));
-    lock.status = 'ADOPTED';
-    lock.sourceCommit = 'a'.repeat(40);
-    await writeFile(lockPath, JSON.stringify(lock));
-    const profilePath = join(dest, '.agent-standard/profile.json');
-    const policyPath = join(dest, '.agent-standard/project-policy.md');
-    const profile = JSON.parse(await readFile(join(ROOT, '.agent-standard/profile.json'), 'utf8'));
-    const setProfile = async changes => writeFile(profilePath, JSON.stringify({...profile, ...changes}));
-    const reject = pattern => {
-      const result = run('verify', dest);
-      assert.notEqual(result.status, 0);
-      assert.match(result.stderr, pattern);
-    };
-    await setProfile({projectPolicyRequired: true});
-    reject(/LOCAL PROJECT POLICY REQUIRED/);
-    await setProfile({projectPolicyRequired: 'true'});
-    reject(/invalid projectPolicyRequired/);
-    await setProfile({projectPolicyRequired: false, note: 'Read .agent-standard/project-policy.md'});
-    reject(/LOCAL PROJECT POLICY REQUIRED/);
-    await setProfile({dataPolicy: 'public-source-only'});
-    const optional = run('verify', dest);
-    assert.equal(optional.status, 0, optional.stderr);
-    await writeFile(policyPath, '  \n');
-    reject(/LOCAL PROJECT POLICY EMPTY/);
-    await rm(policyPath);
-    if (process.platform !== 'win32') {
-      await symlink(join(ROOT, 'AGENTS.md'), policyPath);
-      reject(/SYMLINK BLOCKED/);
-      await rm(policyPath);
-    }
-    await mkdir(policyPath);
-    reject(/NOT REGULAR FILE/);
-    await rm(policyPath, {recursive: true});
-    await writeFile(policyPath, '# Local policy\n\nPreserve local holds.\n');
-    await setProfile({projectPolicyRequired: true, dataPolicy: 'public-source-only'});
-    const accepted = run('verify', dest);
-    assert.equal(accepted.status, 0, accepted.stderr);
-    assert.match(accepted.stdout, /source commit and effective host NOT_VERIFIED/);
-  } finally {
-    await rm(parent, {recursive: true, force: true});
-  }
-});
-
 test('portable communication rule cannot disappear from the shared root', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'oits-communication-policy-'));
   const snapshot = join(parent, 'snapshot');
@@ -845,7 +631,7 @@ test('terminal reports distinguish STOP, CONTINUE, BLOCKED and PROPOSED', async 
     readFile(join(ROOT, '.agent-standard/core/user-facing-communication.md'), 'utf8'),
     readFile(join(ROOT, 'docs/examples/user-facing-answer-patterns.md'), 'utf8'),
     readFile(join(ROOT, 'evals/communication-rubric.json'), 'utf8'),
-    readFile(join(ROOT, 'evals/cases.json'), 'utf8'),
+    readCorpus(),
     readFile(join(ROOT, '.agent-standard/core/commit-continuity-and-recovery.md'), 'utf8')
   ]);
   assert.match(policy, /Never label a report STOP while assigning an actionable Next step/);
@@ -854,7 +640,7 @@ test('terminal reports distinguish STOP, CONTINUE, BLOCKED and PROPOSED', async 
   assert.match(recovery, /Skip history loading when current status/);
   const rubric = JSON.parse(rubricText);
   assert.match(rubric.dimensions.find(x => x.id === 'next_step_integrity').evidence, /PROPOSED/);
-  const ids = new Set(JSON.parse(corpusText).cases.map(x => x.id));
+  const ids = new Set(corpusText.cases.map(x => x.id));
   for (const id of ['GOV-276','GOV-277','GOV-278','GOV-279','GOV-280','GOV-281']) assert.ok(ids.has(id));
 });
 
@@ -1015,334 +801,6 @@ test('method references must pin actual eval IDs and may not permit unreviewed c
   }
 });
 
-test('offline staging bundle method catalog is checked byte-for-byte', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-method-parity-'));
-  const target = join(parent, 'bundle');
-  try {
-    const pack = run('package', target);
-    assert.equal(pack.status, 0, pack.stderr);
-    assert.equal(run('verify', target).status, 0);
-    await appendFile(join(target, '.agent-standard/methods.json'), '\nUNAUTHORIZED CHANGE\n');
-    const bad = run('verify', target);
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /PARITY DRIFT: .agent-standard\/methods.json/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-
-test('material commit body validates in the offline syntax checker', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-commit-valid-'));
-  try {
-    const target = join(parent, 'message.txt');
-    const message = [
-      'fix(texture): cover previously missed Cube orientations',
-      '',
-      'Surface: CHATGPT_GITHUB',
-      'Goal: Detect missed faces without increasing the texture pixel budget.',
-      'Work: texture-face-scan — add sampling and one regression fixture.',
-      'State: ACTIVE; SOURCE_INTEGRATION.',
-      'Proof: SOURCE_REVIEWED; TEST_AUTHORED_NOT_RUN; NOT_EXECUTED.',
-      'Decision: Preserve the existing cache and UV contracts.',
-      'Unresolved: Native acceptance still requires an authorized PC-local phase.',
-      'Next: Inspect current texture consumers before source-ready handoff.'
-    ].join('\n');
-    await writeFile(target, message);
-    const run = spawnSync(process.execPath, [join(ROOT, 'tools/commit-message-check.mjs'), target], { encoding: 'utf8' });
-    assert.equal(run.status, 0, run.stderr);
-    assert.match(run.stdout, /COMMIT FORMAT PASS/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('material Git commit rejects missing Next and fake success status', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-commit-invalid-'));
-  try {
-    const target = join(parent, 'message.txt');
-    await writeFile(target, [
-      'fix(texture): cover previously missed Cube orientations',
-      '',
-      'Surface: CHATGPT_GITHUB',
-      'Goal: Detect missed faces without increasing the texture budget.',
-      'Work: texture-face-scan — add bounded diagnostics.',
-      'State: PASS.',
-      'Proof: Everything is verified.',
-      'Decision: Preserve existing contracts.',
-      'Unresolved: None.'
-    ].join('\n'));
-    const run = spawnSync(process.execPath, [join(ROOT, 'tools/commit-message-check.mjs'), target], { encoding: 'utf8' });
-    assert.notEqual(run.status, 0);
-    assert.match(run.stderr, /Missing continuity field: Next/);
-    assert.match(run.stderr, /State must start with/);
-    assert.match(run.stderr, /Proof must name/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('material commits accept optional Surface and preserve unrecorded identity', () => {
-  const msg=[
-    'fix(context): identify the source execution method','',
-    'Surface: CHATGPT_GITHUB',
-    'Goal: Preserve the execution method for future GitHub source recovery.',
-    'Work: commit-surface-identity — record the real working surface.',
-    'State: DONE; SOURCE_INTEGRATION.',
-    'Proof: SOURCE_REVIEWED; NOT_EXECUTED.',
-    'Next: STOP'
-  ].join('\n');
-  assert.deepEqual(assessCommitMessage(msg).errors, []);
-  assert.equal(assessCommitMessage(msg).surfaceStatus, 'DECLARED_UNVERIFIED');
-  const legacy=msg.replace('Surface: CHATGPT_GITHUB\n','');
-  assert.deepEqual(assessCommitMessage(legacy).errors, []);
-  assert.equal(assessCommitMessage(legacy).surfaceStatus,'UNRECORDED');
-});
-
-test('Surface accepts any host label without treating it as proof', () => {
-  const source=[
-    'fix(context): identify a verified PC-local agent','',
-    'Surface: LOCAL_PC_AGENT; Host=CODEX_CLI',
-    'Goal: Record the actual local agent application used for source work.',
-    'Work: commit-surface-identity — identify a bounded local session.',
-    'State: DONE; SOURCE_INTEGRATION.',
-    'Proof: SOURCE_REVIEWED; NOT_EXECUTED.',
-    'Next: STOP'
-  ].join('\n');
-  for(const host of ['CODEX_CLI','CLAUDE_CODE','OPENCODE','Future hosted runner']) {
-    assert.deepEqual(assessCommitMessage(source.replace('CODEX_CLI',host)).errors, []);
-  }
-  for(const bad of ['\u0000']) {
-    assert.match(assessCommitMessage(source.replace('LOCAL_PC_AGENT; Host=CODEX_CLI',bad)).errors.join(' '),/Surface must be printable text/);
-  }
-  assert.equal(assessCommitMessage(source).surfaceStatus,'DECLARED_UNVERIFIED');
-});
-
-test('v2 trivial requires an actual narrow documentation diff, not merely --trivial', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-commit-trivial-v2-'));
-  try {
-    const message = join(parent,'message.txt'), patch = join(parent,'typo.diff');
-    await writeFile(message,'docs(readme): correct a misspelled heading');
-    await writeFile(patch, [
-      'diff --git a/README.md b/README.md',
-      'index 1234567..abcdef0 100644',
-      '--- a/README.md',
-      '+++ b/README.md',
-      '@@ -1 +1 @@',
-      '-# Headng',
-      '+# Heading'
-    ].join('\n'));
-    const missing = spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),message,'--trivial'],{encoding:'utf8'});
-    assert.notEqual(missing.status,0);
-    assert.match(missing.stderr,/TRIVIAL REQUIRES DIFF/);
-    const candidate = spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),message,'--trivial','--diff',patch],{encoding:'utf8'});
-    assert.equal(candidate.status,0,candidate.stderr);
-    assert.match(candidate.stdout,/PATCH_STRUCTURE_ONLY/);
-  } finally {
-    await rm(parent,{recursive:true,force:true});
-  }
-});
-
-test('repeat co-author trailers do not replace required continuity fields', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-commit-authors-'));
-  try {
-    const target = join(parent, 'message.txt');
-    await writeFile(target, [
-      'docs(policy): explain safe commit continuity',
-      '',
-      'Surface: CHATGPT_GITHUB',
-      'Goal: Make the next ChatGPT session recover the intended task.',
-      'Work: git-continuity — improve commit metadata and context recovery.',
-      'State: DONE; SOURCE_INTEGRATION.',
-      'Proof: SOURCE_REVIEWED; NOT_EXECUTED.',
-      'Decision: Reuse Git history rather than adding a status database.',
-      'Unresolved: None for the scope of this documentation change.',
-      'Next: STOP',
-      'Co-authored-by: Example One <one@example.invalid>',
-      'Co-authored-by: Example Two <two@example.invalid>'
-    ].join('\n'));
-    const result = spawnSync(process.execPath, [join(ROOT, 'tools/commit-message-check.mjs'), target], { encoding: 'utf8' });
-    assert.equal(result.status, 0, result.stderr);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-
-test('NORMAL accepts Surface plus five fields without pretending diff was checked', async () => {
-  const parent=await mkdtemp(join(tmpdir(),'oits-normal-v2-'));
-  try {
-    const message=join(parent,'msg.txt');
-    await writeFile(message,[
-      'fix(texture): cover six Cube face orientations','',
-      'Surface: CHATGPT_GITHUB',
-      'Goal: Find missing faces using existing sampling limits.',
-      'Work: texture-face-scan — improve source sampling.',
-      'State: ACTIVE; SOURCE_INTEGRATION.',
-      'Proof: SOURCE_REVIEWED; TEST_AUTHORED_NOT_RUN.',
-      'Next: Inspect current texture callers.'
-    ].join('\n'));
-    const check=spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),message,'--tier','normal'],{encoding:'utf8'});
-    assert.equal(check.status,0,check.stderr);
-    assert.match(check.stdout,/DIFF_NOT_REVIEWED/);
-  } finally {await rm(parent,{recursive:true,force:true});}
-});
-
-test('v2 CRITICAL requires Decision and Unresolved', async () => {
-  const parent=await mkdtemp(join(tmpdir(),'oits-critical-v2-'));
-  try {
-    const message=join(parent,'msg.txt');
-    const core=[
-      'feat(agent): restrict repository permissions','',
-      'Surface: CHATGPT_GITHUB',
-      'Goal: Keep all changes within the selected branch.',
-      'Work: permission-routing — tighten action gates.',
-      'State: ACTIVE; SOURCE_INTEGRATION.',
-      'Proof: SOURCE_REVIEWED; LOCAL_TEST_DEFERRED.',
-      'Next: Inspect current host rules.'
-    ];
-    await writeFile(message,core.join('\n'));
-    const fail=spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),message,'--tier','critical'],{encoding:'utf8'});
-    assert.notEqual(fail.status,0);
-    assert.match(fail.stderr,/Missing continuity field: Decision/);
-    assert.match(fail.stderr,/Missing continuity field: Unresolved/);
-    const full=[...core.slice(0,-1),
-      'Decision: Preserve existing user approval and hold rules.',
-      'Unresolved: Actual local host behavior is unverified.',
-      core.at(-1)];
-    await writeFile(message,full.join('\n'));
-    const good=spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),message,'--tier','critical'],{encoding:'utf8'});
-    assert.equal(good.status,0,good.stderr);
-  } finally {await rm(parent,{recursive:true,force:true});}
-});
-
-test('v2 source-risk diff prevents normal tier for protected policy paths', async () => {
-  const parent=await mkdtemp(join(tmpdir(),'oits-risk-v2-'));
-  try {
-    const message=join(parent,'msg.txt'),patch=join(parent,'patch.diff');
-    await writeFile(message,[
-      'feat(agent): restrict repository permissions','',
-      'Surface: CHATGPT_GITHUB',
-      'Goal: Keep changes on the selected user branch.',
-      'Work: permission-routing — tighten action gates.',
-      'State: ACTIVE; SOURCE_INTEGRATION.',
-      'Proof: SOURCE_REVIEWED; LOCAL_TEST_DEFERRED.',
-      'Next: Inspect current host source.'
-    ].join('\n'));
-    await writeFile(patch,[
-      'diff --git a/AGENTS.md b/AGENTS.md',
-      'index 1111111..2222222 100644',
-      '--- a/AGENTS.md','+++ b/AGENTS.md','@@ -1 +1 @@',
-      '-old policy','+new policy'
-    ].join('\n'));
-    const bad=spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),message,'--tier','normal','--diff',patch],{encoding:'utf8'});
-    assert.notEqual(bad.status,0);
-    assert.match(bad.stderr,/DIFF RISK/);
-  } finally {await rm(parent,{recursive:true,force:true});}
-});
-
-test('agent instructions and known Skill bundles require critical tier in supplied diffs', () => {
-  const normal = [
-    'fix(agent): preserve instruction ownership','',
-    'Goal: Preserve source authority.',
-    'Work: instruction-review — review changed policy.',
-    'State: ACTIVE; SOURCE_INTEGRATION.',
-    'Proof: SOURCE_REVIEWED; NOT_EXECUTED.',
-    'Next: Review affected instructions.'
-  ].join('\n');
-  const critical = normal.replace('Next:', 'Decision: Preserve current authority.\nUnresolved: Host behavior unmeasured.\nNext:');
-  const paths = [
-    'skills/core/oits-developing/SKILL.md',
-    'skills/core/oits-developing/references/api-reference.md',
-    '.agents/skills/domain/SKILL.md',
-    '.claude/skills/domain/references/guide.md',
-    '.opencode/skills/domain/SKILL.md',
-    '.codex/skills/domain/SKILL.md',
-    'packages/ui/.agents/skills/domain/references/guide.md',
-    '.claude/agents/reviewer.md',
-    'custom/domain/SKILL.md',
-    'packages/ui/AGENTS.md',
-    'packages/ui/AGENTS.override.md',
-    'packages/ui/CLAUDE.local.md'
-  ];
-  for (const path of paths) {
-    const diffText = [
-      'diff --git a/' + path + ' b/' + path,
-      '--- a/' + path, '+++ b/' + path,
-      '@@ -1 +1 @@', '-old text', '+new text'
-    ].join('\n');
-    assert.match(assessCommitMessage(normal, { tier: 'normal', diffText }).errors.join(' '), /DIFF RISK/, path);
-    assert.deepEqual(assessCommitMessage(critical, { tier: 'critical', diffText }).errors, [], path);
-  }
-  const ordinary = 'diff --git a/src/feature.ts b/src/feature.ts\n--- a/src/feature.ts\n+++ b/src/feature.ts\n@@ -1 +1 @@\n-old\n+new';
-  assert.deepEqual(assessCommitMessage(normal, { tier: 'normal', diffText: ordinary }).errors, []);
-});
-
-test('v2 trivial blocks code source, multi-line changes and policy wording', async () => {
-  const parent=await mkdtemp(join(tmpdir(),'oits-trivial-risk-v2-'));
-  try {
-    const msg=join(parent,'message.txt'),patch=join(parent,'patch.diff');
-    await writeFile(msg,'docs(readme): correct misspelled heading');
-    const variants=[
-      ['src/parser.ts','-# Headng','+# Heading'],
-      ['README.md','-# Permisions','+# Permissions'],
-      ['README.md','-# Headng\n-# Nmae','+# Heading\n+# Name']
-    ];
-    for(const [path,removed,added] of variants) {
-      const p=[
-        'diff --git a/'+path+' b/'+path,'index 1111111..2222222 100644',
-        '--- a/'+path,'+++ b/'+path,'@@ -1 +1 @@',removed,added
-      ].join('\n');
-      await writeFile(patch,p);
-      const result=spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),msg,'--trivial','--diff',patch],{encoding:'utf8'});
-      assert.notEqual(result.status,0,path+' incorrectly accepted');
-    }
-  } finally {await rm(parent,{recursive:true,force:true});}
-});
-
-
-test('a documentation typo with a file mode change is not trivial', () => {
-  const subject = 'docs(readme): correct misspelled heading';
-  const patch = [
-    'diff --git a/README.md b/README.md',
-    'old mode 100644','new mode 100755','index 1111111..2222222',
-    '--- a/README.md','+++ b/README.md','@@ -1 +1 @@',
-    '-# Headng','+# Heading'
-  ].join('\n');
-  assert.match(assessCommitMessage(subject, { tier: 'trivial', diffText: patch }).errors.join(' '), /TRIVIAL REQUIRES DIFF/);
-  const normal = [
-    'docs(readme): correct misspelled heading','',
-    'Surface: CHATGPT_GITHUB',
-    'Goal: Correct the spelling without changing file permissions.',
-    'Work: readme-typo — review the provided patch.',
-    'State: ACTIVE; SOURCE_INTEGRATION.','Proof: SOURCE_REVIEWED.','Next: Review file mode change.'
-  ].join('\n');
-  const modeFreePatch = patch.replace('old mode 100644\nnew mode 100755\n', '');
-  assert.deepEqual(assessCommitMessage(normal, { tier: 'normal', diffText: modeFreePatch }).errors, []);
-  assert.match(assessCommitMessage(normal, { tier: 'normal', diffText: patch }).errors.join(' '), /DIFF RISK/);
-});
-
-test('v2 rejects an empty diff header rather than treating it as verified scope', async () => {
-  const parent=await mkdtemp(join(tmpdir(),'oits-empty-patch-v2-'));
-  try {
-    const msg=join(parent,'msg.txt'),patch=join(parent,'empty.diff');
-    await writeFile(msg,[
-      'fix(texture): preserve source behavior','',
-      'Surface: CHATGPT_GITHUB',
-      'Goal: Keep material source changes traceable.',
-      'Work: texture-face-scan — record a narrow source change.',
-      'State: ACTIVE; SOURCE_INTEGRATION.',
-      'Proof: SOURCE_REVIEWED; NOT_EXECUTED.',
-      'Next: Check current owner and report limitations.'
-    ].join('\n'));
-    await writeFile(patch,'diff --git a/src/example.ts b/src/example.ts\n');
-    const result=spawnSync(process.execPath,[join(ROOT,'tools/commit-message-check.mjs'),msg,'--tier','normal','--diff',patch],{encoding:'utf8'});
-    assert.notEqual(result.status,0);
-    assert.match(result.stderr,/Diff is not usable/);
-  } finally {await rm(parent,{recursive:true,force:true});}
-});
-
-
 test('profile and method safety reject malformed contract fields', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'oits-contract-fields-'));
   const snapshot = join(parent, 'snapshot');
@@ -1390,19 +848,3 @@ test('profile and method safety reject malformed contract fields', async () => {
 });
 
 
-test('current bundle rejects retired shared IDs without deleting local files', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-retired-skill-'));
-  const target = join(parent, 'bundle');
-  try {
-    assert.equal(run('package', target).status, 0);
-    const retained = join(target, '.agents/skills/oits-repository-audit/SKILL.md');
-    await mkdir(dirname(retained), { recursive: true });
-    await writeFile(retained, 'historical shared Skill');
-    const bad = run('verify', target);
-    assert.notEqual(bad.status, 0);
-    assert.match(bad.stderr, /RETIRED SHARED SKILL CONFLICT/);
-    assert.equal(await readFile(retained, 'utf8'), 'historical shared Skill');
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});

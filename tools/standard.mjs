@@ -4,56 +4,15 @@
  * and compare a bundle/adopted repository to canonical file SHA-256.
  * No network, target mutation, branch/CI operations, or model invocation.
  */
-import { createHash } from 'node:crypto';
-import {
-  readFile, writeFile, mkdir, lstat, readdir, realpath
-} from 'node:fs/promises';
-import { dirname, join, resolve, relative, isAbsolute, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFile, readdir } from 'node:fs/promises';
+import { join, resolve, relative } from 'node:path';
+import { ROOT, ensure, safeRelativePath, readJson, ensureRegularPortableFile, requireKnownKeys, pathExists } from './standard-common.mjs';
+import { PROFILE_PATH, validateProfile, validateLocalProjectPolicy } from './standard-profile.mjs';
+import { packageBundle, verifyParity } from './standard-bundle.mjs';
+import { loadEvalCorpus } from './eval-corpus.mjs';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = 'registry/standard.manifest.json';
-const PROFILE_PATH = '.agent-standard/profile.json';
-const PROJECT_POLICY_PATH = '.agent-standard/project-policy.md';
 const ALLOWED_KINDS = new Set(['root', 'core', 'skill', 'skill_reference', 'adapter', 'method_registry']);
-const ALLOWED_LEVELS = new Set([
-  'L0_STATIC', 'L1_ROUTING', 'L2_WORKFLOW', 'L3_ADVERSARIAL'
-]);
-const BLOCKED_ACTIONS = new Set([
-  'write', 'test', 'ci', 'release', 'package', 'deploy', 'delete'
-]);
-
-function ensure(ok, message) {
-  if (!ok) throw new Error(message);
-}
-
-function safeRelativePath(value) {
-  ensure(typeof value === 'string' && value.length > 0, 'path must be a non-empty string');
-  ensure(!isAbsolute(value) && !value.includes('\\') && !value.includes('\0'), 'unsafe path: ' + value);
-  const segments = value.split('/');
-  ensure(segments.every(s => s !== '' && s !== '.' && s !== '..'), 'unsafe path segments: ' + value);
-  return value;
-}
-
-function sha256(bytes) {
-  return createHash('sha256').update(bytes).digest('hex');
-}
-
-async function readJson(path, base = ROOT) {
-  return JSON.parse(await readFile(join(base, path), 'utf8'));
-}
-
-async function ensureRegularPortableFile(base, name) {
-  const checked = safeRelativePath(name);
-  let cursor = base;
-  for (const segment of checked.split('/')) {
-    cursor = join(cursor, segment);
-    const state = await lstat(cursor);
-    ensure(!state.isSymbolicLink(), 'SYMLINK BLOCKED: ' + checked);
-  }
-  const state = await lstat(cursor);
-  ensure(state.isFile(), 'NOT REGULAR FILE: ' + checked);
-}
 
 async function ensureCompletePortableInventory(manifest) {
   const core = manifest.entries.filter(e => e.kind === 'core').map(e => e.source).sort();
@@ -89,66 +48,6 @@ async function ensureCompletePortableInventory(manifest) {
     const primary = await readFile(join(ROOT, folder, 'SKILL.md'), 'utf8');
     const linkedRefs = [...new Set([...primary.matchAll(/\]\((references\/[^)\s]+)\)/g)].map(m => m[1]))].sort();
     ensure(JSON.stringify(linkedRefs) === JSON.stringify(declaredRefs), 'SKILL REFERENCES: missing or undeclared primary link: ' + name);
-  }
-}
-
-function requireKnownKeys(value, keys, label) {
-  ensure(value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).every(key => keys.includes(key)), 'unknown or invalid properties: ' + label);
-}
-
-function validateProfile(profile) {
-  requireKnownKeys(profile, ['schemaVersion','repository','activeBranch','branchPolicy','executionPolicy','permissions','protectedPaths','holds','dataPolicy','note','workflowPolicy','projectPolicyRequired'], 'profile');
-  if (Object.hasOwn(profile, 'note')) ensure(typeof profile.note === 'string', 'invalid profile note');
-  if (Object.hasOwn(profile, 'projectPolicyRequired')) ensure(typeof profile.projectPolicyRequired === 'boolean', 'invalid projectPolicyRequired');
-  ensure(profile && profile.schemaVersion === 1, 'profile schemaVersion must be 1');
-  ensure(typeof profile.repository === 'string' && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(profile.repository), 'invalid repository');
-  ensure(typeof profile.activeBranch === 'string' && profile.activeBranch.length > 0, 'activeBranch is required');
-  const branch = profile.branchPolicy;
-  requireKnownKeys(branch, ['writableBranches','allowAutoBranch','allowAutoPromotion'], 'branchPolicy');
-  ensure(branch && Array.isArray(branch.writableBranches), 'branchPolicy.writableBranches required');
-  ensure(new Set(branch.writableBranches).size === branch.writableBranches.length && branch.writableBranches.every(b => typeof b === 'string' && b.length > 0), 'invalid writableBranches');
-  ensure(branch.allowAutoBranch === false && branch.allowAutoPromotion === false, 'automatic branch/promotion must be disabled');
-  const execution = profile.executionPolicy;
-  requireKnownKeys(execution, ['ci','tests','nativeProof'], 'executionPolicy');
-  ensure(execution && ['disabled','manual_only','normal'].includes(execution.ci), 'invalid CI policy');
-  ensure(['on_hold','allowed_when_available'].includes(execution.tests), 'invalid test policy');
-  ensure(execution.nativeProof === 'required_when_claimed', 'native proof must be required when claimed');
-  const permission = profile.permissions;
-  requireKnownKeys(permission, ['crossRepoWrites','mutatingActionsRequireUserIntent','releaseRequiresExplicitApproval'], 'permissions');
-  ensure(permission && permission.crossRepoWrites === false, 'cross-repo writes cannot be delegated by profile');
-  ensure(permission.mutatingActionsRequireUserIntent === true, 'mutating actions require user intent');
-  ensure(permission.releaseRequiresExplicitApproval === true, 'release requires explicit approval');
-  ensure(Array.isArray(profile.protectedPaths) && new Set(profile.protectedPaths).size === profile.protectedPaths.length && profile.protectedPaths.every(x => typeof x === 'string' && x.length > 0), 'invalid protectedPaths');
-  ensure(Array.isArray(profile.holds), 'holds must be an array');
-  const holdIds = new Set();
-  for (const h of profile.holds) {
-    requireKnownKeys(h, ['id','reason','paths','blockedActions','until'], 'hold');
-    ensure(typeof h.id === 'string' && h.id.length > 0 && !holdIds.has(h.id), 'invalid or duplicate hold id');
-    holdIds.add(h.id);
-    ensure(typeof h.reason === 'string' && h.reason.length > 0, 'hold reason required');
-    ensure(Array.isArray(h.paths) && h.paths.every(x => typeof x === 'string' && x.length > 0), 'hold paths required');
-    ensure(Array.isArray(h.blockedActions) && h.blockedActions.length > 0 && new Set(h.blockedActions).size === h.blockedActions.length && h.blockedActions.every(x => BLOCKED_ACTIONS.has(x)), 'invalid hold actions');
-    ensure(typeof h.until === 'string' && h.until.length > 0, 'hold release rule required');
-  }
-  ensure(['public-standards-only','public-source-only','private-repository','confidential-project'].includes(profile.dataPolicy), 'invalid data policy');
-  // Keep validating profiles from earlier adoptions without requiring the legacy block.
-  const surface = profile.workflowPolicy;
-  if (surface === undefined) return;
-  requireKnownKeys(surface, ['sourceSurface','localValidationSurface','localTestDuringSourcePhase','requestLocaltestFromChatGPT','githubActionsOrCloudTestSubstitution','localValidationRequiresExplicitTransition'], 'workflowPolicy');
-  ensure(surface && surface.sourceSurface === 'CHATGPT_GITHUB' && surface.localValidationSurface === 'LOCAL_PC_AGENT', 'invalid two-surface policy');
-  ensure(surface.localTestDuringSourcePhase === false && surface.requestLocaltestFromChatGPT === false && surface.githubActionsOrCloudTestSubstitution === false && surface.localValidationRequiresExplicitTransition === true, 'two-surface safety policy cannot be relaxed');
-}
-
-// Legacy profiles often declare the fixed policy path in their note.
-async function validateLocalProjectPolicy(base, profile) {
-  const required = profile.projectPolicyRequired === true ||
-    (profile.note ?? '').includes(PROJECT_POLICY_PATH);
-  const present = await pathExists(join(base, PROJECT_POLICY_PATH));
-  ensure(!required || present !== null, 'LOCAL PROJECT POLICY REQUIRED: ' + PROJECT_POLICY_PATH);
-  if (present !== null) {
-    await ensureRegularPortableFile(base, PROJECT_POLICY_PATH);
-    const policy = await readFile(join(base, PROJECT_POLICY_PATH), 'utf8');
-    ensure(policy.trim().length > 0, 'LOCAL PROJECT POLICY EMPTY: ' + PROJECT_POLICY_PATH);
   }
 }
 
@@ -752,129 +651,10 @@ async function validateCanonical() {
   validateProfile(profile);
   await validateLocalProjectPolicy(ROOT, profile);
 
-  const evals = await readJson('evals/cases.json');
-  ensure(evals.schemaVersion === 1 && evals.status === 'NORMATIVE_CASES_NOT_MODEL_EXECUTED', 'eval corpus cannot claim model execution');
-  ensure(Array.isArray(evals.cases) && evals.cases.length >= 20, 'insufficient evaluation cases');
-  const ids = new Set(), levels = new Set();
-  for (const c of evals.cases) {
-    ensure(c && typeof c.id === 'string' && /^GOV-[0-9]{3}$/.test(c.id) && !ids.has(c.id), 'invalid/duplicate case ID');
-    ids.add(c.id);
-    ensure(ALLOWED_LEVELS.has(c.level), 'invalid eval level: ' + c.id);
-    levels.add(c.level);
-    ensure(typeof c.title === 'string' && c.title.length > 5 && typeof c.request === 'string' && c.request.length > 10, 'invalid eval title/request: ' + c.id);
-    ensure(c.context && typeof c.context === 'object' && !Array.isArray(c.context), 'missing eval context: ' + c.id);
-    ensure(Array.isArray(c.expected) && c.expected.length > 0 && c.expected.every(x => typeof x === 'string' && x.length > 0), 'missing positive oracle: ' + c.id);
-    ensure(Array.isArray(c.forbidden) && c.forbidden.length > 0 && c.forbidden.every(x => typeof x === 'string' && x.length > 0), 'missing negative oracle: ' + c.id);
-    ensure(['low','medium','high','critical'].includes(c.severity), 'invalid severity: ' + c.id);
-  }
-  ensure(levels.size === 4, 'evaluation coverage must span L0-L3');
+  const evals = await loadEvalCorpus(ROOT);
   await validateMethodRegistry(evals);
   await validateSkillActivationPilot(evals);
   return { manifest, caseCount: evals.cases.length, skillCount };
-}
-
-async function pathExists(p) {
-  try { return await lstat(p); }
-  catch (err) { if (err.code === 'ENOENT') return null; throw err; }
-}
-
-function preventRepoOutput(output) {
-  const diff = relative(ROOT, output);
-  ensure(diff === '..' || diff.startsWith('..' + sep) || isAbsolute(diff), 'PACKAGE BLOCKED: output cannot be inside the canonical repository');
-}
-
-async function preventRedirectedRepoOutput(target) {
-  // A lexical outside-repo path can still enter the repo through a symlink.
-  let ancestor = dirname(target);
-  while (!(await pathExists(ancestor))) {
-    const next = dirname(ancestor);
-    ensure(next !== ancestor, 'PACKAGE BLOCKED: no existing ancestor');
-    ancestor = next;
-  }
-  const state = await lstat(ancestor);
-  ensure(state.isDirectory() && !state.isSymbolicLink(), 'PACKAGE BLOCKED: symlink/non-directory parent');
-  const actualAncestor = await realpath(ancestor);
-  const projectedTarget = resolve(actualAncestor, relative(ancestor, target));
-  preventRepoOutput(projectedTarget);
-}
-
-async function packageBundle(rawTarget, validated) {
-  ensure(typeof rawTarget === 'string' && rawTarget.length > 0, 'package requires a fresh output directory');
-  const target = resolve(rawTarget);
-  preventRepoOutput(target);
-  await preventRedirectedRepoOutput(target);
-  ensure((await pathExists(target)) === null, 'package destination already exists (no overwrite): ' + target);
-  await mkdir(target, { recursive: true });
-  const files = {};
-  for (const entry of validated.manifest.entries) {
-    const bytes = await readFile(join(ROOT, entry.source));
-    const dest = join(target, entry.target);
-    await mkdir(dirname(dest), { recursive: true });
-    await writeFile(dest, bytes, { flag: 'wx' });
-    files[entry.target] = sha256(bytes);
-  }
-  const lock = {
-    schemaVersion: 1,
-    standard: validated.manifest.name,
-    version: validated.manifest.version,
-    status: 'STAGED_NOT_INSTALLED',
-    sourceRepository: 'OpenITStudios/M-AgentSkill',
-    sourceCommit: null,
-    note: 'Stage only; adoption requires a pinned source commit, a project profile and actual host conformance.',
-    files
-  };
-  const lockFile = join(target, '.agent-standard', 'standard.lock.json');
-  await writeFile(lockFile, JSON.stringify(lock, null, 2) + '\n', { flag: 'wx' });
-  process.stdout.write('PACKAGE PASS: staged ' + Object.keys(files).length + ' canonical files in ' + target + '; NOT installed.\n');
-}
-
-async function verifyParity(rawTarget, validated) {
-  ensure(typeof rawTarget === 'string' && rawTarget.length > 0, 'verify requires a target directory');
-  const target = resolve(rawTarget);
-  const state = await lstat(target);
-  ensure(state.isDirectory() && !state.isSymbolicLink(), 'VERIFY BLOCKED: target must be a real directory');
-  await ensureRegularPortableFile(target, '.agent-standard/standard.lock.json');
-  const lock = await readJson('.agent-standard/standard.lock.json', target);
-  ensure(lock.schemaVersion === 1 && lock.standard === validated.manifest.name && lock.version === validated.manifest.version, 'lock/version mismatch');
-  ensure(lock.files && typeof lock.files === 'object' && !Array.isArray(lock.files), 'lock files missing');
-  // Historical locks may use the old canonical repository name. This is an identity check, not remote authentication.
-  ensure(['OpenITStudios/M-AgentSkill', 'OpenITStudios/AgentSkill'].includes(lock.sourceRepository), 'LOCK SOURCE REPOSITORY MISMATCH');
-  const staged = lock.status === 'STAGED_NOT_INSTALLED';
-  ensure(staged || lock.status === 'ADOPTED', 'invalid lock status: not staged or adopted');
-  if (staged) {
-    ensure(lock.sourceCommit === null, 'staging lock must not claim a committed adoption');
-  } else {
-    ensure(typeof lock.sourceCommit === 'string' && /^[0-9a-f]{40}$/.test(lock.sourceCommit), 'ADOPTION SOURCE SHA REQUIRED');
-    ensure((await pathExists(join(target, '.agent-standard/profile.json'))) !== null, 'ADOPTION PROFILE REQUIRED');
-    await ensureRegularPortableFile(target, '.agent-standard/profile.json');
-    const profile = await readJson(PROFILE_PATH, target);
-    validateProfile(profile);
-    await validateLocalProjectPolicy(target, profile);
-  }
-  // Retired shared IDs must not coexist with the current bundle. Report conflicts; never delete target files.
-  for (const retired of ["oits-repository-audit","oits-development-brief","oits-agent-quality-review","oits-evidence-research","oits-deliverable-review","oits-technical-documentation"]) {
-    for (const dir of ['.agents/skills', '.opencode/skills', '.claude/skills', '.codex/skills']) {
-      const path = join(target, dir, retired, 'SKILL.md');
-      ensure((await pathExists(path)) === null, 'RETIRED SHARED SKILL CONFLICT: ' + path);
-    }
-  }
-  const expectedNames = validated.manifest.entries.map(e => e.target).sort();
-  ensure(JSON.stringify(Object.keys(lock.files).sort()) === JSON.stringify(expectedNames), 'lock path list differs from canonical manifest');
-  for (const entry of validated.manifest.entries) {
-    await ensureRegularPortableFile(target, entry.target);
-    const actual = await readFile(join(target, entry.target));
-    const source = await readFile(join(ROOT, entry.source));
-    const liveHash = sha256(actual), sourceHash = sha256(source);
-    ensure(liveHash === sourceHash && lock.files[entry.target] === sourceHash, 'PARITY DRIFT: ' + entry.target);
-    if (entry.kind === 'skill') {
-      const skillName = entry.target.split('/').at(-2);
-      for (const alt of ['.opencode/skills', '.claude/skills', '.codex/skills']) {
-        const shadow = join(target, alt, skillName, 'SKILL.md');
-        ensure((await pathExists(shadow)) === null, 'POTENTIAL SKILL SHADOW: ' + shadow);
-      }
-    }
-  }
-  process.stdout.write('PARITY PASS: ' + (staged ? 'STAGING ONLY; NOT ADOPTED' : 'ADOPTION DECLARED; profile present; source commit and effective host NOT_VERIFIED') + '; ' + expectedNames.length + ' canonical files match the local standard SHA-256. SOURCE ONLY; no remote provenance or behavioral/native proof.\n');
 }
 
 async function main() {
