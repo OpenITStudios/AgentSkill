@@ -28,6 +28,7 @@ No live model evaluations are executed as part of this foundation.
 | [skill-consolidation](cases/skill-consolidation.json) | Historical/current Skill routing and adaptive comparison |
 | [design-preview](cases/design-preview.json) | UI/UX, preview, visual quality and UI preservation |
 | [efficiency-knowledge](cases/efficiency-knowledge.json) | Efficient engineering, continuity, knowledge and adoption integrity |
+| [minecraft-specialist](cases/minecraft-specialist.json) | Minecraft-specific decision quality, local-owner preservation, abstention and proof |
 
 For targeted work, read only relevant records from the selected shard. Append new IDs to the last coherent shard or add a new indexed shard for a distinct topic; never renumber existing cases to fit categories. The index is authoritative for ID ranges. Keep each declared range contiguous; an intentional retirement must explicitly reconcile its index range and case references rather than silently losing a record. Update the index bounds with the actual first/last IDs. Do not copy cases into a second corpus. The storage index uses schemaVersion 2; the case-record fields are unchanged. Internal consumers use `loadEvalCorpus` from `tools/eval-corpus.mjs` for a complete validated corpus.
 
@@ -37,6 +38,10 @@ For targeted work, read only relevant records from the selected shard. Append ne
 - [Workflow and Harness](coverage/workflow-harness.md)
 - [Design and preview](coverage/design-preview.md)
 - [Continuity, efficiency and knowledge](coverage/efficiency-knowledge.md)
+
+## Minecraft Specialist candidate (GOV-421–GOV-432)
+
+Compare the same task fixtures, source, host/model/config and permissions with the prior primary procedure versus the candidate plus its conditional reference. Keep expected/forbidden oracles evaluator-only; record correctness, missed obligations, unsupported claims, reference loading/abstention, context/tool cost and rework. Retain negative and unavailable-host results. Iterate only on a demonstrated failure or material improvement opportunity; reject any candidate that weakens safety, ownership, compatibility or proof. No host trial or efficiency gain is claimed.
 
 ## Consolidated candidate (GOV-334–GOV-347)
 

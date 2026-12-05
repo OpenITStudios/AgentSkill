@@ -138,6 +138,11 @@
       "source": "skills/core/oits-design/references/ui-ux-preview.md",
       "target": ".agents/skills/oits-design/references/ui-ux-preview.md",
       "kind": "skill_reference"
+    },
+    {
+      "source": "skills/core/oits-developing/references/minecraft-specialist.md",
+      "target": ".agents/skills/oits-developing/references/minecraft-specialist.md",
+      "kind": "skill_reference"
     }
   ],
   "profilePath": ".agent-standard/profile.json",

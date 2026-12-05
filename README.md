@@ -16,6 +16,7 @@ Choose the path for your task. Reading these files does not authorize changes to
 | Inspect changes and historical decisions | [Changelog](CHANGELOG.md) and [decision record](docs/decisions.md) |
 | Improve a repository README | [README quality standard](docs/standards/repository-readme.md) |
 | Preview an implemented UI within ChatGPT | [UI/UX Preview](skills/core/oits-design/references/ui-ux-preview.md), with the target UI owner |
+| Resolve a Minecraft-specific decision not covered by a local procedure | [Minecraft Specialist](skills/core/oits-developing/references/minecraft-specialist.md), conditional supporting reference; not a new Skill |
 | Connect an agent host | [Codex CLI](docs/adapters/codex-cli.md), [Claude Code](docs/adapters/claude-code.md), [OpenCode](docs/adapters/opencode.md), or the [optional ChatGPT adapter](docs/templates/chatgpt-project-workspace-instructions.md) |
 | Browse OpenITStudios projects | [Public repository inventory](docs/repository-inventory.md) (three categories; private identities excluded) |
 

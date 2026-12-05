@@ -43,6 +43,13 @@ test('offline package creates verifiable byte-identical bundle, and drift fails'
     assert.ok((await readFile(join(ROOT, developer.source), 'utf8')).includes('](' + previewLink + ')'));
     assert.equal(resolve(ROOT, dirname(developer.source), previewLink), resolve(ROOT, previewRef.source));
     assert.equal(resolve(target, dirname(developer.target), previewLink), resolve(target, previewRef.target));
+    const designer = manifest.entries.find(e => e.source === 'skills/core/oits-design/SKILL.md');
+    const minecraftRef = refs.find(e => e.source === 'skills/core/oits-developing/references/minecraft-specialist.md');
+    const minecraftLink = '../oits-developing/references/minecraft-specialist.md';
+    assert.ok(minecraftRef);
+    assert.ok((await readFile(join(ROOT, designer.source), 'utf8')).includes('](' + minecraftLink + ')'));
+    assert.equal(resolve(ROOT, dirname(designer.source), minecraftLink), resolve(ROOT, minecraftRef.source));
+    assert.equal(resolve(target, dirname(designer.target), minecraftLink), resolve(target, minecraftRef.target));
     for (const ref of refs) {
       await appendFile(join(target, ref.target), '\nUNAUTHORIZED EDIT\n');
       const referenceDrift = run('verify', target);

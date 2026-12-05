@@ -42,6 +42,11 @@
       "first": "GOV-393",
       "last": "GOV-420",
       "path": "cases/efficiency-knowledge.json"
+    },
+    {
+      "first": "GOV-421",
+      "last": "GOV-432",
+      "path": "cases/minecraft-specialist.json"
     }
   ]
 }
