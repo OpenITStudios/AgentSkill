@@ -90,6 +90,11 @@
       "kind": "core"
     },
     {
+      "source": ".agent-standard/core/technical-documentation.md",
+      "target": ".agent-standard/core/technical-documentation.md",
+      "kind": "core"
+    },
+    {
       "source": "registry/methods.json",
       "target": ".agent-standard/methods.json",
       "kind": "method_registry"

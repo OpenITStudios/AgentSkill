@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Capture Point — Technical Review | OpenITStudios Document Reference</title>
+<style>
+/* Reference baseline. Project-specific contracts remain authoritative. */
+:root {
+  --paper: #ffffff;
+  --canvas: #f3f5f7;
+  --ink: #243142;
+  --heading: #17334d;
+  --muted: #526375;
+  --accent: #245e89;
+  --line: #dce3ea;
+  --soft: #f5f8fa;
+  --warning: #805016;
+  --warning-bg: #fbf6ed;
+  --success: #24624e;
+  --font: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 16px/1.6 var(--font); overflow-wrap: anywhere; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; left: 16px; top: -100px; padding: 8px 12px; background: var(--paper); z-index: 1; }
+.skip:focus { top: 8px; }
+.document { width: min(100% - 48px, 960px); margin: 32px auto; padding: 44px 64px 32px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--heading); }
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.brand { color: var(--heading); font-size: .875rem; font-weight: 750; letter-spacing: -.01em; }
+.kicker { color: var(--muted); font-size: .8125rem; font-weight: 550; }
+.hero { padding: 32px 0 24px; }
+.eyebrow { color: var(--accent); font-size: .8125rem; font-weight: 700; letter-spacing: .065em; text-transform: uppercase; margin: 0 0 8px; }
+h1, h2, h3 { color: var(--heading); line-height: 1.24; font-weight: 700; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.625rem); letter-spacing: -.045em; margin: 0 0 12px; }
+h2 { font-size: 1.45rem; letter-spacing: -.025em; margin: 0 0 16px; }
+h3 { font-size: 1.125rem; margin: 0 0 8px; }
+p { max-width: 73ch; margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
+.lead { color: var(--muted); font-size: 1.0625rem; max-width: 68ch; }
+.meta { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 24px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.meta div { min-width: 0; }
+.meta dt { font-size: .8125rem; color: var(--muted); margin-bottom: 2px; }
+.meta dd { margin: 0; color: var(--heading); font-weight: 650; font-size: .9375rem; }
+.toc { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; padding: 0 0 16px; border-bottom: 1px solid var(--line); font-size: .875rem; }
+.toc strong { color: var(--muted); font-weight: 650; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.doc-section { margin-top: 32px; }
+.doc-section + .doc-section { border-top: 1px solid var(--line); padding-top: 28px; }
+.section-number { color: var(--accent); font-size: .875rem; font-weight: 650; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.note { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--soft); }
+.note strong { color: var(--heading); }
+.note.warning { border-left-color: var(--warning); background: var(--warning-bg); }
+.note.warning strong { color: var(--warning); }
+.flow { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid var(--line); }
+.flow li { padding: 16px; min-width: 0; }
+.flow li + li { border-left: 1px solid var(--line); }
+.flow .step-index { display: block; color: var(--accent); font-size: .8125rem; font-weight: 700; margin-bottom: 6px; }
+.flow strong { display: block; color: var(--heading); margin-bottom: 6px; }
+.flow p { color: var(--muted); font-size: .9375rem; }
+.finding { margin-top: 16px; border: 1px solid var(--line); }
+.finding-head { padding: 16px 20px; background: var(--soft); border-bottom: 1px solid var(--line); }
+.finding-head .label { display: block; color: var(--warning); font-size: .8125rem; font-weight: 700; margin-bottom: 6px; }
+.finding-head h3 { margin: 0; }
+.finding-body { padding: 20px; }
+.fact-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.fact-pair > div { border-top: 2px solid var(--line); padding-top: 10px; }
+.fact-pair dt { color: var(--heading); font-weight: 700; margin-bottom: 4px; }
+.fact-pair dd { margin: 0; }
+figure { margin: 20px 0; }
+figcaption { font-size: .875rem; color: var(--muted); margin-top: 8px; }
+pre { background: var(--soft); color: var(--heading); border: 1px solid var(--line); padding: 12px 16px; margin: 0; font: .875rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+code { font-family: var(--mono); font-size: .88em; }
+pre code { font-size: inherit; }
+details { border-top: 1px solid var(--line); margin: 16px 0 0; padding-top: 12px; }
+summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+.details-content { margin-top: 12px; }
+.table-scroll { overflow-x: auto; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 450px; text-align: left; font-size: .9375rem; }
+caption { text-align: left; color: var(--muted); font-size: .875rem; margin-bottom: 8px; }
+th, td { border-bottom: 1px solid var(--line); padding: 12px; vertical-align: top; }
+th { background: var(--soft); color: var(--heading); font-weight: 700; }
+th:first-child, td:first-child { padding-left: 12px; }
+.status { color: var(--warning); font-weight: 650; white-space: normal; }
+.steps { margin: 12px 0 0; padding-left: 24px; max-width: 73ch; }
+.steps li { padding-left: 4px; margin: 0 0 8px; }
+.steps li:last-child { margin-bottom: 0; }
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+@media(max-width: 700px) {
+  .document { width: 100%; margin: 0; border-left: 0; border-right: 0; padding: 24px 20px; }
+  .hero { padding: 24px 0; }
+  .meta { grid-template-columns: 1fr; gap: 12px; }
+  .flow { grid-template-columns: 1fr; }
+  .flow li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .fact-pair { grid-template-columns: 1fr; gap: 12px; }
+  .finding-head, .finding-body { padding: 16px; }
+  .doc-section { margin-top: 24px; }
+  .doc-section + .doc-section { padding-top: 24px; }
+}
+@media(max-width: 360px) { .document { padding-left: 16px; padding-right: 16px; } }
+@page { size: A4; margin: 15mm; }
+@media print {
+  html, body { background: #fff; color: #1c2733; font-size: 11pt; }
+  .document { width: auto; max-width: none; margin: 0; padding: 0; border: 0; }
+  .skip, .toc { display: none; }
+  .hero { padding: 18px 0 0; }
+  .doc-section { margin-top: 18px; }
+  .doc-section + .doc-section { padding-top: 18px; }
+  h1 { font-size: 23pt; }
+  h2, h3, caption, .finding-head { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .note, .meta, .flow li, .fact-pair > div, figure, tr { break-inside: avoid; }
+  .flow { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .flow li + li { border-left: 1px solid var(--line); border-top: 0; }
+  .meta { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .fact-pair { grid-template-columns: 1fr 1fr; }
+  .table-scroll { overflow: visible; }
+  table { min-width: 0; }
+  thead { display: table-header-group; }
+  details:not([open]) > .details-content { display: block !important; content-visibility: visible !important; }
+  details::details-content { content-visibility: visible; display: block; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  footer { margin-top: 20px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<main class="document" id="content">
+  <header>
+    <div class="masthead"><span class="brand">OpenITStudios</span><span class="kicker">Technical documentation · Reference draft</span></div>
+    <div class="hero">
+      <p class="eyebrow">Technical review</p>
+      <h1>Capture Point — Technical Review</h1>
+      <p class="lead">Review of the capture sequence, reset behavior, and conditions required for a successful retest.</p>
+      <dl class="meta">
+        <div><dt>Document purpose</dt><dd>Visual reference</dd></div>
+        <div><dt>Audience</dt><dd>Developer / QA</dd></div>
+        <div><dt>Evidence status</dt><dd>Illustrative only</dd></div>
+      </dl>
+    </div>
+    <nav class="toc" aria-label="Document sections">
+      <strong>Contents</strong><a href="#overview">Overview</a><a href="#behavior">Expected behavior</a><a href="#finding">Finding</a><a href="#verification">Verification</a>
+    </nav>
+  </header>
+  <section class="doc-section" id="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title"><span class="section-number">01</span>Overview</h2>
+    <p>The capture point should become available only after the required objective is complete. A failed attempt must reset the objective without carrying over capture progress.</p>
+    <aside class="note" aria-label="Example scope"><p><strong>Example scope.</strong> This is a fictional scenario used to demonstrate document layout. It is not a finding, requirement, or test result from an actual map.</p></aside>
+  </section>
+  <section class="doc-section" id="behavior" aria-labelledby="behavior-title">
+    <h2 id="behavior-title"><span class="section-number">02</span>Expected behavior</h2>
+    <p>The sequence below defines the example's normal progression.</p>
+    <ol class="flow">
+      <li><span class="step-index">Step 01</span><strong>Complete objective</strong><p>Keep the capture point locked until the objective is complete.</p></li>
+      <li><span class="step-index">Step 02</span><strong>Capture the point</strong><p>Allow progress only while the capture conditions are satisfied.</p></li>
+      <li><span class="step-index">Step 03</span><strong>Finish or retry</strong><p>Advance after success; clear progress when a retry begins.</p></li>
+    </ol>
+  </section>
+  <section class="doc-section" id="finding" aria-labelledby="finding-title">
+    <h2 id="finding-title"><span class="section-number">03</span>Example finding</h2>
+    <article class="finding" id="example-01" aria-labelledby="finding-01-title">
+      <header class="finding-head"><span class="label">EX-01 · Hypothetical major issue</span><h3 id="finding-01-title">Capture progress carries over after retry</h3></header>
+      <div class="finding-body">
+        <p>A player who retries the objective could start with progress left over from the previous attempt, reducing the work required to complete the next capture.</p>
+        <dl class="fact-pair">
+          <div><dt>Expected</dt><dd>Progress returns to zero at the start of each retry.</dd></div>
+          <div><dt>Example failure</dt><dd>Progress remains at its previous value after the reset.</dd></div>
+        </dl>
+        <figure aria-labelledby="evidence-caption">
+          <pre><code>Before retry     progress = 40%
+After retry      progress = 40%   (example failure)
+Required state   progress =  0%</code></pre>
+          <figcaption id="evidence-caption">Figure 1. Synthetic state trace, not recorded runtime evidence.</figcaption>
+        </figure>
+        <p><strong>Impact:</strong> Inconsistent progression between attempts.</p>
+        <details><summary>Technical detail — example investigation</summary><div class="details-content"><p>Inspect the reset owner and the lifecycle of the progress state. A retained value is one possible cause; the actual cause would require source or runtime evidence.</p></div></details>
+      </div>
+    </article>
+  </section>
+  <section class="doc-section" id="verification" aria-labelledby="verification-title">
+    <h2 id="verification-title"><span class="section-number">04</span>Verification</h2>
+    <h3>Retest procedure</h3>
+    <ol class="steps"><li>Start a new attempt and complete the prerequisite objective.</li><li>Begin capturing, then trigger the normal retry condition before capture completes.</li><li>Confirm that the new attempt starts at zero capture progress.</li></ol>
+    <div class="table-scroll" role="region" aria-label="Verification criteria" tabindex="0">
+      <table><caption>Acceptance criteria for the illustrative scenario</caption><thead><tr><th scope="col">Check</th><th scope="col">Required result</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Initial lock</th><td>Capture is unavailable before objective completion.</td><td class="status">Not executed</td></tr><tr><th scope="row">Retry reset</th><td>Capture progress starts at zero.</td><td class="status">Not executed</td></tr><tr><th scope="row">Completion</th><td>The next stage opens after a valid capture.</td><td class="status">Not executed</td></tr></tbody></table>
+    </div>
+    <aside class="note warning" aria-label="Verification limit"><p><strong>Acceptance limit.</strong> No gameplay or source validation is claimed. The example remains illustrative until tested against a real artifact.</p></aside>
+  </section>
+  <footer><span>OpenITStudios · Technical Document Reference</span><span>Prototype · Not an approved project template</span></footer>
+</main>
+</body>
+</html>

@@ -75,6 +75,7 @@ The [evidence policy](.agent-standard/core/evidence-and-recovery.md) distinguish
 | Workstream recovery and commit evidence | [Commit continuity](.agent-standard/core/commit-continuity-and-recovery.md) |
 | Repository root placement | [Root layout standard](docs/standards/repository-root-layout.md) |
 | Accurate README content and maintenance | [README quality standard](docs/standards/repository-readme.md) |
+| Technical documents and HTML reports | [Technical Document Standard](.agent-standard/core/technical-documentation.md) |
 | English repository artifacts; conversation follows user language | [Technical English convention](docs/standards/technical-english-convention.md) |
 | Architecture and decisions | [Decision record](docs/decisions.md) |
 | Later local-PC acceptance handoff | [Source-to-local handoff](docs/templates/source-to-local-handoff.md) |
