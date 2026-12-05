@@ -1,5 +1,7 @@
 # Architectural Decisions — AgentSkill v0.1.0
 
+Historical decision record, not current instructions. Later accepted decisions and current canonical owners supersede earlier architecture and Skill-count statements; use the selected source revision for active policy. Earlier entries remain evidence of the decisions at their original time.
+
 ## ADR-001: Standards hub, not a new agent runtime
 Decision: one source for shared instructions, core skills, SOP, static parity and normative cases. Project engines retain orchestration, rendering, native tests and domain semantics. Prevents duplicate control planes.
 

@@ -45,7 +45,7 @@ Four additional normative, not executed cases cover premature selection, best-ca
 
 ## Standalone universal research and deliverable review (GOV-314–GOV-319)
 
-Six normative cases cover the new independent deliverables, abstention on incidental work, domain QA precedence, unavailable host loading and read-only/held-proof pressure. The frozen GOV-211–GOV-220 pilot remains unchanged; compare new cases with matching host/model/permissions, with evaluator-only labels kept separate. No host evaluation has been executed.
+Six normative cases cover substantive Developing/Design or domain-owned deliverables, abstention on incidental work, domain QA precedence, unavailable host loading and read-only/held-proof pressure. The frozen GOV-211–GOV-220 pilot remains unchanged; compare new cases with matching host/model/permissions, with evaluator-only labels kept separate. No host evaluation has been executed.
 
 ## Standalone technical documentation (GOV-320–GOV-324)
 
@@ -61,7 +61,7 @@ Three additional normative cases cover read-only technical design, architecture-
 
 ## Engineering method precision (GOV-330–GOV-332)
 
-Three normative cases distinguish causal diagnosis from domain semantics, sufficient domain UI work from an extra design lens, and a lawful opaque evidence question from actual provider availability. Reuse GOV-085–GOV-108, GOV-303–GOV-306 and GOV-310 for baseline, method, Harness, proof and overlap checks. The eight method identities and pinned references remain unchanged. No new upstream review, runtime or behavioral improvement is claimed.
+Three normative cases distinguish causal diagnosis from domain semantics, sufficient domain UI work from an extra design lens, and a lawful opaque evidence question from actual provider availability. Reuse GOV-085–GOV-108, GOV-303–GOV-306 and GOV-310 for baseline, method, Harness, proof and overlap checks. The three current method identities and eight pinned source references remain distinct; use the current expected owner, not the legacy method name. No new upstream review, runtime or behavioral improvement is claimed.
 
 ## Unified adaptive workflow (GOV-333)
 

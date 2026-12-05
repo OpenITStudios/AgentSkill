@@ -63,7 +63,7 @@ npm run check
 npm test
 ```
 
-The [evidence policy](.agent-standard/core/evidence-and-recovery.md) distinguishes reviewed source, committed source, authored-but-unrun tests, and native verification. For current source-adoption coverage, consult the [dated aggregate source check](docs/research/m-repository-agentskill-source-audit-2026-11-14.md); the [2026-11-13 readiness inventory](docs/research/adoption-readiness-source-audit-2026-11-13.md) remains historical, not an active count.
+The [evidence policy](.agent-standard/core/evidence-and-recovery.md) distinguishes reviewed source, committed source, authored-but-unrun tests, and native verification. For historical source-adoption evidence, consult the [dated aggregate source check](docs/research/m-repository-agentskill-source-audit-2026-11-14.md); the [2026-11-13 readiness inventory](docs/research/adoption-readiness-source-audit-2026-11-13.md) remains historical, not an active count.
 
 ## Documentation map
 

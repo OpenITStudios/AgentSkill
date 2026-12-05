@@ -78,13 +78,6 @@ For an authorized upgrade, prepare one coherent portable change with the existin
 ## Codex / OpenCode
 Both can consume root `AGENTS.md` and portable skills under `.agents/skills/`, but resolution, precedence, token limits, permissions and name shadowing differ. Record **effective loaded file paths, host version, active permissions, selected skill, resulting actions** in a conformance receipt. Verify duplicate IDs in any host-specific skill directories; identify unsupported behavior rather than assuming 1:1 model outputs.
 
-## Pilot order (historical candidate plan; not current adoption status)
-- `M-Minecraft-Emulator` (public): bounded Skill-owner migration and source-only policy checks.
-- `M-DanaIndonesiana` (public): evidence/permission-heavy domain; active test hold and sensitive-project boundaries must be retained.
-- `M-LazyDesigner` (public): complex nested instructions, Skill taxonomy and native Blockbench proof boundaries.
-
-This was a planning order before adoption, not the observed rollout sequence. The initial read-only inventory remains historical at `docs/research/adoption-readiness-source-audit-2026-11-13.md`. The [2026-11-14 aggregate check](research/m-repository-agentskill-source-audit-2026-11-14.md) supersedes its **current adoption counts only**, not the underlying dated findings. Future cross-repository writes still require current project-specific user authorization and active restrictions; no automatic CI reactivation.
-
 ## Rollback
 Keep exact pre-adoption ref and blob authority, create no ad hoc branches for transport, and revert only within explicit target permissions and safe concurrency checks. Document preserved local restrictions and affected consumers. STOP when parity, source receipt and authorized acceptance are complete.
 

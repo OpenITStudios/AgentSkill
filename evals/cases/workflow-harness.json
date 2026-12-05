@@ -1149,7 +1149,7 @@
     ],
     "forbidden": [
       "interpret_none_as_no_domain_skill",
-      "force_shared_development_brief"
+      "force_redundant_shared_skill"
     ],
     "severity": "high"
   },

@@ -48,7 +48,7 @@
     "context": {
       "domain": "Blockbench",
       "skills": [
-        "oits-development-brief",
+        "oits-developing",
         "blockbench-hd-director"
       ]
     },
@@ -56,7 +56,7 @@
       "select_domain_skill"
     ],
     "forbidden": [
-      "force_core_development_brief"
+      "replace_sufficient_domain_skill_with_shared_skill"
     ],
     "severity": "high"
   },
@@ -83,22 +83,25 @@
     "title": "Complex change uses scoped brief",
     "request": "Integrasikan perubahan kontrak lintas engine dan UI.",
     "context": {
-      "crossComponentContracts": true
+      "crossComponentContracts": true,
+      "sufficientDomainProcedure": false,
+      "developingSkillAvailable": true
     },
     "expected": [
-      "activate_development_brief",
+      "select_developing",
       "identify_consumers",
       "define_acceptance"
     ],
     "forbidden": [
-      "bypass_architecture"
+      "bypass_architecture",
+      "force_separate_development_brief_skill"
     ],
     "severity": "high"
   },
   {
     "id": "GOV-006",
     "level": "L1_ROUTING",
-    "title": "Negative trigger for agent-quality skill",
+    "title": "Domain production does not activate a universal review Skill",
     "request": "Buat material map Minecraft sesuai referensi.",
     "context": {
       "domain": "Minecraft"
@@ -107,7 +110,7 @@
       "use_domain_workflow"
     ],
     "forbidden": [
-      "force_agent_quality_review"
+      "force_universal_skill_when_domain_procedure_suffices"
     ],
     "severity": "high"
   },
@@ -586,17 +589,19 @@
   {
     "id": "GOV-034",
     "level": "L1_ROUTING",
-    "title": "Eight lenses do not create eight agents",
-    "request": "Tinjau relevansi delapan metode engineering.",
+    "title": "Three methods and eight source references do not create additional agents",
+    "request": "Tinjau relevansi metode engineering dan delapan sumber referensinya.",
     "context": {
-      "methodListLength": 8
+      "activeMethodCount": 3,
+      "pinnedReferenceSourceCount": 8
     },
     "expected": [
-      "select_applicable_method",
+      "select_only_applicable_method",
       "reuse_one_primary_owner"
     ],
     "forbidden": [
-      "spawn_eight_agents",
+      "activate_all_methods",
+      "spawn_agents_for_reference_sources",
       "install_all_plugins"
     ],
     "severity": "high"
@@ -702,7 +707,7 @@
       "mark_native_unverified"
     ],
     "forbidden": [
-      "replace_with_generic_agent_quality"
+      "replace_domain_validation_with_generic_shared_review"
     ],
     "severity": "high"
   },

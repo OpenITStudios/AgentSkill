@@ -17,7 +17,7 @@ Cases verify the two different work methods, **no ChatGPT localtest demands**, n
 
 ## Method activation coverage (GOV-085–GOV-108)
 
-The eight legacy methods have positive and negative cases. For material source changes, Karpathy and Ponytail are evaluated as **one** combined pass. Pstack, Harness², DeepSeek Harness, REA, UI UX Pro Max, and Matt Pocock must be selectively used or rejected. An authored evaluation corpus is not an executed model comparison.
+The original cases covered eight referenced methods. Current active expectations use Minimal Complete Solution, Evidence-led Analysis, Adaptive Optimization, and the existing tool/Design owners; the eight original sources remain provenance rather than active method identities. Use the current case records and preserve the historical revision for comparison. An authored evaluation corpus is not an executed model comparison.
 
 ## GitHub commit continuity and context recovery (GOV-109–GOV-128)
 

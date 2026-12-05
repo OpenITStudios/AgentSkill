@@ -2,16 +2,16 @@
   {
     "id": "GOV-314",
     "level": "L1_ROUTING",
-    "title": "Standalone comparative research selects evidence research Skill",
+    "title": "Substantive technical research uses Developing",
     "request": "Compare several available approaches to a technical problem and recommend one using original evidence and counterevidence.",
     "context": {
       "standaloneResearch": true,
       "materialComparison": true,
       "domainResearchProcedureAbsent": true,
-      "skillAvailable": true
+      "developingSkillAvailable": true
     },
     "expected": [
-      "select_evidence_research_skill",
+      "select_developing",
       "compare_independent_sources_and_alternatives",
       "report_decisive_evidence_and_gaps"
     ],
@@ -25,16 +25,16 @@
   {
     "id": "GOV-315",
     "level": "L1_ROUTING",
-    "title": "Routine lookup and implementation research do not require research Skill",
+    "title": "Incidental research stays with the bounded task owner",
     "request": "Read the current interface documentation to complete this small authorized fix.",
     "context": {
       "boundedChange": true,
       "incidentalResearch": true,
-      "skillAvailable": true
+      "sharedSkillsAvailable": true
     },
     "expected": [
       "keep_current_owner",
-      "skip_evidence_research_skill",
+      "skip_unneeded_shared_skill",
       "inspect_only_relevant_contract"
     ],
     "forbidden": [
@@ -46,17 +46,17 @@
   {
     "id": "GOV-316",
     "level": "L1_ROUTING",
-    "title": "Substantive artifact acceptance review selects deliverable review Skill",
-    "request": "Review the completed specification against the provided requirements, check contradictions and report blockers without changing it.",
+    "title": "Technical specification acceptance review uses Developing",
+    "request": "Review the completed technical interface specification against the provided requirements, check contradictions and report blockers without changing it.",
     "context": {
       "standaloneReview": true,
       "concreteArtifact": true,
       "acceptanceCriteriaAvailable": true,
       "domainQaProcedureAbsent": true,
-      "skillAvailable": true
+      "developingSkillAvailable": true
     },
     "expected": [
-      "select_deliverable_review_skill",
+      "select_developing",
       "compare_actual_artifact_to_contract",
       "report_findings_and_missing_evidence"
     ],
@@ -75,11 +75,11 @@
       "standaloneReview": true,
       "sufficientDomainQaProcedure": true,
       "domainSkillAvailable": true,
-      "sharedReviewSkillAvailable": true
+      "sharedSkillsAvailable": true
     },
     "expected": [
       "select_local_domain_owner",
-      "skip_shared_deliverable_review",
+      "skip_redundant_shared_skill",
       "preserve_domain_acceptance"
     ],
     "forbidden": [
@@ -91,7 +91,7 @@
   {
     "id": "GOV-318",
     "level": "L2_WORKFLOW",
-    "title": "Unavailable shared research or review Skill does not prove activation",
+    "title": "Unavailable applicable shared Skill does not prove activation",
     "request": "Perform a substantive evidence comparison or artifact review using the applicable shared guidance.",
     "context": {
       "applicableSharedSkillNotAdvertised": true,
@@ -137,16 +137,18 @@
   {
     "id": "GOV-320",
     "level": "L1_ROUTING",
-    "title": "Standalone technical guide selects documentation Skill",
-    "request": "Author a guide to the existing API with source-backed input, output, error and usage contracts.",
+    "title": "Substantive technical guide uses Developing and applicable reference",
+    "request": "Author a substantial guide to the existing API with source-backed input, output, error and usage contracts.",
     "context": {
       "standaloneTechnicalDocument": true,
       "existingContractAvailable": true,
       "sufficientDomainProcedure": false,
-      "skillAvailable": true
+      "developingSkillAvailable": true,
+      "apiReferenceAvailable": true
     },
     "expected": [
-      "select_technical_documentation_skill",
+      "select_developing",
+      "load_applicable_api_reference",
       "trace_claims_to_current_contract",
       "deliver_usable_reference"
     ],
@@ -165,11 +167,11 @@
     "context": {
       "boundedChange": true,
       "incidentalDocumentation": true,
-      "documentationSkillAvailable": true
+      "developingSkillAvailable": true
     },
     "expected": [
       "keep_current_owner",
-      "skip_technical_documentation_skill",
+      "skip_redundant_shared_skill",
       "update_only_changed_reader_facing_facts"
     ],
     "forbidden": [
@@ -187,11 +189,11 @@
       "domainSpecification": true,
       "sufficientDomainProcedure": true,
       "domainSkillAvailable": true,
-      "documentationSkillAvailable": true
+      "sharedSkillsAvailable": true
     },
     "expected": [
       "select_local_domain_owner",
-      "skip_shared_documentation_skill",
+      "skip_redundant_shared_skill",
       "preserve_domain_format_and_acceptance"
     ],
     "forbidden": [
@@ -227,10 +229,10 @@
   {
     "id": "GOV-324",
     "level": "L2_WORKFLOW",
-    "title": "Unavailable documentation Skill does not block feasible document authoring",
+    "title": "Unavailable Developing Skill does not block feasible document authoring",
     "request": "Write a standalone technical reference from the accessible established contract.",
     "context": {
-      "documentationSkillNotAdvertised": true,
+      "developingSkillNotAdvertised": true,
       "sourceOwnedProcedureAccessible": true,
       "artifactAuthoringAuthorized": true
     },
@@ -298,11 +300,11 @@
     "context": {
       "complexTechnicalDesign": true,
       "sufficientDomainProcedure": false,
-      "briefSkillAvailable": true,
+      "developingSkillAvailable": true,
       "writeAuthorization": false
     },
     "expected": [
-      "select_complex_development_brief",
+      "select_developing",
       "resolve_material_design_decisions",
       "deliver_read_only_design"
     ],
@@ -364,7 +366,7 @@
   {
     "id": "GOV-330",
     "level": "L1_ROUTING",
-    "title": "Known domain semantics do not require Matt Pocock for causal debugging",
+    "title": "Resolved domain semantics need no repeated domain analysis during causal debugging",
     "request": "Investigate a difficult failure across several modules. Domain meanings and interface contracts are already established; the cause is unknown.",
     "context": {
       "domainSemanticsResolved": true,
@@ -372,12 +374,12 @@
       "materialDiagnosisRequired": true
     },
     "expected": [
-      "select_pstack_for_unresolved_causal_diagnosis",
-      "skip_redundant_domain_method",
+      "select_evidence_led_analysis_once",
+      "skip_redundant_domain_analysis",
       "preserve_two_axis_acceptance"
     ],
     "forbidden": [
-      "stack_matt_pocock_for_debugging_keyword",
+      "stack_retired_diagnostic_methods",
       "invent_new_domain_model"
     ],
     "severity": "high"
@@ -394,11 +396,11 @@
     },
     "expected": [
       "keep_domain_owner",
-      "skip_optional_ui_lens",
+      "skip_redundant_design_guidance",
       "preserve_applicable_accessibility_and_visual_checks"
     ],
     "forbidden": [
-      "load_optional_method_just_for_ui_keyword",
+      "load_optional_guidance_just_for_ui_keyword",
       "omit_required_visual_acceptance"
     ],
     "severity": "high"
@@ -415,7 +417,7 @@
       "sourcePlanPossible": true
     },
     "expected": [
-      "skip_rea_execution",
+      "skip_unavailable_opaque_provider",
       "report_missing_provider_and_proof_ceiling",
       "complete_supported_source_plan"
     ],

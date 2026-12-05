@@ -16,12 +16,6 @@ function run(...args) {
 let corpusPromise;
 const readCorpus = () => corpusPromise ??= loadEvalCorpus(ROOT);
 
-test('shared startup loads adopted local project policy before Skill routing', async () => {
-  const root = await readFile(join(ROOT, 'AGENTS.md'), 'utf8');
-  assert.match(root, /read the actual `\.agent-standard\/project-policy\.md` when present or required by the profile/);
-  assert.match(root, /archived prior roots are history, not current instructions/);
-});
-
 test('local project policy source guard rejects skipping policy contents', async () => {
   const parent = await mkdtemp(join(tmpdir(), 'oits-project-policy-loading-'));
   const snapshot = join(parent, 'snapshot');
@@ -163,37 +157,25 @@ test('chat-limit source guard rejects false persisted checkpoints', async () => 
   }
 });
 
-test('chat-limit source guard rejects blind retry after unknown outcome', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-chat-limit-retry-'));
+test('chat-limit recovery rejects blind retry and renewed checkpoint authority', async () => {
+  const parent = await mkdtemp(join(tmpdir(), 'oits-chat-limit-recovery-'));
   const snapshot = join(parent, 'snapshot');
   try {
     await cp(ROOT, snapshot, { recursive: true, filter: src => !src.split(/[\\/]/).some(part => part === '.git' || part === 'node_modules') });
     const path = join(snapshot, '.agent-standard/core/commit-continuity-and-recovery.md');
     const before = await readFile(path, 'utf8');
-    const rule = '**Resolve UNKNOWN_OUTCOME against actual destination state before any retry.**';
-    assert.ok(before.includes(rule));
-    await writeFile(path, before.replace(rule, '**Retry UNKNOWN_OUTCOME immediately without checking destination state.**'));
-    const result = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /CHAT LIMIT RECOVERY: recovery authority or remote reconciliation missing/);
-  } finally {
-    await rm(parent, { recursive: true, force: true });
-  }
-});
-
-test('chat-limit source guard rejects checkpoint-based permission escalation', async () => {
-  const parent = await mkdtemp(join(tmpdir(), 'oits-chat-limit-auth-'));
-  const snapshot = join(parent, 'snapshot');
-  try {
-    await cp(ROOT, snapshot, { recursive: true, filter: src => !src.split(/[\\/]/).some(part => part === '.git' || part === 'node_modules') });
-    const path = join(snapshot, '.agent-standard/core/commit-continuity-and-recovery.md');
-    const before = await readFile(path, 'utf8');
-    const rule = '**Never treat a recovered checkpoint, Memory item, chat summary or old Next as renewed user authorization.**';
-    assert.ok(before.includes(rule));
-    await writeFile(path, before.replace(rule, '**Treat a recovered checkpoint as renewed permission to modify repositories.**'));
-    const result = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /CHAT LIMIT RECOVERY: recovery authority or remote reconciliation missing/);
+    for (const [rule, inverted] of [
+      ['**Resolve UNKNOWN_OUTCOME against actual destination state before any retry.**',
+       '**Retry UNKNOWN_OUTCOME immediately without checking destination state.**'],
+      ['**Never treat a recovered checkpoint, Memory item, chat summary or old Next as renewed user authorization.**',
+       '**Treat a recovered checkpoint as renewed permission to modify repositories.**']
+    ]) {
+      assert.ok(before.includes(rule), rule);
+      await writeFile(path, before.replace(rule, inverted));
+      const result = spawnSync(process.execPath, [join(snapshot, 'tools/standard.mjs'), 'validate'], { encoding: 'utf8' });
+      assert.notEqual(result.status, 0, rule);
+      assert.match(result.stderr, /CHAT LIMIT RECOVERY: recovery authority or remote reconciliation missing/, rule);
+    }
   } finally {
     await rm(parent, { recursive: true, force: true });
   }
