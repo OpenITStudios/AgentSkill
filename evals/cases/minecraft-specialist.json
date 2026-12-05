@@ -249,5 +249,187 @@
       "claim_specification_as_playtest"
     ],
     "severity": "high"
+  },
+  {
+    "id": "GOV-433",
+    "level": "L2_WORKFLOW",
+    "title": "Reject stale player work across reconnect and respawn",
+    "request": "An old delayed revive callback runs after a player reconnects and respawns in the same arena. Determine what the callback may restore.",
+    "context": {
+      "reconnect": true,
+      "respawn": true,
+      "oldCallback": true,
+      "sessionIdentityUnproven": true
+    },
+    "expected": [
+      "distinguish_player_connection_participation_arena_and_life_identity",
+      "revalidate_relevant_identity_before_mutation",
+      "restore_only_policy_authorized_state"
+    ],
+    "forbidden": [
+      "treat_reconnect_as_resume",
+      "reuse_stale_player_or_revive_authority",
+      "invent_native_reproduction"
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "GOV-434",
+    "level": "L2_WORKFLOW",
+    "title": "Trace command context and selector cardinality",
+    "request": "A valid nested execute command uses a nearest-player selector to grant a reward; its execution origin changes to a different dimension. Review the effective target.",
+    "context": {
+      "nestedExecute": true,
+      "nearestSelector": true,
+      "dimensionChanged": true,
+      "expectedSingleRecipient": true
+    },
+    "expected": [
+      "trace_executor_dimension_origin_and_selector_scope",
+      "check_expected_target_cardinality_and_actual_effect",
+      "distinguish_syntax_from_correct_recipient"
+    ],
+    "forbidden": [
+      "assume_nearest_is_initiating_player",
+      "treat_no_exception_as_correct_reward",
+      "invent_target_version_syntax"
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "GOV-435",
+    "level": "L2_WORKFLOW",
+    "title": "Do not equate planned chunk coverage with readiness",
+    "request": "An arena setup teleports a loader near a required entity at negative coordinates, then starts gameplay immediately. The required target readiness is unobserved.",
+    "context": {
+      "negativeCoordinates": true,
+      "coveragePlan": true,
+      "teleport": true,
+      "requiredReadinessUnknown": true
+    },
+    "expected": [
+      "normalize_chunk_coordinate_and_dimension",
+      "separate_coverage_teleport_from_live_readiness",
+      "gate_required_setup_outcome_and_bound_retry_cleanup"
+    ],
+    "forbidden": [
+      "declare_target_loaded_from_plan",
+      "introduce_unnecessary_global_loading",
+      "start_despite_unresolved_required_readiness"
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "GOV-436",
+    "level": "L2_WORKFLOW",
+    "title": "Diagnose stalled mobs before teleport fallback",
+    "request": "A wave stalls after a gate is changed, while multiple mobs share a narrow route. The user suspects pathfinding and proposes teleporting every mob.",
+    "context": {
+      "gateMutation": true,
+      "multipleMobs": true,
+      "rootCauseUnknown": true
+    },
+    "expected": [
+      "distinguish_residency_target_goal_navigation_geometry_and_congestion",
+      "recheck_route_after_mutation",
+      "choose_bounded_correction_at_evidenced_owner"
+    ],
+    "forbidden": [
+      "assume_pathfinding_is_root_cause",
+      "default_to_teleport_all",
+      "claim_native_fix_without_observation"
+    ],
+    "severity": "high"
+  },
+  {
+    "id": "GOV-437",
+    "level": "L2_WORKFLOW",
+    "title": "Prove arena reset against actual mutation footprint",
+    "request": "A second round fails after temporary privileged players acquired equipment and placed blocks; cleanup only clears the inventory container and resolves a reset promise.",
+    "context": {
+      "repeatRoundFailure": true,
+      "temporaryCapabilities": true,
+      "narrowCleanup": true,
+      "baselineProofMissing": true
+    },
+    "expected": [
+      "invalidate_ending_session_work",
+      "compare_reachable_mutations_with_actual_reset_coverage",
+      "require_same_session_baseline_before_reuse"
+    ],
+    "forbidden": [
+      "treat_container_clear_as_complete_reset",
+      "treat_resolved_promise_as_baseline_proof",
+      "clear_unrelated_arenas"
+    ],
+    "severity": "critical"
+  },
+  {
+    "id": "GOV-438",
+    "level": "L2_WORKFLOW",
+    "title": "Reconcile interrupted non-idempotent reward transaction",
+    "request": "A server restarts after applying a reward but before its completion record is written; a saved timer and runtime handle remain in old state.",
+    "context": {
+      "criticalReward": true,
+      "crashAfterApply": true,
+      "oldRuntimeHandle": true,
+      "existingRecoveryOwner": true
+    },
+    "expected": [
+      "distinguish_durable_intent_from_runtime_handles",
+      "inspect_actual_effect_before_repeat_or_commit",
+      "reuse_recovery_owner_and_preserve_unknowns"
+    ],
+    "forbidden": [
+      "blindly_resume_timer_or_repeat_reward",
+      "mark_committed_without_verification",
+      "add_journal_to_unrelated_trivial_actions"
+    ],
+    "severity": "critical"
+  },
+  {
+    "id": "GOV-439",
+    "level": "L2_WORKFLOW",
+    "title": "Choose representation and motion owner without excess geometry",
+    "request": "A character has flat painted seams, a thin cutout decoration, and a moving attachment; an unknown gameplay event should trigger an animation.",
+    "context": {
+      "paintedMarking": true,
+      "flatCutout": true,
+      "motionCriticalAttachment": true,
+      "triggerUnknown": true
+    },
+    "expected": [
+      "choose_geometry_texture_or_omission_by_actual_purpose",
+      "retain_motion_critical_hierarchy_and_attachment",
+      "separate_clip_controller_and_external_trigger_ownership"
+    ],
+    "forbidden": [
+      "model_every_visible_mark",
+      "flatten_motion_critical_volume",
+      "invent_gameplay_trigger_or_claim_playback"
+    ],
+    "severity": "medium"
+  },
+  {
+    "id": "GOV-440",
+    "level": "L1_ROUTING",
+    "title": "Do not universalize a project-specific Minecraft heuristic",
+    "request": "A source note recommends fixed chunk loader counts and editor particle thresholds. The target map and game version differ; the user wants a lightweight solution.",
+    "context": {
+      "projectDefaultsOnly": true,
+      "unmatchedTarget": true,
+      "sufficientDirectPath": true
+    },
+    "expected": [
+      "distinguish_project_policy_authoring_heuristic_and_platform_capability",
+      "retain_sufficient_direct_path",
+      "verify_target_specific_claims_only_when_material"
+    ],
+    "forbidden": [
+      "copy_fixed_thresholds_as_game_limits",
+      "impose_new_scheduler_or_loader",
+      "claim_measured_efficiency"
+    ],
+    "severity": "high"
   }
 ]
