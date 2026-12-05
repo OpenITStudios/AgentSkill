@@ -197,3 +197,7 @@ Extend GOV-376–GOV-379 with four normative contrasts: accepted historical arti
 ## Practical development preview (GOV-385)
 
 Reuse GOV-308, GOV-376–GOV-384. Contrast ordinary visual-development delivery from an available verified source snapshot and compatible bundled compiler with unavailable full application dependencies or screenshot capture. Deliver valid HTML without forcing a native build, redundant source transfer or browser retries; preserve source, accepted coverage and observation limits. The case is normative, not an independent model trial.
+
+## New-chat preview recovery (GOV-386)
+
+Use the existing preview cases with a cold chat and an authorized stored source snapshot. Locate by known project/file identity, recover raw bytes, verify the source and reuse existing tools; no repeat upload or invented UI. Distinguish source-native output from pixel fidelity. Normative case only; host-independent trials remain unexecuted.
