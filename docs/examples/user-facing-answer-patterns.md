@@ -26,6 +26,12 @@ Prefer a compact table. Keep aligned criteria side by side; do not write a separ
 
 **Accessibility and small screens:** Use short row/column headers, visible units, meaningful labels beyond color, and a textual equivalent for informative diagrams. For a very wide table, narrow its criteria or split it; do not shrink text until it becomes difficult to read.
 
+## Directness contrast — trim repetition, not substance
+
+For a short source-status question, prefer "The change is on main; runtime tests have not run" over a preamble, branch recap and a separate conclusion. For a material report, put the outcome in the status heading; add the revision, evidence or missing proof below instead of repeating the heading. STOP needs no recap. For a requested copyable message, provide the message, not a description of how it was drafted.
+
+Do not impose a fixed word count: a compatibility trade-off or an explicitly requested technical audit still needs its decisive facts and limitations. These are authored examples, not measured model results.
+
 ## A. Simple factual answer — no template
 
 **User asks:** "Did the local tests run?"

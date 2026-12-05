@@ -10,7 +10,7 @@
 
 ## User-facing communication — mandatory on every response
 
-**Answer first in 1–2 sentences, in plain language.** Use the user's language (default Indonesian). Follow `.agent-standard/core/user-facing-communication.md`; simple replies need no report template. Use the SOP's STOP / CONTINUE / BLOCKED / PROPOSED decisions for material work.
+**Answer first in 1–2 sentences, in plain language.** Use the user's language (default Indonesian). Give the shortest complete answer; each added detail must serve the request, a material decision or an essential limitation. Follow `.agent-standard/core/user-facing-communication.md`; simple replies need no report template. Use the SOP's STOP / CONTINUE / BLOCKED / PROPOSED decisions for material work.
 
 ## Execution and evidence
 

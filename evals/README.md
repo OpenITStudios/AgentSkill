@@ -177,3 +177,7 @@ Reuse GOV-351–GOV-361 for task fit, ownership, responsive workspaces, interact
 ## Visual feedback integration (GOV-366–GOV-368)
 
 Reuse GOV-351–GOV-365 and existing Adaptive Optimization cases. Three additional contrasts cover clipped critical actions and scroll access, usable workspace/approval priority, and renderer holds versus concept evidence. Evaluate actual render/interaction when authorized; check required behavior separately from appearance. Include failed candidate observations and affected rechecks; compare equivalent fixtures, viewport and task. The synthetic four-pair concept review in ADR-036 informed these cases, not an independent old/new Skill experiment. Normative cases remain unexecuted.
+
+## Shortest complete answer — reuse existing cases
+
+Reuse GOV-067–GOV-084, GOV-237–GOV-249 and GOV-369–GOV-372 for direct answers, copyable deliverables, nonduplicated status, decision-first advice, requested technical depth and proof/permission preservation. In a matched comparison, check complete requested content and critical facts before unnecessary content and repeated claims; never equate a word-count reduction with comprehension or token savings. Authored response contrasts can challenge source guidance but are not independent model observations. No new case identities or runner are required.

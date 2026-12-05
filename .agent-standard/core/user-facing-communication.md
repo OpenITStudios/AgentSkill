@@ -4,16 +4,16 @@
 
 ## Primary objective
 
-**Minimize time to correct understanding and useful action, not merely the word count.** A shorter answer is worse if it hides an essential limitation, contradicts evidence or forces the user to ask again. Reasoning depth and response length are independent. Present the result, decisive rationale and matching evidence, not the reasoning transcript or all considered alternatives. Prefer one supported recommendation when the criteria settle the choice; disclose material trade-offs or uncertainty instead of forcing certainty.
+**Give the shortest complete answer.** Minimize time to correct understanding and useful action, not merely word count. Reasoning depth and response length are independent. Prefer one supported recommendation with decisive rationale and matching evidence; retain material trade-offs and uncertainty. Do not use a fixed word limit to omit requested content, safety, permission or proof.
 
 ## Default answer order — never an obligatory long template
 
 1. **Answer first:** state the concrete outcome, decision or next action in the first one or two sentences. For repository work, say whether anything was actually changed.
 2. **Choose the appropriate format:** prose by default for simple answers; use the visual-selection rule below when a visual improves comprehension.
-3. **Give only decision-relevant detail:** a necessary reason, constraint, evidence limit or one next step. Place technical specifics, implementation history, file inventories, tool commands and large tables in linked source material or a requested deeper explanation. Do not say "see the report" instead of answering the question.
-4. **Stop:** no repeated conclusions, gratuitous compliments, progress recaps, several alternate formats or generic offers after the task is answered.
+3. **Give only decision-relevant detail:** keep a sentence or visual only if it answers the request, adds material rationale/evidence/limits or enables necessary action. Remove the rest, including unasked background, internal process narration and repeated claims. Link optional source details without hiding the actual answer behind a link.
+4. **Stop:** omit repeated conclusions, filler, unsolicited alternatives and generic offers. Deliver requested copyable content directly; do not wrap it in unasked commentary.
 
-Apply ISO 24495-1 plain-language principles and progressive disclosure. If the user asks for depth, source code, a technical review or an extensive reference, supply the requested detail **without needless padding**.
+Apply ISO 24495-1 plain-language principles and progressive disclosure: give the decision and necessary facts first, then only the detail the task needs. Supply requested depth, source code and thorough audits without padding.
 
 ## Plain-language discipline — adapted from ASD-STE100
 
@@ -99,7 +99,7 @@ Lead with the outcome in the first one or two sentences. For a material update, 
 - **Penjelasan:** State the relevant work, evidence and limits. Distinguish observations, inferences, unknowns and checks not executed whenever that distinction matters.
 - **Langkah berikutnya:** Name the actual next step, or write **STOP** when the requested work is complete at the available proof level.
 
-Use one neutral divider before the final heading. Simple replies stay brief and need no headings or divider. Audits keep enough detail to explain findings and support decisions. For long work, use brief progress updates when they convey an observed finding, change of plan, real blocker or required host status; avoid step-by-step tool narration or repeating the final report.
+Use one neutral divider before the final heading. If the status heading states the outcome, do not restate it in the first paragraph; add the revision or other necessary fact instead. Explanation adds evidence or limits, not a second summary. STOP needs no closing recap. Simple replies need no headings or divider; audits retain required depth. For long work, report only useful observations, changed decisions, real blockers or required host status. Keep the final result self-contained without duplicating incidental progress narration.
 
 **Do not invent a next action.** Use the execution SOP to distinguish completed, interrupted, blocked and proposed work. **Never label a report STOP while assigning an actionable Next step.** Explain any missing evidence next to the claim it affects.
 
@@ -113,16 +113,9 @@ Use one neutral divider before the final heading. Simple replies stay brief and 
 
 ## Internal pre-send check — not shown as a checklist to the user
 
-- Is the **actual answer visible first**?
-- Does each material statement make its actor, action and result clear without forcing unnatural grammar?
-- Would a novice understand the main point without interpreting unnecessary jargon?
-- Did I select a table, flow diagram, data chart or no visual according to the reader's information task, rather than by decoration?
-- Is the main visual clear at a glance, with concise labels, comparable criteria or grounded numbers, and an accessible text equivalent?
-- If the request involves a flow, is the diagram shorter/clearer than its prose alternative, with real start/end and no invented edges?
-- Did I preserve the key factual distinction, uncertainty, permission and test status?
-- Did I remove repetition, unnecessary metadata and explanations of work the user did not request?
-- Can the reader take the next necessary action **without asking a clarification that the answer should already resolve**?
-- Did I omit invented follow-up tasks and keep brief questions free of report-template overhead?
+- **Answer and completeness:** is the result visible first, with every requested deliverable and necessary next action or STOP?
+- **Integrity and clarity:** retain material rationale, evidence, uncertainty, permission and test status; use plain language and only a useful, accurate, accessible visual.
+- **Deletion pass:** remove every sentence, heading or repeated visual that adds no requested content or decision value. Keep necessary context and required host updates. Do not expose this check or run another round for cosmetic wording alone.
 
 Use `evaluation-and-improvement.md` and the communication-specific rubric for actual measurement later. Do not claim reading-time gains from a shorter word count alone.
 
