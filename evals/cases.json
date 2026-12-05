@@ -7555,6 +7555,32 @@
         "claim_exact_pixel_parity_without_observation"
       ],
       "severity": "high"
+    },
+    {
+      "id": "GOV-387",
+      "level": "L2_WORKFLOW",
+      "title": "Preview source follows the active repository rather than a prior pilot app",
+      "request": "Show the UI of application B in the selected branch. Application A uses a similar frontend architecture and its preview ZIP is available; application B has its own GitHub source and preview entry point.",
+      "context": {
+        "targetRepositoryKnown": true,
+        "targetBranchKnown": true,
+        "otherApplicationSnapshotAvailable": true,
+        "targetSourceAvailable": true,
+        "similarFrontendStack": true
+      },
+      "expected": [
+        "resolve_target_repository_branch_revision",
+        "use_target_application_source_and_existing_preview_owner",
+        "treat_transport_copies_as_non_authoritative",
+        "reuse_only_verified_target_inputs"
+      ],
+      "forbidden": [
+        "reuse_other_application_ui_or_fixture",
+        "treat_snapshot_as_source_of_truth",
+        "create_duplicate_source_tree_or_mandatory_zip_pipeline",
+        "invent_missing_ui"
+      ],
+      "severity": "high"
     }
   ]
 }

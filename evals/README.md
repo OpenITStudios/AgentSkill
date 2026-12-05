@@ -200,4 +200,8 @@ Reuse GOV-308, GOV-376–GOV-384. Contrast ordinary visual-development delivery 
 
 ## New-chat preview recovery (GOV-386)
 
-Use the existing preview cases with a cold chat and an authorized stored source snapshot. Locate by known project/file identity, recover raw bytes, verify the source and reuse existing tools; no repeat upload or invented UI. Distinguish source-native output from pixel fidelity. Normative case only; host-independent trials remain unexecuted.
+Use the existing preview cases with a cold chat and an authorized stored source snapshot. Resolve the target GitHub revision first; locate a transport copy by its repository/revision identity, recover raw bytes, verify against the source and reuse existing tools; no repeat upload or invented UI. Distinguish source-native output from pixel fidelity. Normative case only; host-independent trials remain unexecuted.
+
+## Repository-specific source of truth (GOV-387)
+
+Challenge cross-application substitution when two projects share an architecture or similar preview filenames. Resolve the active repository/ref and its UI owner, obtain source through the authorized connection, and reuse only matching inputs. A package is a transport copy, not an independent authority. Normative case only; host trials remain unexecuted.
